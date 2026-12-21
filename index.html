@@ -50,7 +50,9 @@ const SUPABASE_URL='https://kfldiswlmpfdemjvjivi.supabase.co';
 const SUPABASE_KEY='sb_publishable_bJ24VT71Vhs9Irw9lX3S9g_un-JrxOF';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id), msg=t=>$('message').textContent=t;
-const base=location.origin+location.pathname;\n$('title').addEventListener('input',()=>{if(!$('slug').dataset.manual){$('slug').value=slugify($('title').value)}});\n$('slug').addEventListener('input',()=>{$('slug').dataset.manual='1'});
+const base=location.origin+location.pathname;
+$('title').addEventListener('input',()=>{if(!$('slug').dataset.manual){$('slug').value=slugify($('title').value)}});
+$('slug').addEventListener('input',()=>{$('slug').dataset.manual='1'});
 function slugify(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function reset(){ $('articleForm').reset();$('slug').dataset.manual='';$('id').value='';$('category').value='Geral';$('source').value='IDS SERVICE';$('status').value='draft';$('internal').value='true';$('formTitle').textContent='Criar conteúdo';$('image').value='';}
