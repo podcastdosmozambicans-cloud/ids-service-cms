@@ -211,6 +211,7 @@ button:active{transform:translateY(1px)}
 @media(max-width:850px){.dashboard-layout{grid-template-columns:1fr}.dashboard-aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.dashboard-aside{grid-template-columns:1fr}}
 .article-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#fff;border:1px solid #eceff2;border-top:0;border-radius:0 0 13px 13px}.article-pagination button{margin:0;padding:8px 13px;font-size:12px}.article-pagination button:disabled{opacity:.4}.article-page-label{font-size:12px;color:#788292;font-weight:600}.category-chips{display:flex;flex-wrap:wrap;gap:8px;padding:17px 20px}.category-chip{display:inline-flex;padding:7px 11px;border-radius:999px;background:#fff8d8;color:#735b00;border:1px solid #f1dfa0;font-size:12px;font-weight:700}.category-chip:before{content:'#';margin-right:2px}.category-topbar{display:flex;justify-content:flex-end;padding:14px 16px 0}.category-topbar button{margin:0}.summary-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}.summary-tools small{color:#8a929d;font-size:11px}.summary-tools button{margin:0;padding:7px 10px;font-size:11px}.schedule-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.schedule-fields{grid-template-columns:1fr}.article-pagination{padding:12px}}
+.gallery-upload-panel{margin:16px 0;padding:14px;border:1px solid #e7e9ed;border-radius:12px;background:#fafafa}.gallery-upload-panel small{display:block;margin-top:6px;color:#7b8491;font-size:11px}.gallery-preview{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.gallery-preview img{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid #e1e4e8}.gallery-preview .muted{font-size:12px;color:#89919d}
 </style>
 </head>
 <body>
@@ -257,7 +258,8 @@ button:active{transform:translateY(1px)}
 <div class="grid"><div><label for="slug">Endereço (slug)</label><input id="slug" placeholder="gerado automaticamente se vazio"></div><div><label for="category">Categoria</label><input id="category" value="Geral" list="categoryOptions" autocomplete="off"><datalist id="categoryOptions"></datalist></div></div>
 <label for="summary">Resumo</label><textarea id="summary" maxlength="240" placeholder="Resumo automático (até 240 caracteres)"></textarea><div class="summary-tools"><small id="summaryCount">0 / 240 caracteres</small><button type="button" class="secondary" id="regenerateSummary">Gerar resumo do texto</button></div>
 <label for="content">Texto completo (Markdown)</label><textarea id="content" style="min-height:220px"></textarea>
-<div class="grid"><div><label for="cover">URL da imagem de capa</label><input id="cover" type="url" placeholder="https://…"></div><div><label for="image">Ou carregar imagem</label><input id="image" type="file" accept="image/*"></div></div>
+<div class="grid"><div><label for="cover">URL da imagem de capa</label><input id="cover" type="url" placeholder="https://…"></div><div><label for="image">Ou carregar imagem de capa</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div></div>
+<div class="gallery-upload-panel"><label for="galleryImages">Galeria do artigo — até 10 imagens adicionais</label><input id="galleryImages" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><small>As imagens da galeria são independentes da capa. Máximo de 10 ficheiros, até 5 MB cada.</small><div id="articleGalleryPreview" class="gallery-preview"><span class="muted">Ainda sem imagens adicionais.</span></div></div>
 <div class="grid"><div><label for="source">Fonte</label><input id="source" value="IDS SERVICE"></div><div><label for="sourceUrl">Link da fonte</label><input id="sourceUrl" type="url"></div></div>
 <div class="grid"><div><label for="status">Estado</label><select id="status"><option value="draft">Rascunho</option><option value="scheduled">Agendar publicação</option><option value="published">Publicado</option><option value="archived">Arquivado</option></select></div><div><label for="internal">Origem</label><select id="internal"><option value="true">Conteúdo interno</option><option value="false">Fonte externa</option></select></div></div>
 <div id="articleScheduleWrap" class="hidden"><label>Agendamento (hora de Moçambique, UTC+2)</label><div class="schedule-fields"><div><label for="articleScheduleDate">Data</label><input id="articleScheduleDate" type="date"></div><div><label for="articleScheduleTime">Hora</label><input id="articleScheduleTime" type="time"></div></div></div><div class="actions"><button id="saveBtn">Guardar conteúdo</button><button type="button" class="secondary" id="reset">Limpar formulário</button></div>
@@ -314,7 +316,7 @@ function reset(){
   $('category').value='Geral';
   $('summary').value='';$('summary').dataset.generated='';updateSummaryCount();
   $('content').value='';
-  $('cover').value='';
+  $('cover').value='';$('galleryImages').value='';$('articleGalleryPreview').innerHTML='<span class="muted">Ainda sem imagens adicionais.</span>';
   $('source').value='IDS SERVICE';
   $('sourceUrl').value='';
   $('status').value='draft';
@@ -340,7 +342,36 @@ function updateSummaryCount(){$('summaryCount').textContent=$('summary').value.l
 $('content').addEventListener('input',()=>{if(!$('summary').value.trim()||$('summary').dataset.generated==='true'){$('summary').value=makeSummary($('content').value);$('summary').dataset.generated='true';updateSummaryCount();}});
 $('summary').addEventListener('input',()=>{$('summary').dataset.generated='false';updateSummaryCount();});
 $('regenerateSummary').onclick=()=>{$('summary').value=makeSummary($('content').value);$('summary').dataset.generated='true';updateSummaryCount();};
-function edit(a){$('id').value=a.id;$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('summary').dataset.generated='false';updateSummaryCount();$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleScheduleDate').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,10):'';$('articleScheduleTime').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(11,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
+async function loadArticleGallery(articleId){
+ const box=$('articleGalleryPreview');box.innerHTML='<span class="muted">A carregar galeria…</span>';
+ const {data,error}=await supabase.from('cms_article_images').select('id,image_url,alt_text,position').eq('article_id',articleId).order('position');
+ if(error){box.innerHTML='<span class="muted">Não foi possível carregar a galeria: '+esc(error.message)+'</span>';return;}
+ box.innerHTML=data?.length?data.map(item=>'<img src="'+esc(item.image_url)+'" alt="'+esc(item.alt_text||'Imagem adicional')+'" title="'+esc(item.alt_text||'Imagem adicional')+'">').join(''):'<span class="muted">Ainda sem imagens adicionais.</span>';
+}
+$('galleryImages').addEventListener('change',()=>{
+ const files=Array.from($('galleryImages').files||[]);const box=$('articleGalleryPreview');
+ if(files.length>10){$('galleryImages').value='';box.innerHTML='<span class="muted">Seleccione no máximo 10 imagens.</span>';return;}
+ if(files.some(file=>!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024)){$('galleryImages').value='';box.innerHTML='<span class="muted">Use JPG, PNG, WEBP ou GIF até 5 MB por imagem.</span>';return;}
+ box.innerHTML=files.length?files.map(file=>'<span class="muted">'+esc(file.name)+'</span>').join(' · '):'<span class="muted">A galeria existente será mantida.</span>';
+});
+async function saveArticleGallery(articleId){
+ const files=Array.from($('galleryImages').files||[]);if(!files.length)return {error:null};
+ if(files.length>10)return {error:{message:'A galeria aceita no máximo 10 imagens.'}};
+ const urls=[];
+ for(let i=0;i<files.length;i++){
+  const file=files[i];if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024)return {error:{message:'Cada imagem deve ser JPG, PNG, WEBP ou GIF até 5 MB.'}};
+  const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const path='article-gallery/'+articleId+'/'+crypto.randomUUID()+'-'+safe;
+  const upload=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});
+  if(upload.error)return {error:upload.error};
+  urls.push(supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl);
+ }
+ const {error:deleteError}=await supabase.from('cms_article_images').delete().eq('article_id',articleId);
+ if(deleteError)return {error:deleteError};
+ const rows=urls.map((url,position)=>({article_id:articleId,image_url:url,alt_text:$('articleTitle').value.trim()+' — imagem '+(position+1),position}));
+ const {error:insertError}=await supabase.from('cms_article_images').insert(rows);
+ return {error:insertError};
+}
+function edit(a){$('id').value=a.id;$('galleryImages').value='';loadArticleGallery(a.id);$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('summary').dataset.generated='false';updateSummaryCount();$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleScheduleDate').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,10):'';$('articleScheduleTime').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(11,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
 async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
 async function showSession(session){if(session){currentSessionEmail=session.user.email;$('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;const savedView=sessionStorage.getItem('idsCmsCurrentView');const savedTitle=sessionStorage.getItem('idsCmsCurrentViewTitle');const validViews=['dashboard','articlesView','categoriesView','mediaView','salesView','worksView'];showView(validViews.includes(savedView)?savedView:'dashboard',validViews.includes(savedView)?(savedTitle||'Painel'):'Painel');await load();}else{currentSessionEmail='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Entre com o e-mail administrador podcastdosmozambicans@gmail.com.');}}
 $('togglePassword').onclick=()=>{const field=$('password');const visible=field.type==='password';field.type=visible?'text':'password';$('togglePassword').setAttribute('aria-label',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('title',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('aria-pressed',String(visible));};
@@ -396,7 +427,17 @@ document.addEventListener('click',e=>{
 },true);
 articleForm.onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;msg('A guardar conteúdo…');let cover=$('cover').value.trim()||null;const file=$('image').files[0];if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){msg('Formato não permitido. Use JPG, PNG, WEBP ou GIF.');$('saveBtn').disabled=false;return;}if(file.size>5*1024*1024){msg('A imagem excede o limite de 5 MB.');$('saveBtn').disabled=false;return;}const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const path=slugify($('articleTitle').value)+'/'+crypto.randomUUID()+'-'+safe;const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});if(up.error){msg('Erro no carregamento da imagem: '+up.error.message);$('saveBtn').disabled=false;return;}cover=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
 const status=$('status').value;let scheduledAt=null;if(status==='scheduled'){if(!$('articleScheduleDate').value||!$('articleScheduleTime').value){msg('Escolha a data e a hora da publicação.');$('saveBtn').disabled=false;return;}scheduledAt=new Date($('articleScheduleDate').value+'T'+$('articleScheduleTime').value+':00+02:00').toISOString();if(new Date(scheduledAt)<=new Date()){msg('A data agendada deve estar no futuro.');$('saveBtn').disabled=false;return;}}const payload={title:$('articleTitle').value.trim(),slug:$('slug').value.trim()||slugify($('articleTitle').value),category:$('category').value.trim()||'Geral',summary:$('summary').value.trim(),content_markdown:$('content').value,cover_image_url:cover,source_name:$('source').value.trim()||'IDS SERVICE',source_url:$('sourceUrl').value.trim()||null,status,is_internal:$('internal').value==='true',scheduled_at:scheduledAt,published_at:status==='published'?new Date().toISOString():null};
-const id=$('id').value;const result=id?await supabase.from('cms_articles').update(payload).eq('id',id):await supabase.from('cms_articles').insert(payload);if(result.error){msg(result.error.code==='23505'?'Este endereço (slug) já existe. Escolha outro.':'Não foi possível guardar: '+result.error.message);}else{msg('Conteúdo guardado com sucesso.');reset();await load();showView('articlesView','Artigos');}$('saveBtn').disabled=false;};
+const id=$('id').value;let articleId=id;
+const result=id?await supabase.from('cms_articles').update(payload).eq('id',id):await supabase.from('cms_articles').insert(payload).select('id').single();
+if(result.error){msg(result.error.code==='23505'?'Este endereço (slug) já existe. Escolha outro.':'Não foi possível guardar: '+result.error.message);}
+else{
+ articleId=id||result.data.id;
+ const galleryResult=await saveArticleGallery(articleId);
+ if(galleryResult.error){msg('Artigo guardado, mas houve um problema ao actualizar a galeria: '+galleryResult.error.message);}
+ else msg('Conteúdo e galeria guardados com sucesso.');
+ reset();await load();showView('articlesView','Artigos');
+}
+$('saveBtn').disabled=false;};
 
 async function loadCategories(){
  const {data,error}=await supabase.from('cms_categories').select('id,name,created_at').order('name');
