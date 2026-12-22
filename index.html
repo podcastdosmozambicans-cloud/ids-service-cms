@@ -96,6 +96,83 @@ button:active{transform:translateY(1px)}
 .article-list{padding:4px 14px}
 }
 
+
+/* Navegação expandida, pesquisa global e secções de gestão. */
+.workspace{padding-top:28px;padding-bottom:120px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}
+.global-search{position:relative;display:flex;align-items:center;gap:10px;width:min(560px,72%);height:44px;padding:0 14px;background:#fff;border:1px solid #e7eaee;border-radius:10px;box-shadow:0 3px 14px rgba(16,24,40,.025)}
+.global-search>svg{width:18px;height:18px;flex:none;fill:none;stroke:#89919c;stroke-width:1.8;stroke-linecap:round}
+.global-search input{border:0!important;outline:0!important;box-shadow:none!important;padding:8px 0;background:transparent;font-size:13px}
+.global-search input:focus{outline:0!important}
+.search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;background:#fff;border:1px solid #e8ebef;border-radius:12px;box-shadow:0 16px 38px rgba(15,23,42,.14);padding:7px;max-height:390px;overflow:auto}
+.search-result{width:100%;display:flex;align-items:center;gap:12px;margin:0;padding:11px 10px;text-align:left;background:#fff;border-radius:8px;color:#252a32;font-size:13px}
+.search-result:hover{background:#fffbed}.search-result small{display:block;color:#8a929d;font-size:11px;font-weight:450;margin-top:2px}
+.search-kind{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#f5f6f8;color:#6b7280;font-size:11px;font-weight:800}
+.search-empty{padding:16px;color:#89919c;font-size:12px;text-align:center}
+.profile-wrap{position:relative}
+.profile-button{width:42px;height:42px;margin:0;padding:9px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #e7eaee;color:#333;box-shadow:0 3px 14px rgba(16,24,40,.025)}
+.profile-button:hover{background:#fffbed;color:#8b6d00}
+.profile-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.profile-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:45;width:240px;padding:15px;background:#fff;border:1px solid #e8ebef;border-radius:12px;box-shadow:0 16px 38px rgba(15,23,42,.14)}
+.profile-caption{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#8b929d;margin-bottom:5px}
+.profile-menu strong{display:block;max-width:100%;overflow-wrap:anywhere;font-size:12px;color:#252a32}
+.profile-logout{width:100%;margin-top:13px;padding:10px;text-align:left;background:#fff5f5;color:#b45353;font-size:12px}
+.page-head{align-items:flex-end;margin-bottom:28px;padding-bottom:15px;border-bottom:1px solid #eceff2}
+.page-head h1:after{content:"";display:block;width:48px;height:3px;background:#f4c400;border-radius:3px;margin-top:11px}
+#pageActions{display:flex;align-items:center;gap:8px}
+#pageActions button{margin:0}
+.section-view>.page-head{display:none}
+.dashboard-section{margin-top:32px}
+.dashboard-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:15px}
+.dashboard-section-head h2{font-size:19px;letter-spacing:-.025em;margin:3px 0 0;color:#17191d}
+.dashboard-hint{font-size:11px;color:#9299a4}
+.favorites-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.favorite-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:158px;margin:0;padding:19px 18px 17px;text-align:left;background:#fff;border:1px solid #eceff2;border-radius:13px;box-shadow:0 4px 18px rgba(16,24,40,.03);color:#252a32;transition:border-color .18s,transform .18s,box-shadow .18s}
+.favorite-card:hover{border-color:#e5c84c;box-shadow:0 8px 22px rgba(16,24,40,.06);transform:translateY(-2px);filter:none}
+.favorite-icon{width:34px;height:34px;display:grid;place-items:center;background:#fff8d8;color:#7f6500;border-radius:9px;margin-bottom:13px}
+.favorite-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.favorite-title{font-size:13px;font-weight:750}
+.favorite-description{font-size:11px;line-height:1.45;color:#8a929d;margin-top:5px;max-width:92%}
+.favorite-arrow{position:absolute;right:17px;top:18px;color:#b0b6bf;font-size:15px}
+.future-card .favorite-icon{background:#f1f3f6;color:#7b8491}
+.future-row{display:flex;align-items:center;gap:16px;padding:18px 5px;border-bottom:1px solid #edf0f3}
+.future-row:last-child{border-bottom:0}
+.future-row>span:nth-child(2){flex:1}
+.future-row strong{display:block;font-size:13px;color:#252a32}
+.future-row small{display:block;margin-top:4px;font-size:11px;color:#8a929d}
+.future-label{font-size:10px;color:#9299a4;background:#f4f5f7;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.category-row{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:15px 5px;border-radius:0;border-bottom:1px solid #edf0f3;background:#fff;color:#252a32;text-align:left}
+.category-row:last-child{border-bottom:0}
+.category-row:hover{background:#fffdf4;filter:none}
+.category-dot{width:8px;height:8px;border-radius:50%;background:#f4c400;flex:none}
+.category-name{flex:1;font-size:13px;font-weight:650}
+.category-count{font-size:11px;color:#8a929d}
+.category-form-trigger{margin:0}
+.media-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.media-summary h2{font-size:18px;margin:3px 0;color:#17191d}
+.media-summary p{margin:0}
+.media-summary button{margin:0}
+.media-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.media-card{overflow:hidden;background:#fff;border:1px solid #eceff2;border-radius:12px;box-shadow:0 4px 18px rgba(16,24,40,.03)}
+.media-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f1f3f5}
+.media-meta{padding:10px 11px}
+.media-name{font-size:11px;font-weight:650;color:#333;overflow-wrap:anywhere}
+.media-date{font-size:10px;color:#969da7;margin-top:4px}
+.media-empty{grid-column:1/-1;padding:42px 18px;text-align:center;color:#8a929d;background:#fff;border:1px dashed #dce1e7;border-radius:12px;font-size:12px}
+#app:after{content:"";position:fixed;left:258px;right:0;bottom:86px;border-top:1px solid #eceff2;pointer-events:none;z-index:2}
+.sidebar-bottom{position:relative;z-index:3}
+#message{z-index:50}
+@media(max-width:900px){.favorites-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+.topbar{margin-bottom:20px}.global-search{width:calc(100% - 54px)}.profile-button{width:40px;height:40px}
+.page-head{align-items:flex-end;padding-bottom:12px}.page-head h1{font-size:24px}
+.favorites-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.favorite-card{min-height:145px;padding:15px}
+.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.media-summary{align-items:flex-start}
+#app:after{display:none}
+}
+@media(max-width:420px){.favorites-grid{grid-template-columns:1fr}.favorite-card{min-height:125px}.media-grid{gap:9px}}
+
 </style>
 </head>
 <body>
@@ -106,21 +183,47 @@ button:active{transform:translateY(1px)}
 <form id="passwordForm"><label for="email">E-mail</label><input id="email" type="email" value="podcastdosmozambicans@gmail.com" required><label for="password">Palavra-passe</label><div class="password-field"><input id="password" type="password" autocomplete="current-password" required minlength="8"><button type="button" class="password-toggle" id="togglePassword" aria-label="Mostrar palavra-passe" aria-pressed="false" title="Mostrar palavra-passe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><button id="passwordBtn">Entrar no painel</button><button type="button" class="secondary" id="recoverBtn">Recuperar palavra-passe</button></form>
 <details style="margin-top:18px"><summary>Alternativa: receber link de acesso por e-mail</summary><p class="muted">Use apenas se a palavra-passe ainda não estiver configurada.</p><form id="loginForm"><label for="magicEmail">E-mail</label><input id="magicEmail" type="email" value="podcastdosmozambicans@gmail.com" required><button id="loginBtn">Enviar link de acesso</button></form></details></section>
 <section id="app" class="hidden">
-<aside class="sidebar"><div class="brand"><strong>IDS SERVICE</strong><span>Gestão administrativa</span></div><nav class="nav" aria-label="Navegação principal"><button class="active" data-view="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Painel</button><button data-view="articlesView"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Artigos</button></nav><div class="sidebar-bottom"><button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>Terminar sessão</button></div></aside>
-<div class="workspace"><div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1><div id="user" class="muted"></div></div></div>
-<section id="dashboard" class="section-view active"><div class="stats"><div class="stat"><div class="stat-label">Nível de visibilidade</div><div class="stat-value" id="visibilityLevel">—</div><div class="stat-note">Com base nos conteúdos publicados</div></div><div class="stat"><div class="stat-label">Resumo de visibilidade</div><div class="stat-value" id="visibilitySummary">—</div><div class="stat-note" id="visibilityNote">A aguardar dados</div></div><div class="stat"><div class="stat-label">Tráfego do website</div><div class="stat-value">—</div><div class="stat-note">Estatísticas de visitas ainda não ligadas</div></div></div></section>
-<section id="articlesView" class="section-view"><div class="page-head"><div><div class="eyebrow">Biblioteca de conteúdos</div><h1>Artigos</h1></div><button class="new-button" id="newArticle" type="button" onclick="window.openNewArticleForm(event)">+ Nova publicação</button></div><div class="article-list" id="articles"></div></section>
-<section id="editorView" class="section-view"><div class="page-head"><div><div class="eyebrow">Gestão de conteúdos</div><h1 id="formTitle">Nova publicação</h1></div><button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button></div><section class="panel"><form id="contentEditorForm">
+<aside class="sidebar"><div class="brand"><strong>IDS SERVICE</strong><span>Gestão administrativa</span></div>
+<nav class="nav" aria-label="Navegação principal">
+<button class="active" data-view="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Painel</button>
+<button data-view="articlesView"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Artigos</button>
+<button data-view="categoriesView"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Categorias</button>
+<button data-view="mediaView"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>Média</button>
+<button data-view="salesView"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 13h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg>Vendas</button>
+<button data-view="worksView"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg>Trabalhos</button>
+</nav>
+<div class="sidebar-bottom"><button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>Terminar sessão</button></div></aside>
+<div class="workspace">
+<div class="topbar"><div class="global-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="globalSearch" type="search" placeholder="Pesquisar em todo o painel…" autocomplete="off" aria-label="Pesquisar em todo o painel"><div id="searchResults" class="search-results hidden"></div></div>
+<div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Sessão iniciada</div><strong id="profileEmail"></strong><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
+<div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1></div><div id="pageActions"></div></div>
+<section id="dashboard" class="section-view active">
+<div class="stats"><div class="stat"><div class="stat-label">Nível de visibilidade</div><div class="stat-value" id="visibilityLevel">—</div><div class="stat-note">Com base nos conteúdos publicados</div></div><div class="stat"><div class="stat-label">Resumo de visibilidade</div><div class="stat-value" id="visibilitySummary">—</div><div class="stat-note" id="visibilityNote">A aguardar dados</div></div><div class="stat"><div class="stat-label">Tráfego do website</div><div class="stat-value">—</div><div class="stat-note">Estatísticas de visitas ainda não ligadas</div></div></div>
+<div class="dashboard-section"><div class="dashboard-section-head"><div><span class="eyebrow">Espaço de trabalho</span><h2>Acesso rápido</h2></div><span class="dashboard-hint">As suas áreas de gestão</span></div>
+<div class="favorites-grid">
+<button class="favorite-card" data-go="articlesView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="favorite-title">Artigos</span><span class="favorite-description">Publicações, rascunhos e conteúdos do site.</span><span class="favorite-arrow">↗</span></button>
+<button class="favorite-card" data-go="categoriesView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="favorite-title">Categorias</span><span class="favorite-description">Organize os conteúdos por temas.</span><span class="favorite-arrow">↗</span></button>
+<button class="favorite-card" data-go="mediaView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span><span class="favorite-title">Média</span><span class="favorite-description">Imagens carregadas a partir do dispositivo.</span><span class="favorite-arrow">↗</span></button>
+<button class="favorite-card future-card" data-go="salesView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 13h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></span><span class="favorite-title">Vendas</span><span class="favorite-description">Área preparada para futura implementação.</span><span class="favorite-arrow">↗</span></button>
+<button class="favorite-card future-card" data-go="worksView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span class="favorite-title">Trabalhos</span><span class="favorite-description">Área preparada para gestão de trabalhos.</span><span class="favorite-arrow">↗</span></button>
+</div></div></section>
+<section id="articlesView" class="section-view"><div class="article-list" id="articles"></div></section>
+<section id="editorView" class="section-view"><section class="panel"><form id="contentEditorForm">
 <input type="hidden" id="id">
 <label for="articleTitle">Título</label><input id="articleTitle" required>
-<div class="grid"><div><label for="slug">Endereço (slug)</label><input id="slug" placeholder="gerado automaticamente se vazio"></div><div><label for="category">Categoria</label><input id="category" value="Geral"></div></div>
+<div class="grid"><div><label for="slug">Endereço (slug)</label><input id="slug" placeholder="gerado automaticamente se vazio"></div><div><label for="category">Categoria</label><input id="category" value="Geral" list="categoryOptions" autocomplete="off"><datalist id="categoryOptions"></datalist></div></div>
 <label for="summary">Resumo</label><textarea id="summary"></textarea>
 <label for="content">Texto completo (Markdown)</label><textarea id="content" style="min-height:220px"></textarea>
 <div class="grid"><div><label for="cover">URL da imagem de capa</label><input id="cover" type="url" placeholder="https://…"></div><div><label for="image">Ou carregar imagem</label><input id="image" type="file" accept="image/*"></div></div>
 <div class="grid"><div><label for="source">Fonte</label><input id="source" value="IDS SERVICE"></div><div><label for="sourceUrl">Link da fonte</label><input id="sourceUrl" type="url"></div></div>
 <div class="grid"><div><label for="status">Estado</label><select id="status"><option value="draft">Rascunho</option><option value="published">Publicado</option><option value="archived">Arquivado</option></select></div><div><label for="internal">Origem</label><select id="internal"><option value="true">Conteúdo interno</option><option value="false">Fonte externa</option></select></div></div>
 <div class="actions"><button id="saveBtn">Guardar conteúdo</button><button type="button" class="secondary" id="reset">Limpar formulário</button></div>
-</form></section></section></div>
+</form></section></section>
+<section id="categoriesView" class="section-view"><div class="article-list" id="categoryList"></div><section id="categoryFormPanel" class="panel hidden"><form id="categoryForm"><label for="categoryName">Nome da categoria</label><input id="categoryName" maxlength="60" required placeholder="Ex.: Marketing digital"><div class="actions"><button id="saveCategory">Guardar categoria</button><button type="button" class="secondary" id="cancelCategory">Cancelar</button></div></form></section></section>
+<section id="mediaView" class="section-view"><div class="media-summary"><div><span class="eyebrow">Biblioteca de imagens</span><h2 id="mediaCount">A carregar imagens…</h2><p class="muted">São apresentadas apenas imagens carregadas a partir do dispositivo para o CMS.</p></div><button type="button" class="secondary" id="refreshMedia">Actualizar</button></div><div class="media-grid" id="mediaGrid"></div></section>
+<section id="salesView" class="section-view"><div class="article-list"><div class="future-row"><span class="article-number">01</span><span><strong>Área de Vendas</strong><small>Estrutura visual preparada. A gestão de vendas será implementada numa fase futura.</small></span><span class="future-label">Em preparação</span></div></div></section>
+<section id="worksView" class="section-view"><div class="article-list"><div class="future-row"><span class="article-number">01</span><span><strong>Área de Trabalhos</strong><small>Estrutura visual preparada para a futura gestão de trabalhos.</small></span><span class="future-label">Em preparação</span></div></div></section>
+</div></section>
 </section>
 </main>
 <script type="module">
@@ -129,6 +232,9 @@ const SUPABASE_URL='https://kfldiswlmpfdemjvjivi.supabase.co';
 const SUPABASE_KEY='sb_publishable_bJ24VT71Vhs9Irw9lX3S9g_un-JrxOF';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id), msg=t=>$('message').textContent=t;
+let cachedArticles=[],cachedCategories=[],cachedMedia=[];
+let currentSessionEmail='';
+
 const articleForm=document.querySelector('#editorView form#contentEditorForm');
 if(!(articleForm instanceof HTMLFormElement)) throw new Error('O formulário de publicação não foi encontrado.');
 const base=location.origin+location.pathname;
@@ -158,46 +264,128 @@ function reset(){
   $('sourceUrl').value='';
   $('status').value='draft';
   $('internal').value='true';
-  $('formTitle').textContent='Nova publicação';
+  $('pageTitle').textContent='Nova publicação';
 }
-async function load(){msg('A carregar conteúdos…');const {data,error}=await supabase.from('cms_articles').select('*').order('published_at',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});if(error){msg('Erro ao carregar: '+error.message);return}
+async function load(){msg('A carregar conteúdos…');const {data,error}=await supabase.from('cms_articles').select('*').order('published_at',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});if(error){msg('Erro ao carregar: '+error.message);return}cachedArticles=data||[];await Promise.all([loadCategories(),loadMedia()]);
 const published=data.filter(a=>a.status==='published').length;const total=data.length;const percent=total?Math.round(published/total*100):0;$('visibilityLevel').textContent=published?'Activa':'Sem publicações';$('visibilitySummary').textContent=published+' / '+total;$('visibilityNote').textContent=percent+'% dos conteúdos estão publicados';
 const visible=data.slice(0,30);$('articles').innerHTML=visible.length?visible.map((a,i)=>`<button class="article-title" type="button" data-edit="${a.id}"><span class="article-number">${String(i+1).padStart(2,'0')}</span><span>${esc(a.title)}</span></button>`).join(''):'<div class="article-empty">Ainda não existem conteúdos publicados.</div>';
 $('articles').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{edit(data.find(a=>a.id===b.dataset.edit));showView('editorView','Editar publicação')});msg(data.length+' conteúdo(s) carregado(s).');}
-function edit(a){$('id').value=a.id;$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('internal').value=String(a.is_internal);$('formTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
+function edit(a){$('id').value=a.id;$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
 async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
-async function showSession(session){if(session){$('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('user').textContent=session.user.email;await load();}else{$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Entre com o e-mail administrador podcastdosmozambicans@gmail.com.');}}
+async function showSession(session){if(session){currentSessionEmail=session.user.email;$('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;showView('dashboard','Painel');await load();}else{currentSessionEmail='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Entre com o e-mail administrador podcastdosmozambicans@gmail.com.');}}
 $('togglePassword').onclick=()=>{const field=$('password');const visible=field.type==='password';field.type=visible?'text':'password';$('togglePassword').setAttribute('aria-label',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('title',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('aria-pressed',String(visible));};
 $('passwordForm').onsubmit=async e=>{e.preventDefault();$('passwordBtn').disabled=true;msg('A validar acesso…');const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim().toLowerCase(),password:$('password').value});msg(error?'Não foi possível entrar: '+error.message:'Acesso validado. A abrir o painel…');$('passwordBtn').disabled=false;};
 $('recoverBtn').onclick=async()=>{const email=$('email').value.trim().toLowerCase();if(!email){msg('Introduza primeiro o e-mail administrador.');return;}$('recoverBtn').disabled=true;msg('A solicitar recuperação de palavra-passe…');const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:base});msg(error?'Não foi possível solicitar recuperação: '+error.message:'Pedido aceite. Verifique a caixa de entrada e o spam.');$('recoverBtn').disabled=false;};
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;msg('A solicitar link de acesso…');const {error}=await supabase.auth.signInWithOtp({email:$('magicEmail').value.trim().toLowerCase(),options:{emailRedirectTo:base}});msg(error?'Não foi possível enviar: '+error.message:'Pedido aceite. Verifique a caixa de entrada e o spam. O link deve abrir este painel.');$('loginBtn').disabled=false;};
 $('logout').onclick=async()=>{await supabase.auth.signOut();};
 $('reset').onclick=reset;
-function showView(id,title){document.querySelectorAll('.section-view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('pageTitle').textContent=title;}
+function showView(id,title){
+document.querySelectorAll('.section-view').forEach(v=>v.classList.toggle('active',v.id===id));
+document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+$('pageTitle').textContent=title;$('profileMenu').classList.add('hidden');
+const actions=$('pageActions');
+if(id==='articlesView') actions.innerHTML='<button class="new-button" id="newArticle" type="button">+ Nova publicação</button>';
+else if(id==='editorView') actions.innerHTML='<button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button>';
+else if(id==='categoriesView') actions.innerHTML='<button class="new-button" id="newCategory" type="button">+ Nova categoria</button>';
+else actions.innerHTML='';
+if(id==='categoriesView') loadCategories();
+if(id==='mediaView') loadMedia();
+bindPageActions();
+}
+function bindPageActions(){
+const n=$('newArticle');if(n)n.onclick=openNewArticleForm;
+const back=$('backToArticles');if(back)back.onclick=()=>showView('articlesView','Artigos');
+const nc=$('newCategory');if(nc)nc.onclick=()=>{$('categoryFormPanel').classList.remove('hidden');$('categoryName').value='';$('categoryName').focus();};
+}
 document.querySelectorAll('.nav [data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view,b.textContent.trim()));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const id=b.dataset.go;const nav=document.querySelector('.nav [data-view="'+id+'"]');showView(id,nav?nav.textContent.trim():'Painel');});
+
 function openNewArticleForm(e){
   if(e){e.preventDefault();e.stopPropagation();}
   try{
     reset();
-    document.querySelectorAll('.section-view').forEach(v=>v.classList.remove('active'));
-    $('editorView').classList.add('active');
-    document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.remove('active'));
+    showView('editorView','Nova publicação');
     $('pageTitle').textContent='Nova publicação';
-    $('formTitle').textContent='Nova publicação';
     window.scrollTo({top:0,behavior:'smooth'});
     $('articleTitle').focus();
   }catch(error){msg('Não foi possível abrir o formulário: '+(error?.message||error));}
 }
 window.openNewArticleForm=openNewArticleForm;
-$('newArticle').type='button';
-$('newArticle').onclick=openNewArticleForm;
 document.addEventListener('click',e=>{
   const target=e.target instanceof Element ? e.target.closest('#newArticle') : null;
   if(target) openNewArticleForm(e);
-},true);$('backToArticles').onclick=()=>showView('articlesView','Artigos');
+},true);
 articleForm.onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;msg('A guardar conteúdo…');let cover=$('cover').value.trim()||null;const file=$('image').files[0];if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){msg('Formato não permitido. Use JPG, PNG, WEBP ou GIF.');$('saveBtn').disabled=false;return;}if(file.size>5*1024*1024){msg('A imagem excede o limite de 5 MB.');$('saveBtn').disabled=false;return;}const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const path=slugify($('articleTitle').value)+'/'+crypto.randomUUID()+'-'+safe;const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});if(up.error){msg('Erro no carregamento da imagem: '+up.error.message);$('saveBtn').disabled=false;return;}cover=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
 const status=$('status').value;const payload={title:$('articleTitle').value.trim(),slug:$('slug').value.trim()||slugify($('articleTitle').value),category:$('category').value.trim()||'Geral',summary:$('summary').value.trim(),content_markdown:$('content').value,cover_image_url:cover,source_name:$('source').value.trim()||'IDS SERVICE',source_url:$('sourceUrl').value.trim()||null,status,is_internal:$('internal').value==='true',published_at:status==='published'?new Date().toISOString():null};
 const id=$('id').value;const result=id?await supabase.from('cms_articles').update(payload).eq('id',id):await supabase.from('cms_articles').insert(payload);if(result.error){msg(result.error.code==='23505'?'Este endereço (slug) já existe. Escolha outro.':'Não foi possível guardar: '+result.error.message);}else{msg('Conteúdo guardado com sucesso.');reset();await load();showView('articlesView','Artigos');}$('saveBtn').disabled=false;};
+
+async function loadCategories(){
+ const {data,error}=await supabase.from('cms_categories').select('id,name,created_at').order('name');
+ if(error){msg('Não foi possível carregar categorias: '+error.message);return;}
+ cachedCategories=data||[];
+ $('categoryOptions').innerHTML=cachedCategories.map(c=>'<option value="'+esc(c.name)+'"></option>').join('');
+ const counts=new Map();cachedArticles.forEach(a=>counts.set(a.category,(counts.get(a.category)||0)+1));
+ $('categoryList').innerHTML=cachedCategories.length?cachedCategories.map(c=>'<div class="category-row"><span class="category-dot"></span><span class="category-name">'+esc(c.name)+'</span><span class="category-count">'+(counts.get(c.name)||0)+' artigo(s)</span></div>').join(''):'<div class="article-empty">Ainda não existem categorias.</div>';
+}
+$('categoryForm').onsubmit=async e=>{
+ e.preventDefault();const name=$('categoryName').value.trim();if(!name)return;
+ $('saveCategory').disabled=true;msg('A guardar categoria…');
+ const {error}=await supabase.from('cms_categories').insert({name});
+ if(error)msg(error.code==='23505'?'Esta categoria já existe.':'Não foi possível guardar a categoria: '+error.message);
+ else{$('categoryFormPanel').classList.add('hidden');await loadCategories();msg('Categoria criada com sucesso.');}
+ $('saveCategory').disabled=false;
+};
+$('cancelCategory').onclick=()=>{$('categoryFormPanel').classList.add('hidden');$('categoryName').value='';};
+async function listMediaFolder(folder='',depth=0){
+ if(depth>8)return [];
+ const {data,error}=await supabase.storage.from('cms-media').list(folder,{limit:1000,sortBy:{column:'created_at',order:'desc'}});
+ if(error)throw error;
+ const files=[];
+ for(const item of (data||[])){
+  const path=folder?folder+'/'+item.name:item.name;
+  if(item.id===null){files.push(...await listMediaFolder(path,depth+1));continue;}
+  const mime=item.metadata?.mimetype||item.metadata?.contentType||'';
+  const ext=item.name.split('.').pop().toLowerCase();
+  if(mime.startsWith('image/')||['jpg','jpeg','png','webp','gif','avif','svg'].includes(ext)){
+   const url=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;
+   files.push({name:item.name,path,url,created_at:item.created_at||item.updated_at||null});
+  }
+ }
+ return files;
+}
+async function loadMedia(){
+ $('mediaCount').textContent='A carregar imagens…';
+ try{
+  cachedMedia=await listMediaFolder();
+  $('mediaCount').textContent=cachedMedia.length+' imagem(ns)';
+  $('mediaGrid').innerHTML=cachedMedia.length?cachedMedia.map((m,i)=>'<article class="media-card"><img loading="lazy" src="'+esc(m.url)+'" alt="'+esc(m.name)+'"><div class="media-meta"><div class="media-name">'+esc(m.name)+'</div><div class="media-date">'+(m.created_at?new Date(m.created_at).toLocaleDateString('pt-PT'):'Imagem carregada no CMS')+'</div></div></article>').join(''):'<div class="media-empty">Ainda não existem imagens carregadas a partir do dispositivo.</div>';
+ }catch(error){$('mediaCount').textContent='Não foi possível carregar as imagens';$('mediaGrid').innerHTML='<div class="media-empty">Erro ao consultar a biblioteca de imagens: '+esc(error.message)+'</div>';}
+}
+$('refreshMedia').onclick=loadMedia;
+$('profileButton').onclick=()=>{$('profileMenu').classList.toggle('hidden');};
+$('profileLogout').onclick=async()=>{await supabase.auth.signOut();};
+document.addEventListener('click',e=>{if(!e.target.closest('.profile-wrap'))$('profileMenu').classList.add('hidden');});
+function searchAll(query){
+ const q=query.trim().toLocaleLowerCase('pt');if(!q){$('searchResults').classList.add('hidden');$('searchResults').innerHTML='';return;}
+ const hits=[];
+ const pages=[['Painel','dashboard','Área administrativa Acesso rápido Nível de visibilidade Resumo de visibilidade Tráfego do website Estatísticas de visitas'],['Artigos','articlesView','Biblioteca de conteúdos Nova publicação Rascunho Publicado Arquivado'],['Categorias','categoriesView','Lista de categorias Nova categoria Guardar categoria'],['Média','mediaView','Biblioteca de imagens Imagens carregadas do dispositivo Actualizar'],['Vendas','salesView','Área de Vendas Em preparação'],['Trabalhos','worksView','Área de Trabalhos Em preparação']];
+ pages.forEach(([label,id,terms])=>{if((label+' '+terms).toLocaleLowerCase('pt').includes(q))hits.push({kind:'secção',label,sub:'Abrir área do painel',view:id});});
+ cachedArticles.forEach(a=>{const hay=[a.title,a.summary,a.content_markdown,a.category,a.slug,a.source_name].join(' ').toLocaleLowerCase('pt');if(hay.includes(q))hits.push({kind:'artigo',label:a.title,sub:'Artigos · '+(a.category||'Sem categoria'),article:a.id});});
+ cachedCategories.forEach(c=>{if(c.name.toLocaleLowerCase('pt').includes(q))hits.push({kind:'categoria',label:c.name,sub:'Categorias',view:'categoriesView'});});
+ cachedMedia.forEach(m=>{if(m.name.toLocaleLowerCase('pt').includes(q)||m.path.toLocaleLowerCase('pt').includes(q))hits.push({kind:'imagem',label:m.name,sub:'Média · imagem carregada',view:'mediaView'});});
+ $('searchResults').innerHTML=hits.length?hits.slice(0,12).map(h=>'<button class="search-result" type="button" '+(h.article?'data-result-article="'+esc(h.article)+'"':'data-result-view="'+esc(h.view)+'"')+'><span class="search-kind">'+(h.kind==='artigo'?'AR':h.kind==='categoria'?'CA':h.kind==='imagem'?'IM':'PA')+'</span><span><strong>'+esc(h.label)+'</strong><small>'+esc(h.sub)+'</small></span></button>').join(''):'<div class="search-empty">Não foram encontrados resultados no painel.</div>';
+ $('searchResults').classList.remove('hidden');
+}
+$('globalSearch').addEventListener('input',e=>searchAll(e.target.value));
+$('globalSearch').addEventListener('focus',e=>searchAll(e.target.value));
+$('globalSearch').addEventListener('keydown',e=>{if(e.key==='Escape'){$('searchResults').classList.add('hidden');e.target.blur();}});
+$('searchResults').addEventListener('click',e=>{
+ const b=e.target.closest('[data-result-article],[data-result-view]');if(!b)return;
+ $('searchResults').classList.add('hidden');
+ if(b.dataset.resultArticle){const a=cachedArticles.find(x=>x.id===b.dataset.resultArticle);if(a){edit(a);showView('editorView','Editar publicação');}}
+ else{const id=b.dataset.resultView;const nav=document.querySelector('.nav [data-view="'+id+'"]');showView(id,nav?nav.textContent.trim():'Painel');}
+});
+
 supabase.auth.onAuthStateChange((_event,session)=>{void showSession(session)});
 const {data:{session}}=await supabase.auth.getSession();await showSession(session);
 </script>
