@@ -446,6 +446,7 @@ async function loadWorks(){
  $('worksList').innerHTML=cachedWorks.length?cachedWorks.map((w,i)=>'<div class="article-title" style="display:flex;gap:12px"><button type="button" data-edit-work="'+w.id+'" style="flex:1;margin:0;padding:0;background:transparent;color:inherit;text-align:left"><span class="article-number">'+String(i+1).padStart(2,'0')+'</span>'+esc(w.title)+' <small class="muted"> · '+esc(w.category?.name||'')+' · '+esc(w.status)+'</small></button><button type="button" class="danger" data-delete-work="'+w.id+'" style="margin:0;padding:7px 10px">Eliminar</button></div>').join(''):'<div class="article-empty">Ainda não existem trabalhos. Use “Novo trabalho” para começar.</div>';
  $('worksList').querySelectorAll('[data-edit-work]').forEach(b=>b.onclick=()=>{const w=cachedWorks.find(x=>x.id===b.dataset.editWork);if(w)openWorkEditor(w);});
  $('worksList').querySelectorAll('[data-delete-work]').forEach(b=>b.onclick=async()=>{const w=cachedWorks.find(x=>x.id===b.dataset.deleteWork);if(!w||!confirm('Eliminar definitivamente “'+w.title+'”?'))return;const {error}=await supabase.from('cms_works').delete().eq('id',w.id);if(error)msg('Erro ao eliminar: '+error.message);else{msg('Trabalho eliminado.');await loadWorks();await loadWorkCategories();}});
+ await loadWorkCategories();
 }
 function openWorkEditor(w=null){
  $('worksListPanel').classList.add('hidden');$('workCategoriesPanel').classList.add('hidden');$('portfolioSettingsPanel').classList.add('hidden');$('workEditorPanel').classList.remove('hidden');
