@@ -239,17 +239,17 @@ button:active{transform:translateY(1px)}
 <section id="mediaView" class="section-view"><div class="media-summary"><div><span class="eyebrow">Biblioteca de imagens</span><h2 id="mediaCount">A carregar imagens…</h2><p class="muted">São apresentadas apenas imagens carregadas a partir do dispositivo para o CMS.</p></div><button type="button" class="secondary" id="refreshMedia">Actualizar</button></div><div class="media-grid" id="mediaGrid"></div></section>
 <section id="salesView" class="section-view"><div class="article-list"><div class="future-row"><span class="article-number">01</span><span><strong>Área de Vendas</strong><small>Estrutura visual preparada. A gestão de vendas será implementada numa fase futura.</small></span><span class="future-label">Em preparação</span></div></div></section>
 <section id="worksView" class="section-view">
-<div id="worksListPanel"><div class="media-summary"><div><span class="eyebrow">Portfólio público</span><h2 id="worksCount">A carregar trabalhos…</h2><p class="muted">Projectos publicados no website IDS SERVICE.</p></div></div><div class="article-list" id="worksList"></div></div>
+<div id="worksListPanel"><div class="media-summary"><div><span class="eyebrow">Gestão do Portfólio</span><h2 id="worksCount">A carregar projectos…</h2><p class="muted">Cada projecto criado aqui corresponde a um item da página pública do Portfólio.</p></div></div><div class="article-list" id="worksList"></div></div>
 <section id="workEditorPanel" class="panel hidden"><form id="workEditorForm"><input type="hidden" id="workId">
-<label for="workTitle">Título do trabalho</label><input id="workTitle" required maxlength="150">
-<div class="grid"><div><label for="workSlug">Endereço (slug)</label><input id="workSlug" placeholder="Gerado automaticamente"></div><div><label for="workCategory">Categoria</label><select id="workCategory" required></select></div></div>
+<label for="workTitle">Título do projecto</label><input id="workTitle" required maxlength="150">
+<div class="grid"><div><label for="workSlug">Endereço (slug)</label><input id="workSlug" placeholder="Gerado automaticamente"></div><div><label for="workCategory">Categoria do Portfólio</label><select id="workCategory" required><option value="">A carregar categorias…</option></select><p id="workCategoryHint" class="muted">Escolha a categoria em que este projecto será apresentado no website.</p></div></div>
 <label for="workDescription">Descrição do projecto</label><textarea id="workDescription" rows="4"></textarea><p class="muted">Sugestão automática baseada apenas no título e na categoria. Pode editar livremente.</p>
 <div class="grid"><div><label for="workCover">URL da imagem</label><input id="workCover" type="url" placeholder="https://…"></div><div><label for="workImage">Ou carregar imagem</label><input id="workImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div></div>
 <label for="workUrl">Link do projecto (opcional)</label><input id="workUrl" type="url" placeholder="https://…">
 <div class="grid"><div><label for="workStatus">Estado</label><select id="workStatus"><option value="draft">Rascunho</option><option value="scheduled">Agendar publicação</option><option value="published">Publicar imediatamente</option><option value="archived">Arquivado</option></select></div><div id="workScheduleWrap" class="hidden"><label for="workSchedule">Data e hora (Moçambique)</label><input id="workSchedule" type="datetime-local"></div></div>
-<div class="actions"><button id="saveWorkBtn">Guardar trabalho</button><button type="button" class="secondary" id="cancelWorkBtn">Cancelar</button></div></form></section>
+<div class="actions"><button id="saveWorkBtn">Guardar projecto</button><button type="button" class="secondary" id="cancelWorkBtn">Cancelar</button></div></form></section>
 <section id="workCategoriesPanel" class="panel hidden"><h2>Categorias de Trabalhos</h2><div class="article-list" id="workCategoryList"></div><form id="workCategoryForm"><label for="workCategoryName">Nova categoria</label><div class="grid"><input id="workCategoryName" maxlength="60" required placeholder="Nome da categoria"><button id="saveWorkCategory">Adicionar categoria</button></div></form></section>
-<section id="portfolioSettingsPanel" class="panel hidden"><h2>Apresentação da página Portfólio</h2><form id="portfolioSettingsForm"><label for="portfolioHeading">Título da secção</label><input id="portfolioHeading" maxlength="100" required><label for="portfolioDescription">Descrição</label><textarea id="portfolioDescription" rows="3" required maxlength="300"></textarea><div class="actions"><button id="savePortfolioSettings">Guardar apresentação</button></div></form></section>
+<section id="portfolioSettingsPanel" class="panel hidden"><h2>Configuração da página do Portfólio</h2><form id="portfolioSettingsForm"><label for="portfolioHeading">Título principal do Portfólio</label><input id="portfolioHeading" maxlength="100" required><label for="portfolioDescription">Texto de apresentação</label><textarea id="portfolioDescription" rows="3" required maxlength="300"></textarea><div class="actions"><button id="savePortfolioSettings">Guardar apresentação</button></div></form></section>
 </section>
 </div></section>
 </section>
@@ -316,18 +316,18 @@ const actions=$('pageActions');
 if(id==='articlesView') actions.innerHTML='<button class="new-button" id="newArticle" type="button">+ Nova publicação</button>';
 else if(id==='editorView') actions.innerHTML='<button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button>';
 else if(id==='categoriesView') actions.innerHTML='<button class="new-button" id="newCategory" type="button">+ Nova categoria</button>';
-else if(id==='worksView') actions.innerHTML='<button class="new-button" id="newWork" type="button">+ Novo trabalho</button><button class="secondary" id="manageWorkCategories" type="button">Categorias</button><button class="secondary" id="managePortfolioSettings" type="button">Página Portfólio</button>';
+else if(id==='worksView') actions.innerHTML='<button class="new-button" id="newWork" type="button">+ Novo projecto</button><button class="secondary" id="manageWorkCategories" type="button">Categorias</button><button class="secondary" id="managePortfolioSettings" type="button">Apresentação da página</button>';
 else actions.innerHTML='';
 if(id==='categoriesView') loadCategories();
 if(id==='mediaView') loadMedia();
-if(id==='worksView'){loadWorks();loadWorkCategories();loadPortfolioSettings();}
+if(id==='worksView'){loadWorks();loadPortfolioSettings();}
 bindPageActions();
 }
 function bindPageActions(){
 const n=$('newArticle');if(n)n.onclick=openNewArticleForm;
 const back=$('backToArticles');if(back)back.onclick=()=>showView('articlesView','Artigos');
 const nc=$('newCategory');if(nc)nc.onclick=()=>{$('categoryFormPanel').classList.remove('hidden');$('categoryName').value='';$('categoryName').focus();};
-const nw=$('newWork');if(nw)nw.onclick=()=>openWorkEditor();
+const nw=$('newWork');if(nw)nw.onclick=async()=>{await loadWorkCategories();if(cachedWorkCategories.length)openWorkEditor();else msg('Não é possível criar o projecto porque ainda não existem categorias do Portfólio. Crie uma categoria primeiro.');};
 const wc=$('manageWorkCategories');if(wc)wc.onclick=()=>{$('workCategoriesPanel').classList.toggle('hidden');$('portfolioSettingsPanel').classList.add('hidden');};
 const ps=$('managePortfolioSettings');if(ps)ps.onclick=()=>{$('portfolioSettingsPanel').classList.toggle('hidden');$('workCategoriesPanel').classList.add('hidden');};
 }
@@ -433,22 +433,37 @@ $('workSlug').addEventListener('input',()=>{$('workSlug').dataset.manual='1';});
 $('workCategory').addEventListener('change',suggestWorkDescription);
 $('workDescription').addEventListener('input',()=>{$('workDescription').dataset.manual='1';});
 async function loadWorkCategories(){
+ const select=$('workCategory');
+ select.innerHTML='<option value="">A carregar categorias…</option>';
  const {data,error}=await supabase.from('cms_work_categories').select('id,name').order('name');
- if(error){msg('Erro ao carregar categorias de trabalhos: '+error.message);return;}
+ if(error){
+  cachedWorkCategories=[];
+  select.innerHTML='<option value="">Não foi possível carregar categorias</option>';
+  $('workCategoryHint').textContent='Erro ao consultar categorias: '+error.message;
+  msg('Erro ao carregar categorias do Portfólio: '+error.message);
+  return false;
+ }
  cachedWorkCategories=data||[];
- $('workCategory').innerHTML=cachedWorkCategories.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
- $('workCategoryList').innerHTML=cachedWorkCategories.map(x=>'<div class="category-row"><span class="category-dot"></span><span class="category-name">'+esc(x.name)+'</span><span class="category-count">'+cachedWorks.filter(w=>w.category_id===x.id).length+' trabalho(s)</span></div>').join('');
+ select.innerHTML=cachedWorkCategories.length
+  ?cachedWorkCategories.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')
+  :'<option value="">Ainda não existem categorias</option>';
+ $('workCategoryHint').textContent=cachedWorkCategories.length
+  ?cachedWorkCategories.length+' categoria(s) disponível(is). O projecto será associado à categoria seleccionada.'
+  :'Ainda não existem categorias. Crie uma em “Categorias” antes de adicionar projectos.';
+ $('workCategoryList').innerHTML=cachedWorkCategories.map(x=>'<div class="category-row"><span class="category-dot"></span><span class="category-name">'+esc(x.name)+'</span><span class="category-count">'+cachedWorks.filter(w=>w.category_id===x.id).length+' projecto(s)</span></div>').join('')||'<div class="article-empty">Ainda não existem categorias de Portfólio.</div>';
+ return cachedWorkCategories.length>0;
 }
 async function loadWorks(){
  const {data,error}=await supabase.from('cms_works').select('*,category:cms_work_categories(id,name)').order('created_at',{ascending:false});
- if(error){msg('Não foi possível carregar trabalhos: '+error.message);return;}
- cachedWorks=data||[];$('worksCount').textContent=cachedWorks.length+' trabalho(s)';
- $('worksList').innerHTML=cachedWorks.length?cachedWorks.map((w,i)=>'<div class="article-title" style="display:flex;gap:12px"><button type="button" data-edit-work="'+w.id+'" style="flex:1;margin:0;padding:0;background:transparent;color:inherit;text-align:left"><span class="article-number">'+String(i+1).padStart(2,'0')+'</span>'+esc(w.title)+' <small class="muted"> · '+esc(w.category?.name||'')+' · '+esc(w.status)+'</small></button><button type="button" class="danger" data-delete-work="'+w.id+'" style="margin:0;padding:7px 10px">Eliminar</button></div>').join(''):'<div class="article-empty">Ainda não existem trabalhos. Use “Novo trabalho” para começar.</div>';
+ if(error){msg('Não foi possível carregar projectos: '+error.message);return;}
+ cachedWorks=data||[];$('worksCount').textContent=cachedWorks.length+' projecto(s)';
+ $('worksList').innerHTML=cachedWorks.length?cachedWorks.map((w,i)=>'<div class="article-title" style="display:flex;gap:12px"><button type="button" data-edit-work="'+w.id+'" style="flex:1;margin:0;padding:0;background:transparent;color:inherit;text-align:left"><span class="article-number">'+String(i+1).padStart(2,'0')+'</span>'+esc(w.title)+' <small class="muted"> · '+esc(w.category?.name||'')+' · '+esc(w.status)+'</small></button><button type="button" class="danger" data-delete-work="'+w.id+'" style="margin:0;padding:7px 10px">Eliminar</button></div>').join(''):'<div class="article-empty">Ainda não existem projectos. Use “Novo projecto” para adicionar o primeiro item ao Portfólio.</div>';
  $('worksList').querySelectorAll('[data-edit-work]').forEach(b=>b.onclick=()=>{const w=cachedWorks.find(x=>x.id===b.dataset.editWork);if(w)openWorkEditor(w);});
- $('worksList').querySelectorAll('[data-delete-work]').forEach(b=>b.onclick=async()=>{const w=cachedWorks.find(x=>x.id===b.dataset.deleteWork);if(!w||!confirm('Eliminar definitivamente “'+w.title+'”?'))return;const {error}=await supabase.from('cms_works').delete().eq('id',w.id);if(error)msg('Erro ao eliminar: '+error.message);else{msg('Trabalho eliminado.');await loadWorks();await loadWorkCategories();}});
+ $('worksList').querySelectorAll('[data-delete-work]').forEach(b=>b.onclick=async()=>{const w=cachedWorks.find(x=>x.id===b.dataset.deleteWork);if(!w||!confirm('Eliminar definitivamente o projecto “'+w.title+'”?'))return;const {error}=await supabase.from('cms_works').delete().eq('id',w.id);if(error)msg('Erro ao eliminar: '+error.message);else{msg('Projecto eliminado.');await loadWorks();await loadWorkCategories();}});
  await loadWorkCategories();
 }
-function openWorkEditor(w=null){
+async function openWorkEditor(w=null){
+ if(!cachedWorkCategories.length){const loaded=await loadWorkCategories();if(!loaded){msg('Não foi possível abrir o formulário: as categorias do Portfólio não estão disponíveis.');return;}}
  $('worksListPanel').classList.add('hidden');$('workCategoriesPanel').classList.add('hidden');$('portfolioSettingsPanel').classList.add('hidden');$('workEditorPanel').classList.remove('hidden');
  $('workId').value=w?.id||'';$('workTitle').value=w?.title||'';$('workSlug').value=w?.slug||'';$('workSlug').dataset.manual=w?'1':'';
  $('workCategory').value=w?.category_id||cachedWorkCategories[0]?.id||'';
@@ -456,7 +471,7 @@ function openWorkEditor(w=null){
  $('workCover').value=w?.cover_image_url||'';$('workImage').value='';$('workUrl').value=w?.project_url||'';
  $('workStatus').value=w?.status||'draft';$('workSchedule').value=w?.scheduled_at?new Date(new Date(w.scheduled_at).getTime()+120*60000).toISOString().slice(0,16):'';
  $('workScheduleWrap').classList.toggle('hidden',$('workStatus').value!=='scheduled');
- $('pageTitle').textContent=w?'Editar trabalho':'Novo trabalho';$('pageActions').innerHTML='<button class="back-button" type="button" id="backToWorks">Voltar aos trabalhos</button>';$('backToWorks').onclick=()=>{$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');showView('worksView','Trabalhos');};$('workTitle').focus();
+ $('pageTitle').textContent=w?'Editar projecto':'Novo projecto';$('pageActions').innerHTML='<button class="back-button" type="button" id="backToWorks">Voltar aos trabalhos</button>';$('backToWorks').onclick=()=>{$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');showView('worksView','Trabalhos');};$('workTitle').focus();
 }
 $('cancelWorkBtn').onclick=()=>{$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');showView('worksView','Trabalhos');};
 $('workEditorForm').onsubmit=async e=>{
@@ -471,7 +486,7 @@ $('workEditorForm').onsubmit=async e=>{
  const payload={title:$('workTitle').value.trim(),slug:$('workSlug').value.trim()||slugify($('workTitle').value),category_id:$('workCategory').value,description:$('workDescription').value.trim(),cover_image_url:image,project_url:$('workUrl').value.trim()||null,status,scheduled_at:scheduledAt,published_at:status==='published'?new Date().toISOString():null,updated_at:new Date().toISOString()};
  const id=$('workId').value;const result=id?await supabase.from('cms_works').update(payload).eq('id',id):await supabase.from('cms_works').insert(payload);
  if(result.error)msg(result.error.code==='23505'?'Este slug já existe. Escolha outro.':'Não foi possível guardar: '+result.error.message);
- else{msg(status==='scheduled'?'Trabalho agendado com sucesso.':'Trabalho guardado com sucesso.');$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');$('pageTitle').textContent='Trabalhos';await loadWorks();await loadWorkCategories();showView('worksView','Trabalhos');}
+ else{msg(status==='scheduled'?'Projecto agendado com sucesso.':'Projecto guardado com sucesso.');$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');$('pageTitle').textContent='Trabalhos';await loadWorks();await loadWorkCategories();showView('worksView','Trabalhos');}
  $('saveWorkBtn').disabled=false;
 };
 $('workCategoryForm').onsubmit=async e=>{e.preventDefault();const name=$('workCategoryName').value.trim();if(!name)return;$('saveWorkCategory').disabled=true;const {error}=await supabase.from('cms_work_categories').insert({name});if(error)msg(error.code==='23505'?'Esta categoria já existe.':'Erro: '+error.message);else{$('workCategoryName').value='';msg('Categoria adicionada.');await loadWorkCategories();} $('saveWorkCategory').disabled=false;};
