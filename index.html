@@ -109,7 +109,7 @@ button:active{transform:translateY(1px)}
 <aside class="sidebar"><div class="brand"><strong>IDS SERVICE</strong><span>Gestão administrativa</span></div><nav class="nav" aria-label="Navegação principal"><button class="active" data-view="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Painel</button><button data-view="articlesView"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Artigos</button></nav><div class="sidebar-bottom"><button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>Terminar sessão</button></div></aside>
 <div class="workspace"><div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1><div id="user" class="muted"></div></div></div>
 <section id="dashboard" class="section-view active"><div class="stats"><div class="stat"><div class="stat-label">Nível de visibilidade</div><div class="stat-value" id="visibilityLevel">—</div><div class="stat-note">Com base nos conteúdos publicados</div></div><div class="stat"><div class="stat-label">Resumo de visibilidade</div><div class="stat-value" id="visibilitySummary">—</div><div class="stat-note" id="visibilityNote">A aguardar dados</div></div><div class="stat"><div class="stat-label">Tráfego do website</div><div class="stat-value">—</div><div class="stat-note">Estatísticas de visitas ainda não ligadas</div></div></div></section>
-<section id="articlesView" class="section-view"><div class="page-head"><div><div class="eyebrow">Biblioteca de conteúdos</div><h1>Artigos</h1></div><button class="new-button" id="newArticle">+ Nova publicação</button></div><div class="article-list" id="articles"></div></section>
+<section id="articlesView" class="section-view"><div class="page-head"><div><div class="eyebrow">Biblioteca de conteúdos</div><h1>Artigos</h1></div><button class="new-button" id="newArticle" type="button" onclick="window.openNewArticleForm(event)">+ Nova publicação</button></div><div class="article-list" id="articles"></div></section>
 <section id="editorView" class="section-view"><div class="page-head"><div><div class="eyebrow">Gestão de conteúdos</div><h1 id="formTitle">Nova publicação</h1></div><button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button></div><section class="panel"><form id="articleForm">
 <input type="hidden" id="id">
 <label for="articleTitle">Título</label><input id="articleTitle" required>
@@ -150,7 +150,26 @@ $('logout').onclick=async()=>{await supabase.auth.signOut();};
 $('reset').onclick=reset;
 function showView(id,title){document.querySelectorAll('.section-view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('pageTitle').textContent=title;}
 document.querySelectorAll('.nav [data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view,b.textContent.trim()));
-$('newArticle').addEventListener('click',e=>{e.preventDefault();reset();showView('editorView','Nova publicação');$('editorView').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});$('articleTitle').focus();});$('backToArticles').onclick=()=>showView('articlesView','Artigos');
+function openNewArticleForm(e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  try{
+    reset();
+    document.querySelectorAll('.section-view').forEach(v=>v.classList.remove('active'));
+    $('editorView').classList.add('active');
+    document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.remove('active'));
+    $('pageTitle').textContent='Nova publicação';
+    $('formTitle').textContent='Nova publicação';
+    window.scrollTo({top:0,behavior:'smooth'});
+    $('articleTitle').focus();
+  }catch(error){msg('Não foi possível abrir o formulário: '+(error?.message||error));}
+}
+window.openNewArticleForm=openNewArticleForm;
+$('newArticle').type='button';
+$('newArticle').onclick=openNewArticleForm;
+document.addEventListener('click',e=>{
+  const target=e.target instanceof Element ? e.target.closest('#newArticle') : null;
+  if(target) openNewArticleForm(e);
+},true);$('backToArticles').onclick=()=>showView('articlesView','Artigos');
 $('articleForm').onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;msg('A guardar conteúdo…');let cover=$('cover').value.trim()||null;const file=$('image').files[0];if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){msg('Formato não permitido. Use JPG, PNG, WEBP ou GIF.');$('saveBtn').disabled=false;return;}if(file.size>5*1024*1024){msg('A imagem excede o limite de 5 MB.');$('saveBtn').disabled=false;return;}const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const path=slugify($('articleTitle').value)+'/'+crypto.randomUUID()+'-'+safe;const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});if(up.error){msg('Erro no carregamento da imagem: '+up.error.message);$('saveBtn').disabled=false;return;}cover=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
 const status=$('status').value;const payload={title:$('articleTitle').value.trim(),slug:$('slug').value.trim()||slugify($('articleTitle').value),category:$('category').value.trim()||'Geral',summary:$('summary').value.trim(),content_markdown:$('content').value,cover_image_url:cover,source_name:$('source').value.trim()||'IDS SERVICE',source_url:$('sourceUrl').value.trim()||null,status,is_internal:$('internal').value==='true',published_at:status==='published'?new Date().toISOString():null};
 const id=$('id').value;const result=id?await supabase.from('cms_articles').update(payload).eq('id',id):await supabase.from('cms_articles').insert(payload);if(result.error){msg(result.error.code==='23505'?'Este endereço (slug) já existe. Escolha outro.':'Não foi possível guardar: '+result.error.message);}else{msg('Conteúdo guardado com sucesso.');reset();await load();showView('articlesView','Artigos');}$('saveBtn').disabled=false;};
