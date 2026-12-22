@@ -655,7 +655,7 @@ function searchAll(query){
  cachedArticles.forEach(a=>{const hay=[a.title,a.summary,a.content_markdown,a.category,a.slug,a.source_name,a.source_url,a.status].join(' ').toLocaleLowerCase('pt');if(hay.includes(q))hits.push({kind:'artigo',label:a.title,sub:'Artigos · '+(a.category||'Sem categoria'),article:a.id});});
  cachedCategories.forEach(c=>{if(c.name.toLocaleLowerCase('pt').includes(q))hits.push({kind:'categoria',label:c.name,sub:'Categorias',view:'categoriesView'});});
  if(currentSessionEmail.toLocaleLowerCase('pt').includes(q))hits.push({kind:'perfil',label:currentSessionEmail,sub:'Perfil administrativo',view:'dashboard'});
- cachedMedia.forEach(m=>{if(m.name.toLocaleLowerCase('pt').includes(q)||m.path.toLocaleLowerCase('pt').includes(q))hits.push({kind:'imagem',label:m.name,sub:'Média · imagem carregada',view:'mediaView'});});
+ cachedMedia.forEach(m=>{if(m.name.toLocaleLowerCase('pt').includes(q)||m.path.toLocaleLowerCase('pt').includes(q))hits.push({kind:'imagem',label:m.name,sub:'Memória · imagem carregada',view:'mediaView'});});
  cachedWorks.forEach(w=>{if([w.title,w.description,w.slug,w.category?.name,w.status].join(' ').toLocaleLowerCase('pt').includes(q))hits.push({kind:'trabalho',label:w.title,sub:'Portfólio · '+(w.category?.name||'Sem categoria'),view:'worksView'});});
  cachedWorkCategories.forEach(cat=>{if(cat.name.toLocaleLowerCase('pt').includes(q))hits.push({kind:'categoria',label:cat.name,sub:'Categorias do Portfólio',view:'worksView'});});
  $('searchResults').innerHTML=hits.length?hits.slice(0,12).map(h=>'<button class="search-result" type="button" '+(h.article?'data-result-article="'+esc(h.article)+'"':'data-result-view="'+esc(h.view)+'"')+'><span class="search-kind">'+(h.kind==='artigo'?'AR':h.kind==='categoria'?'CA':h.kind==='imagem'?'IM':'PA')+'</span><span><strong>'+esc(h.label)+'</strong><small>'+esc(h.sub)+'</small></span></button>').join(''):'<div class="search-empty">Não foram encontrados resultados no painel.</div>';
@@ -727,6 +727,7 @@ $('workEditorForm').onsubmit=async e=>{
  e.preventDefault();$('saveWorkBtn').disabled=true;msg('A guardar projecto…');
  let image=$('workCover').value.trim()||null;const file=$('workImage').files[0];
  if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('Use JPG, PNG, WEBP ou GIF até 5 MB.');$('saveWorkBtn').disabled=false;return;}
+ if(cachedMedia.some(m=>m.name.toLocaleLowerCase('pt')===file.name.toLocaleLowerCase('pt')&&m.size===file.size)){msg('Esta imagem parece já existir na Memória. Reutilize a imagem da galeria em vez de carregar outra cópia.');$('saveWorkBtn').disabled=false;return;}
  const path='trabalhos/'+slugify($('workTitle').value)+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
  const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});if(up.error){msg('Erro no carregamento da imagem: '+up.error.message);$('saveWorkBtn').disabled=false;return;}
  image=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
