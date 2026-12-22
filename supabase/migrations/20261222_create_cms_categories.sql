@@ -35,3 +35,6 @@ select distinct btrim(category)
 from public.cms_articles
 where nullif(btrim(category), '') is not null
 on conflict do nothing;
+
+insert into public.cms_categories (name) values ('Geral')
+on conflict do nothing;
