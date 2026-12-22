@@ -241,6 +241,19 @@ button:active{transform:translateY(1px)}
 .dashboard-module-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dashboard-module-title{font-size:14px;font-weight:700;line-height:1.25}
 @media(max-width:760px){.dashboard-module-row{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;padding:4px 2px 12px;scroll-snap-type:x mandatory}.dashboard-module-card{flex:0 0 148px;min-height:132px;padding:17px;scroll-snap-align:start}}
+.dashboard-metrics-card{width:calc((100% - 56px)/5*3 + 28px);min-width:0;margin-top:16px;padding:19px 20px;background:#fff;border:1px solid #e9ebef;border-radius:12px;box-shadow:0 3px 14px rgba(20,24,32,.035)}
+.dashboard-metrics-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.dashboard-metrics-heading h2{margin:0;color:#20242b;font-size:15px;font-weight:750}
+.dashboard-metrics-heading p{margin:4px 0 0;color:#89919d;font-size:11px}
+.dashboard-metrics-mark{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;background:#fff7d2;color:#806500}
+.dashboard-metrics-mark svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dashboard-metric{min-width:0;padding:13px;border:1px solid #edf0f3;border-radius:9px;background:#fafbfc}
+.dashboard-metric strong{display:block;color:#202631;font-size:23px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+.dashboard-metric span{display:block;margin-top:6px;color:#788292;font-size:11px;line-height:1.35}
+.dashboard-metrics-status{margin:11px 0 0;color:#89919d;font-size:10px;line-height:1.5}
+@media(max-width:760px){.dashboard-metrics-card{width:100%;margin-top:12px;padding:16px}.dashboard-metrics-grid{gap:7px}.dashboard-metric{padding:10px}.dashboard-metric strong{font-size:19px}.dashboard-metric span{font-size:10px}}
+@media(max-width:390px){.dashboard-metrics-grid{grid-template-columns:1fr}.dashboard-metric{display:flex;align-items:center;justify-content:space-between;gap:12px}.dashboard-metric span{margin:0;text-align:right}}
 </style>
 </head>
 <body>
@@ -274,9 +287,17 @@ button:active{transform:translateY(1px)}
 <button class="dashboard-module-card" type="button" data-go="salesView"><span class="dashboard-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg></span><span class="dashboard-module-title">Vendas</span></button>
 <button class="dashboard-module-card" type="button" data-go="worksView"><span class="dashboard-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span class="dashboard-module-title">Portfólio</span></button>
 </div>
+<section class="dashboard-metrics-card" aria-label="Métricas do website">
+<div class="dashboard-metrics-heading"><div><h2>Métricas do website</h2><p>Resumo dos últimos 7 dias e valores acumulados</p></div><span class="dashboard-metrics-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span></div>
+<div class="dashboard-metrics-grid">
+<div class="dashboard-metric"><strong id="visitorSessions">—</strong><span>Visitantes únicos · 7 dias</span></div>
+<div class="dashboard-metric"><strong id="visitorPageviews">—</strong><span>Visualizações · 7 dias</span></div>
+<div class="dashboard-metric"><strong id="visitorTotal">—</strong><span>Visualizações totais</span></div>
+</div>
+<p class="dashboard-metrics-status" id="visitorStatsStatus" role="status">A carregar métricas…</p>
+</section>
 <div class="dashboard-runtime" aria-hidden="true">
 <span id="visibilityLevel"></span><span id="visibilitySummary"></span><span id="visibilityNote"></span>
-<span id="visitorSessions"></span><span id="visitorPageviews"></span><span id="visitorTotal"></span>
 </div>
 </section>
 <section id="articlesView" class="section-view"><div class="article-list" id="articles"></div><div class="article-pagination"><span class="article-page-label" id="articlePageLabel">A carregar…</span><div class="actions"><button type="button" class="secondary" id="articlesPrev">Anterior</button><button type="button" class="secondary" id="articlesNext">Seguinte</button></div></div><section class="article-featured-panel"><div class="featured-strip-heading"><div><span class="eyebrow">Selecção editorial</span><h2>Publicações em destaque</h2></div><span class="muted">Até 4 artigos publicados</span></div><div id="articleFeaturedStrip" class="article-featured-strip"><span class="muted">A carregar destaques…</span></div></section></section>
@@ -368,7 +389,7 @@ function reset(){
   $('internal').value='true';
   $('pageTitle').textContent='Nova publicação';
 }
-async function loadVisitorStats(){const status=$('visitorStatsStatus');try{const since=new Date(Date.now()-6*86400000).toISOString().slice(0,10);const [{data,error},{count,totalError}]=await Promise.all([supabase.from('cms_visitor_events').select('visitor_hash,page_path').gte('visit_day',since).limit(10000),supabase.from('cms_visitor_events').select('id',{count:'exact',head:true})]);if(error||totalError)throw error||totalError;const unique=new Set((data||[]).map(row=>row.visitor_hash)).size;$('visitorSessions').textContent=unique.toLocaleString('pt-MZ');$('visitorPageviews').textContent=(data||[]).length.toLocaleString('pt-MZ');$('visitorTotal').textContent=(count||0).toLocaleString('pt-MZ');if(status)status.textContent='Estatísticas próprias. Uma ocorrência por sessão/página/dia; sem recolha de IP ou dados pessoais.';}catch(error){if(status)status.textContent='Não foi possível carregar as estatísticas: '+(error?.message||'erro desconhecido');}}
+async function loadVisitorStats(){const status=$('visitorStatsStatus');try{const since=new Date(Date.now()-6*86400000).toISOString().slice(0,10);const [{data,error},{count:recentViews,recentError},{count:totalViews,totalError}]=await Promise.all([supabase.from('cms_visitor_events').select('visitor_hash').gte('visit_day',since).limit(10000),supabase.from('cms_visitor_events').select('id',{count:'exact',head:true}).gte('visit_day',since),supabase.from('cms_visitor_events').select('id',{count:'exact',head:true})]);if(error||recentError||totalError)throw error||recentError||totalError;const unique=new Set((data||[]).map(row=>row.visitor_hash)).size;$('visitorSessions').textContent=unique.toLocaleString('pt-MZ');$('visitorPageviews').textContent=(recentViews||0).toLocaleString('pt-MZ');$('visitorTotal').textContent=(totalViews||0).toLocaleString('pt-MZ');if(status)status.textContent='Dados dos registos de visita do website. A área de gestão não é contabilizada; não são recolhidos IP ou dados pessoais.';}catch(error){if(status)status.textContent='Não foi possível carregar as métricas: '+(error?.message||'erro desconhecido');}}
 function renderRecentPosts(){
  const target=$('recentPosts');if(!target)return;
  const recent=[...cachedArticles].sort((a,b)=>new Date(b.published_at||b.created_at||0)-new Date(a.published_at||a.created_at||0)).slice(0,5);
