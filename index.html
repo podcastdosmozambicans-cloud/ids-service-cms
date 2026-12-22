@@ -304,10 +304,7 @@ function openNewArticleForm(e){
   if(e){e.preventDefault();e.stopPropagation();}
   try{
     reset();
-    document.querySelectorAll('.section-view').forEach(v=>v.classList.remove('active'));
-    $('editorView').classList.add('active');
-    document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.remove('active'));
-    $('pageTitle').textContent='Nova publicação';
+    showView('editorView','Nova publicação');
     $('formTitle').textContent='Nova publicação';
     window.scrollTo({top:0,behavior:'smooth'});
     $('articleTitle').focus();
@@ -341,7 +338,7 @@ $('categoryForm').onsubmit=async e=>{
 $('cancelCategory').onclick=()=>{$('categoryFormPanel').classList.add('hidden');$('categoryName').value='';};
 async function listMediaFolder(folder='',depth=0){
  if(depth>8)return [];
- const {data,error}=await supabase.storage.from('cms-media').list(folder,{limit:100,sortBy:{column:'created_at',order:'desc'}});
+ const {data,error}=await supabase.storage.from('cms-media').list(folder,{limit:1000,sortBy:{column:'created_at',order:'desc'}});
  if(error)throw error;
  const files=[];
  for(const item of (data||[])){
@@ -371,8 +368,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('.profile-wrap'))$('p
 function searchAll(query){
  const q=query.trim().toLocaleLowerCase('pt');if(!q){$('searchResults').classList.add('hidden');$('searchResults').innerHTML='';return;}
  const hits=[];
- const pages=[['Painel','dashboard'],['Artigos','articlesView'],['Categorias','categoriesView'],['Média','mediaView'],['Vendas','salesView'],['Trabalhos','worksView']];
- pages.forEach(([label,id])=>{if(label.toLocaleLowerCase('pt').includes(q))hits.push({kind:'secção',label,sub:'Abrir área do painel',view:id});});
+ const pages=[['Painel','dashboard','Área administrativa Acesso rápido Nível de visibilidade Resumo de visibilidade Tráfego do website Estatísticas de visitas'],['Artigos','articlesView','Biblioteca de conteúdos Nova publicação Rascunho Publicado Arquivado'],['Categorias','categoriesView','Lista de categorias Nova categoria Guardar categoria'],['Média','mediaView','Biblioteca de imagens Imagens carregadas do dispositivo Actualizar'],['Vendas','salesView','Área de Vendas Em preparação'],['Trabalhos','worksView','Área de Trabalhos Em preparação']];
+ pages.forEach(([label,id,terms])=>{if((label+' '+terms).toLocaleLowerCase('pt').includes(q))hits.push({kind:'secção',label,sub:'Abrir área do painel',view:id});});
  cachedArticles.forEach(a=>{const hay=[a.title,a.summary,a.content_markdown,a.category,a.slug,a.source_name].join(' ').toLocaleLowerCase('pt');if(hay.includes(q))hits.push({kind:'artigo',label:a.title,sub:'Artigos · '+(a.category||'Sem categoria'),article:a.id});});
  cachedCategories.forEach(c=>{if(c.name.toLocaleLowerCase('pt').includes(q))hits.push({kind:'categoria',label:c.name,sub:'Categorias',view:'categoriesView'});});
  cachedMedia.forEach(m=>{if(m.name.toLocaleLowerCase('pt').includes(q)||m.path.toLocaleLowerCase('pt').includes(q))hits.push({kind:'imagem',label:m.name,sub:'Média · imagem carregada',view:'mediaView'});});
