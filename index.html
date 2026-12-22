@@ -226,6 +226,11 @@ button:active{transform:translateY(1px)}
   .favorite-card{flex:0 0 158px;min-height:158px;scroll-snap-align:start}
 }
 
+
+/* Base limpa do Dashboard: área branca para reconstrução faseada. */
+#dashboard{min-height:calc(100vh - 180px);background:#fff}
+#dashboard .dashboard-blank{min-height:calc(100vh - 210px);background:#fff}
+#dashboard .dashboard-runtime{display:none!important}
 </style>
 </head>
 <body>
@@ -251,21 +256,13 @@ button:active{transform:translateY(1px)}
 <div class="topbar"><div class="global-search"><button type="button" id="searchToggle" aria-label="Abrir pesquisa" title="Pesquisar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><input id="globalSearch" type="search" placeholder="Pesquisar em todo o painel…" autocomplete="off" aria-label="Pesquisar em todo o painel"><div id="searchResults" class="search-results hidden"></div></div>
 <div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><img id="profileAvatar" class="profile-avatar hidden" alt=""><svg id="profileFallback" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Sessão iniciada</div><strong id="profileEmail"></strong><button type="button" id="profileEdit" class="profile-logout">Editar perfil</button><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
 <div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1></div><div id="pageActions"></div></div>
-<section id="dashboard" class="section-view active">
-<div class="dashboard-layout"><div class="dashboard-main">
-<div class="stats"><div class="stat"><div class="stat-label">Nível de visibilidade</div><div class="stat-value" id="visibilityLevel">—</div><div class="stat-note">Com base nos conteúdos publicados</div></div><div class="stat"><div class="stat-label">Resumo de visibilidade</div><div class="stat-value" id="visibilitySummary">—</div><div class="stat-note" id="visibilityNote">A aguardar dados</div></div><div class="stat"><div class="stat-label">Tráfego do website</div><div class="stat-value">—</div><div class="stat-note">Estatísticas de visitas ainda não ligadas</div></div></div>
-<div class="dashboard-section"><div class="dashboard-section-head"><div><span class="eyebrow">Espaço de trabalho</span><h2>Acesso rápido</h2></div><span class="dashboard-hint">As suas áreas de gestão</span></div>
-<div class="favorites-grid">
-<button class="favorite-card" data-go="articlesView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="favorite-title">Artigos</span><span class="favorite-description">Publicações, rascunhos e conteúdos do site.</span><span class="favorite-arrow">↗</span></button>
-<button class="favorite-card" data-go="categoriesView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="favorite-title">Categorias</span><span class="favorite-description">Organize os conteúdos por temas.</span><span class="favorite-arrow">↗</span></button>
-<button class="favorite-card" data-go="mediaView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span><span class="favorite-title">Memória</span><span class="favorite-description">Imagens carregadas a partir do dispositivo.</span><span class="favorite-arrow">↗</span></button>
-<button class="favorite-card future-card" data-go="salesView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 13h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></span><span class="favorite-title">Vendas</span><span class="favorite-description">Área preparada para futura implementação.</span><span class="favorite-arrow">↗</span></button>
-<button class="favorite-card future-card" data-go="worksView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span class="favorite-title">Portfólio</span><span class="favorite-description">Projectos, categorias e apresentação pública do website.</span><span class="favorite-arrow">↗</span></button>
-</div></div></div>
-<aside class="dashboard-aside" aria-label="Resumo do painel">
-<section class="dashboard-aside-card"><span class="eyebrow">Métricas do website</span><h2>Visitor Statistics</h2><p class="aside-description">Acompanhamento de visitas ao website.</p><div class="visitor-metrics"><div><strong id="visitorSessions">—</strong><span>Sessões únicas · 7 dias</span></div><div><strong id="visitorPageviews">—</strong><span>Visualizações registadas · 7 dias</span></div><div><strong id="visitorTotal">—</strong><span>Registos totais</span></div></div><p id="visitorStatsStatus" class="visitor-status">A recolher estatísticas próprias desde a activação.</p></section>
-<section class="dashboard-aside-card"><span class="eyebrow">Actualizações</span><h2>Recent Posts</h2><p class="aside-description">As publicações mais recentes do CMS.</p><div class="recent-posts" id="recentPosts"><div class="recent-empty">A carregar publicações…</div></div></section>
-</aside></div></section>
+<section id="dashboard" class="section-view active" aria-label="Painel em construção">
+<div class="dashboard-blank" aria-label="Área de trabalho vazia"></div>
+<div class="dashboard-runtime" aria-hidden="true">
+<span id="visibilityLevel"></span><span id="visibilitySummary"></span><span id="visibilityNote"></span>
+<span id="visitorSessions"></span><span id="visitorPageviews"></span><span id="visitorTotal"></span>
+</div>
+</section>
 <section id="articlesView" class="section-view"><div class="article-list" id="articles"></div><div class="article-pagination"><span class="article-page-label" id="articlePageLabel">A carregar…</span><div class="actions"><button type="button" class="secondary" id="articlesPrev">Anterior</button><button type="button" class="secondary" id="articlesNext">Seguinte</button></div></div><section class="article-featured-panel"><div class="featured-strip-heading"><div><span class="eyebrow">Selecção editorial</span><h2>Publicações em destaque</h2></div><span class="muted">Até 4 artigos publicados</span></div><div id="articleFeaturedStrip" class="article-featured-strip"><span class="muted">A carregar destaques…</span></div></section></section>
 <section id="editorView" class="section-view"><section class="panel"><form id="contentEditorForm">
 <input type="hidden" id="id">
