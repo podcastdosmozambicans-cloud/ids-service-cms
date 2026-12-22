@@ -441,7 +441,7 @@ async function showSession(session){
  if(session){
   currentSessionEmail=(session.user.email||'').toLowerCase();currentUserId=session.user.id;
   const {data:member}=await supabase.from('cms_team_members').select('role,status,full_name').eq('user_id',currentUserId).maybeSingle();
-  currentRole=member?.status==='active'?member.role:(currentSessionEmail==='podcastdosmozambicans@gmail.com'?'admin':'');
+  currentRole=member?(member.status==='active'?member.role:''):(currentSessionEmail==='podcastdosmozambicans@gmail.com'?'admin':'');
   if(!currentRole){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Esta conta ainda não tem permissões activas no CMS. Contacte um administrador.');return;}
   $('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;
   document.querySelectorAll('.nav [data-view]').forEach(button=>{button.classList.toggle('hidden',!roleAllows(button.dataset.view));});
