@@ -473,7 +473,7 @@ function roleAllows(view){
 }
 function showView(id,title){
  if(!roleAllows(id)){id=currentRole==='manager'?'salesView':'dashboard';title=id==='salesView'?'Vendas':'Painel';}
-if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','adminView'].includes(id)){
+if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','adminView','profileView'].includes(id)){
  sessionStorage.setItem('idsCmsCurrentView',id);
  sessionStorage.setItem('idsCmsCurrentViewTitle',title||'Painel');
 }
