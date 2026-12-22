@@ -260,6 +260,31 @@ button:active{transform:translateY(1px)}
 .visitor-growth-chart{width:100%;min-height:174px;overflow:hidden}
 .visitor-growth-chart svg{display:block;width:100%;height:auto;overflow:visible}
 .visitor-growth-empty{display:grid;place-items:center;min-height:150px;color:#89919d;font-size:11px;text-align:center}
+.dashboard-updates-card{width:calc((100% - 56px)/5*3 + 28px);min-width:0;margin:16px 0 0 auto;padding:19px 20px;background:#fff;border:1px solid #e9ebef;border-radius:12px;box-shadow:0 3px 14px rgba(20,24,32,.035)}
+.dashboard-updates-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.dashboard-updates-heading h2{margin:0;color:#20242b;font-size:15px;font-weight:750}
+.dashboard-updates-heading p{margin:4px 0 0;color:#89919d;font-size:11px}
+.dashboard-updates-mark{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;background:#fff7d2;color:#806500}
+.dashboard-updates-mark svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-visibility-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dashboard-visibility-item{min-width:0;padding:10px 9px;border:1px solid #edf0f3;border-radius:9px;background:#fafbfc}
+.dashboard-visibility-item strong{display:block;color:#202631;font-size:19px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+.dashboard-visibility-item span{display:block;margin-top:5px;color:#788292;font-size:10px;line-height:1.3}
+.dashboard-updates-list{display:grid;gap:0;margin-top:15px;border-top:1px solid #edf0f3}
+.dashboard-update-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:11px 0;border-bottom:1px solid #f0f2f4}
+.dashboard-update-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.dashboard-update-main strong{overflow:hidden;color:#303640;font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.dashboard-update-main small{color:#89919d;font-size:10px}
+.dashboard-update-status{flex:none;padding:5px 8px;border-radius:20px;background:#f1f3f5;color:#667080;font-size:9px;font-weight:750;white-space:nowrap}
+.dashboard-update-status.is-published{background:#eaf7ef;color:#287344}
+.dashboard-update-status.is-scheduled{background:#fff6df;color:#8a6500}
+.dashboard-update-status.is-draft{background:#f1f3f5;color:#667080}
+.dashboard-update-status.is-archived,.dashboard-update-status.is-lost{background:#fbeeee;color:#9a4545}
+.dashboard-update-status.is-won{background:#eaf7ef;color:#287344}
+.dashboard-updates-empty{padding:18px 0;color:#89919d;font-size:11px;text-align:center}
+.dashboard-updates-status{margin:10px 0 0;color:#89919d;font-size:10px;line-height:1.5}
+@media(max-width:760px){.dashboard-updates-card{width:100%;margin:12px 0 0;padding:16px}.dashboard-visibility-grid{gap:7px}.dashboard-visibility-item{padding:9px 7px}.dashboard-visibility-item strong{font-size:17px}.dashboard-visibility-item span{font-size:9px}}
+@media(max-width:390px){.dashboard-visibility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-update-row{align-items:flex-start}.dashboard-update-status{font-size:8px;padding:4px 6px}}
 @media(max-width:760px){.dashboard-metrics-card{width:100%;margin-top:12px;padding:16px}.dashboard-metrics-grid{gap:7px}.dashboard-metric{padding:10px}.dashboard-metric strong{font-size:19px}.dashboard-metric span{font-size:10px}.visitor-growth-chart{min-height:150px}}
 @media(max-width:390px){.dashboard-metrics-grid{grid-template-columns:1fr}.dashboard-metric{display:flex;align-items:center;justify-content:space-between;gap:12px}.dashboard-metric span{margin:0;text-align:right}}
 </style>
@@ -304,6 +329,17 @@ button:active{transform:translateY(1px)}
 </div>
 <div class="visitor-growth"><div class="visitor-growth-heading"><div><h3>Evolução do website</h3><span>Crescimento diário de visualizações · 7 dias</span></div><span class="visitor-growth-period">7 DIAS</span></div><div id="visitorGrowthChart" class="visitor-growth-chart" role="img" aria-label="Gráfico de evolução diária das visualizações">A carregar gráfico…</div></div>
 <p class="dashboard-metrics-status" id="visitorStatsStatus" role="status">A carregar métricas…</p>
+</section>
+<section class="dashboard-updates-card" aria-label="Actualizações e níveis de visibilidade">
+<div class="dashboard-updates-heading"><div><h2>Actualizações</h2><p>Conteúdos organizados pelo nível de visibilidade</p></div><span class="dashboard-updates-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8v4l2.5 2.5"/><circle cx="12" cy="12" r="9"/><path d="M7 3.8 4.5 6.3"/></svg></span></div>
+<div class="dashboard-visibility-grid" aria-label="Resumo por nível de visibilidade">
+<div class="dashboard-visibility-item"><strong id="updatesPublished">—</strong><span>Publicados</span></div>
+<div class="dashboard-visibility-item"><strong id="updatesScheduled">—</strong><span>Agendados</span></div>
+<div class="dashboard-visibility-item"><strong id="updatesDraft">—</strong><span>Rascunhos</span></div>
+<div class="dashboard-visibility-item"><strong id="updatesArchived">—</strong><span>Arquivados</span></div>
+</div>
+<div class="dashboard-updates-list" id="dashboardUpdatesList"><div class="dashboard-updates-empty">A carregar actualizações…</div></div>
+<p class="dashboard-updates-status" id="dashboardUpdatesStatus" role="status">A consultar artigos, portfólio e vendas.</p>
 </section>
 <div class="dashboard-runtime" aria-hidden="true">
 <span id="visibilityLevel"></span><span id="visibilitySummary"></span><span id="visibilityNote"></span>
@@ -407,6 +443,39 @@ function renderVisitorGrowth(rows,since){
  target.innerHTML='<svg viewBox="0 0 560 158" role="img" aria-label="Visualizações por dia nos últimos sete dias"><defs><linearGradient id="visitorGrowthFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f4c400" stop-opacity=".28"/><stop offset="100%" stop-color="#f4c400" stop-opacity="0"/></linearGradient></defs><path d="M24 30H536 M24 74H536 M24 118H536" fill="none" stroke="#edf0f3" stroke-width="1"/><polygon points="'+area+'" fill="url(#visitorGrowthFill)"/><polyline points="'+polyline+'" fill="none" stroke="#d6aa00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+points.map((point,i)=>'<circle cx="'+point.x+'" cy="'+point.y+'" r="4" fill="#fff" stroke="#c49a00" stroke-width="2"><title>'+counts[i].label+': '+counts[i].value+' visualizações</title></circle>').join('')+counts.map((day,i)=>'<text x="'+points[i].x+'" y="145" text-anchor="middle" fill="#89919d" font-size="10">'+esc(day.label)+'</text>').join('')+'</svg>';
 }
 async function loadVisitorStats(){const status=$('visitorStatsStatus');try{const since=new Date(Date.now()-6*86400000).toISOString().slice(0,10);const [{data,error},{count:recentViews,recentError},{count:totalViews,totalError},{data:dailyRows,dailyError}]=await Promise.all([supabase.from('cms_visitor_events').select('visitor_hash').gte('visit_day',since).limit(10000),supabase.from('cms_visitor_events').select('id',{count:'exact',head:true}).gte('visit_day',since),supabase.from('cms_visitor_events').select('id',{count:'exact',head:true}),supabase.from('cms_visitor_events').select('visit_day').gte('visit_day',since).order('visit_day',{ascending:true}).range(0,9999)]);if(error||recentError||totalError||dailyError)throw error||recentError||totalError||dailyError;const unique=new Set((data||[]).map(row=>row.visitor_hash)).size;$('visitorSessions').textContent=unique.toLocaleString('pt-MZ');$('visitorPageviews').textContent=(recentViews||0).toLocaleString('pt-MZ');$('visitorTotal').textContent=(totalViews||0).toLocaleString('pt-MZ');renderVisitorGrowth(dailyRows||[],since);if(status)status.textContent='Dados dos registos de visita do website. A área de gestão não é contabilizada; não são recolhidos IP ou dados pessoais.';}catch(error){if(status)status.textContent='Não foi possível carregar as métricas: '+(error?.message||'erro desconhecido');}}
+async function loadDashboardUpdates(){
+ const list=$('dashboardUpdatesList');const status=$('dashboardUpdatesStatus');if(!list)return;
+ list.innerHTML='<div class="dashboard-updates-empty">A carregar actualizações…</div>';
+ const [articlesResult,worksResult,salesResult]=await Promise.all([
+  supabase.from('cms_articles').select('id,title,status,created_at,published_at,scheduled_at').order('created_at',{ascending:false}).limit(100),
+  supabase.from('cms_works').select('id,title,status,created_at,updated_at,published_at,scheduled_at').order('updated_at',{ascending:false,nullsFirst:false}).limit(100),
+  supabase.from('cms_sales').select('id,customer_name,description,status,created_at,updated_at').order('updated_at',{ascending:false,nullsFirst:false}).limit(100)
+ ]);
+ const errors=[articlesResult.error,worksResult.error,salesResult.error].filter(Boolean);
+ if(errors.length){list.innerHTML='<div class="dashboard-updates-empty">Não foi possível carregar todas as actualizações.</div>';if(status)status.textContent='Erro ao consultar actualizações: '+errors.map(e=>e.message).join(' · ');return;}
+ const articles=articlesResult.data||[],works=worksResult.data||[],sales=salesResult.data||[];
+ const content=[...articles.map(x=>({...x,kind:'Artigo',label:x.title})),...works.map(x=>({...x,kind:'Portfólio',label:x.title}))];
+ const counts={published:0,scheduled:0,draft:0,archived:0};
+ content.forEach(item=>{const key=['published','scheduled','draft','archived'].includes(item.status)?item.status:'draft';counts[key]++;});
+ $('updatesPublished').textContent=counts.published.toLocaleString('pt-MZ');
+ $('updatesScheduled').textContent=counts.scheduled.toLocaleString('pt-MZ');
+ $('updatesDraft').textContent=counts.draft.toLocaleString('pt-MZ');
+ $('updatesArchived').textContent=counts.archived.toLocaleString('pt-MZ');
+ const salesLabels={lead:'Potencial cliente',quoted:'Orçamento enviado',won:'Fechado',lost:'Perdido'};
+ const contentLabels={published:'Publicado',scheduled:'Agendado',draft:'Rascunho',archived:'Arquivado'};
+ const entries=[
+  ...content.map(item=>({label:item.label,kind:item.kind,status:item.status||'draft',date:item.updated_at||item.published_at||item.created_at})),
+  ...sales.map(item=>({label:item.customer_name||item.description||'Oportunidade de venda',kind:'Venda',status:item.status||'lead',date:item.updated_at||item.created_at}))
+ ].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,6);
+ const statusClass={published:'is-published',scheduled:'is-scheduled',draft:'is-draft',archived:'is-archived',won:'is-won',lost:'is-lost'};
+ list.innerHTML=entries.length?entries.map(item=>{
+  const label=contentLabels[item.status]||salesLabels[item.status]||'Em análise';
+  const cls=statusClass[item.status]||'';
+  const date=item.date&&!Number.isNaN(new Date(item.date).getTime())?new Date(item.date).toLocaleDateString('pt-MZ'):'Sem data';
+  return '<div class="dashboard-update-row"><div class="dashboard-update-main"><strong title="'+esc(item.label)+'">'+esc(item.label)+'</strong><small>'+esc(item.kind)+' · '+date+'</small></div><span class="dashboard-update-status '+cls+'">'+esc(label)+'</span></div>';
+ }).join(''):'<div class="dashboard-updates-empty">Ainda não existem actualizações registadas.</div>';
+ if(status)status.textContent='Resumo de visibilidade de artigos e portfólio; actividade comercial apresentada separadamente.';
+}
 function renderRecentPosts(){
  const target=$('recentPosts');if(!target)return;
  const recent=[...cachedArticles].sort((a,b)=>new Date(b.published_at||b.created_at||0)-new Date(a.published_at||a.created_at||0)).slice(0,5);
@@ -612,7 +681,7 @@ else if(id==='editorView') actions.innerHTML='<button class="back-button" type="
 else if(id==='categoriesView') actions.innerHTML='<button class="new-button" id="newCategory" type="button">+ Nova categoria</button>';
 else if(id==='worksView') actions.innerHTML='<button class="new-button" id="newWork" type="button">+ Novo trabalho</button><button class="secondary" id="manageWorkCategories" type="button">Categorias</button><button class="secondary" id="managePortfolioSettings" type="button">Editar apresentação</button>';
 else actions.innerHTML='';
-if(id==='dashboard')loadVisitorStats();
+if(id==='dashboard'){loadVisitorStats();loadDashboardUpdates();}
 if(id==='categoriesView') loadCategories();
 if(id==='mediaView') loadMedia();
 if(id==='worksView'){loadWorks();loadPortfolioSettings();}
