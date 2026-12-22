@@ -11,9 +11,9 @@ header{background:var(--black);color:white;border-bottom:5px solid var(--yellow)
 header strong{letter-spacing:.14em;color:var(--yellow);font-size:12px}header h1{margin:5px 0 0;font-size:26px}
 main{max-width:1080px;margin:32px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 5px 20px #0f172a08}
 /* Ecrã de autenticação: cartão compacto e centrado, sem alterar o painel de edição. */
-main:has(#login:not(.hidden)){max-width:480px;min-height:calc(100vh - 105px);display:flex;flex-direction:column;justify-content:center}
-#login{width:100%;max-width:440px;margin:0 auto 20px}
-main:has(#login:not(.hidden)) #message{width:100%}
+main.login-mode{width:calc(100% - 36px);max-width:420px;min-height:calc(100vh - 105px);margin:0 auto;padding:0;display:flex;flex-direction:column;justify-content:center}
+#login{width:100%;max-width:400px;margin:0 auto 20px}
+main.login-mode #message{width:100%}
 h2{margin:0 0 14px;color:var(--blue)}label{display:block;font-weight:650;margin:12px 0 5px}
 input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
 textarea{min-height:110px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -67,7 +67,7 @@ $('articles').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>removeA
 msg(data.length+' conteúdo(s) carregado(s).');}
 function edit(a){$('id').value=a.id;$('title').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('internal').value=String(a.is_internal);$('formTitle').textContent='Editar conteúdo';window.scrollTo({top:0,behavior:'smooth'});}
 async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
-async function showSession(session){if(session){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('user').textContent=session.user.email;await load();}else{$('app').classList.add('hidden');$('login').classList.remove('hidden');msg('Entre com o e-mail administrador podcastdosmozambicans@gmail.com.');}}
+async function showSession(session){if(session){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('user').textContent=session.user.email;await load();}else{$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Entre com o e-mail administrador podcastdosmozambicans@gmail.com.');}}
 $('passwordForm').onsubmit=async e=>{e.preventDefault();$('passwordBtn').disabled=true;msg('A validar acesso…');const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim().toLowerCase(),password:$('password').value});msg(error?'Não foi possível entrar: '+error.message:'Acesso validado. A abrir o painel…');$('passwordBtn').disabled=false;};
 $('recoverBtn').onclick=async()=>{const email=$('email').value.trim().toLowerCase();if(!email){msg('Introduza primeiro o e-mail administrador.');return;}$('recoverBtn').disabled=true;msg('A solicitar recuperação de palavra-passe…');const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:base});msg(error?'Não foi possível solicitar recuperação: '+error.message:'Pedido aceite. Verifique a caixa de entrada e o spam.');$('recoverBtn').disabled=false;};
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;msg('A solicitar link de acesso…');const {error}=await supabase.auth.signInWithOtp({email:$('magicEmail').value.trim().toLowerCase(),options:{emailRedirectTo:base}});msg(error?'Não foi possível enviar: '+error.message:'Pedido aceite. Verifique a caixa de entrada e o spam. O link deve abrir este painel.');$('loginBtn').disabled=false;};
