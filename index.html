@@ -227,13 +227,13 @@ button:active{transform:translateY(1px)}
 }
 
 
-/* Base limpa do Dashboard: área branca para reconstrução faseada. */
-#dashboard{min-height:calc(100vh - 180px);background:#fff}
-#dashboard .dashboard-blank{min-height:calc(100vh - 210px);background:#fff}
+/* Fundo original do Dashboard: preserva a superfície cinza-clara do workspace. */
+#dashboard{min-height:calc(100vh - 180px);background:transparent}
+#dashboard .dashboard-blank{min-height:calc(100vh - 210px);background:transparent}
 #dashboard .dashboard-runtime{display:none!important}
 
 /* Cinco módulos principais numa única fila, com cartões uniformes. */
-#dashboard{min-height:calc(100vh - 180px);background:#fff}
+#dashboard{min-height:calc(100vh - 180px);background:transparent}
 .dashboard-module-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;width:100%;padding:4px 0}
 .dashboard-module-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-width:0;min-height:142px;margin:0;padding:20px;background:#fff;border:1px solid #e9ebef;border-radius:12px;color:#20242b;text-align:left;box-shadow:0 3px 14px rgba(20,24,32,.035);transition:border-color .18s,transform .18s,box-shadow .18s}
 .dashboard-module-card:hover{border-color:#e5c84c;box-shadow:0 7px 20px rgba(20,24,32,.07);transform:translateY(-2px);filter:none}
