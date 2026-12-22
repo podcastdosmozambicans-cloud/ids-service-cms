@@ -136,7 +136,30 @@ $('articleTitle').addEventListener('input',()=>{if(!$('slug').dataset.manual){$(
 $('slug').addEventListener('input',()=>{$('slug').dataset.manual='1'});
 function slugify(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function reset(){ articleForm.reset();$('slug').dataset.manual='';$('id').value='';$('category').value='Geral';$('source').value='IDS SERVICE';$('status').value='draft';$('internal').value='true';$('formTitle').textContent='Nova publicação';$('image').value='';}
+function reset(){
+  // Limpeza explícita: não depender do método nativo reset() nem de IDs globais.
+  const form=document.querySelector('#editorView form#contentEditorForm');
+  if(!form || form.tagName!=='FORM') throw new Error('O formulário de publicação não está disponível.');
+  form.querySelectorAll('input, textarea, select').forEach(field=>{
+    if(field.type==='file') field.value='';
+    else if(field.type==='checkbox' || field.type==='radio') field.checked=field.defaultChecked;
+    else if(field.tagName==='SELECT') field.selectedIndex=0;
+    else field.value=field.defaultValue;
+  });
+  $('id').value='';
+  $('articleTitle').value='';
+  $('slug').value='';
+  $('slug').dataset.manual='';
+  $('category').value='Geral';
+  $('summary').value='';
+  $('content').value='';
+  $('cover').value='';
+  $('source').value='IDS SERVICE';
+  $('sourceUrl').value='';
+  $('status').value='draft';
+  $('internal').value='true';
+  $('formTitle').textContent='Nova publicação';
+}
 async function load(){msg('A carregar conteúdos…');const {data,error}=await supabase.from('cms_articles').select('*').order('published_at',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});if(error){msg('Erro ao carregar: '+error.message);return}
 const published=data.filter(a=>a.status==='published').length;const total=data.length;const percent=total?Math.round(published/total*100):0;$('visibilityLevel').textContent=published?'Activa':'Sem publicações';$('visibilitySummary').textContent=published+' / '+total;$('visibilityNote').textContent=percent+'% dos conteúdos estão publicados';
 const visible=data.slice(0,30);$('articles').innerHTML=visible.length?visible.map((a,i)=>`<button class="article-title" type="button" data-edit="${a.id}"><span class="article-number">${String(i+1).padStart(2,'0')}</span><span>${esc(a.title)}</span></button>`).join(''):'<div class="article-empty">Ainda não existem conteúdos publicados.</div>';
