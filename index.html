@@ -231,6 +231,16 @@ button:active{transform:translateY(1px)}
 #dashboard{min-height:calc(100vh - 180px);background:#fff}
 #dashboard .dashboard-blank{min-height:calc(100vh - 210px);background:#fff}
 #dashboard .dashboard-runtime{display:none!important}
+
+/* Cinco módulos principais numa única fila, com cartões uniformes. */
+#dashboard{min-height:calc(100vh - 180px);background:#fff}
+.dashboard-module-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;width:100%;padding:4px 0}
+.dashboard-module-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-width:0;min-height:142px;margin:0;padding:20px;background:#fff;border:1px solid #e9ebef;border-radius:12px;color:#20242b;text-align:left;box-shadow:0 3px 14px rgba(20,24,32,.035);transition:border-color .18s,transform .18s,box-shadow .18s}
+.dashboard-module-card:hover{border-color:#e5c84c;box-shadow:0 7px 20px rgba(20,24,32,.07);transform:translateY(-2px);filter:none}
+.dashboard-module-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fff7d2;color:#806500}
+.dashboard-module-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-module-title{font-size:14px;font-weight:700;line-height:1.25}
+@media(max-width:760px){.dashboard-module-row{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;padding:4px 2px 12px;scroll-snap-type:x mandatory}.dashboard-module-card{flex:0 0 148px;min-height:132px;padding:17px;scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -256,8 +266,14 @@ button:active{transform:translateY(1px)}
 <div class="topbar"><div class="global-search"><button type="button" id="searchToggle" aria-label="Abrir pesquisa" title="Pesquisar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><input id="globalSearch" type="search" placeholder="Pesquisar em todo o painel…" autocomplete="off" aria-label="Pesquisar em todo o painel"><div id="searchResults" class="search-results hidden"></div></div>
 <div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><img id="profileAvatar" class="profile-avatar hidden" alt=""><svg id="profileFallback" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Sessão iniciada</div><strong id="profileEmail"></strong><button type="button" id="profileEdit" class="profile-logout">Editar perfil</button><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
 <div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1></div><div id="pageActions"></div></div>
-<section id="dashboard" class="section-view active" aria-label="Painel em construção">
-<div class="dashboard-blank" aria-label="Área de trabalho vazia"></div>
+<section id="dashboard" class="section-view active" aria-label="Painel">
+<div class="dashboard-module-row" aria-label="Módulos principais">
+<button class="dashboard-module-card" type="button" data-go="articlesView"><span class="dashboard-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.75h8l4 4v12.5H6z"/><path d="M14 3.75v4h4M9 12h6M9 15.5h6"/></svg></span><span class="dashboard-module-title">Artigo</span></button>
+<button class="dashboard-module-card" type="button" data-go="categoriesView"><span class="dashboard-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><span class="dashboard-module-title">Categoria</span></button>
+<button class="dashboard-module-card" type="button" data-go="mediaView"><span class="dashboard-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m20.5 15-5-5L5 20"/></svg></span><span class="dashboard-module-title">Memória</span></button>
+<button class="dashboard-module-card" type="button" data-go="salesView"><span class="dashboard-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg></span><span class="dashboard-module-title">Vendas</span></button>
+<button class="dashboard-module-card" type="button" data-go="worksView"><span class="dashboard-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span class="dashboard-module-title">Portfólio</span></button>
+</div>
 <div class="dashboard-runtime" aria-hidden="true">
 <span id="visibilityLevel"></span><span id="visibilitySummary"></span><span id="visibilityNote"></span>
 <span id="visitorSessions"></span><span id="visitorPageviews"></span><span id="visitorTotal"></span>
