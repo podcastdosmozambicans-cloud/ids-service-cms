@@ -264,13 +264,13 @@ function reset(){
   $('sourceUrl').value='';
   $('status').value='draft';
   $('internal').value='true';
-  $('formTitle').textContent='Nova publicação';
+  $('pageTitle').textContent='Nova publicação';
 }
 async function load(){msg('A carregar conteúdos…');const {data,error}=await supabase.from('cms_articles').select('*').order('published_at',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});if(error){msg('Erro ao carregar: '+error.message);return}cachedArticles=data||[];await Promise.all([loadCategories(),loadMedia()]);
 const published=data.filter(a=>a.status==='published').length;const total=data.length;const percent=total?Math.round(published/total*100):0;$('visibilityLevel').textContent=published?'Activa':'Sem publicações';$('visibilitySummary').textContent=published+' / '+total;$('visibilityNote').textContent=percent+'% dos conteúdos estão publicados';
 const visible=data.slice(0,30);$('articles').innerHTML=visible.length?visible.map((a,i)=>`<button class="article-title" type="button" data-edit="${a.id}"><span class="article-number">${String(i+1).padStart(2,'0')}</span><span>${esc(a.title)}</span></button>`).join(''):'<div class="article-empty">Ainda não existem conteúdos publicados.</div>';
 $('articles').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{edit(data.find(a=>a.id===b.dataset.edit));showView('editorView','Editar publicação')});msg(data.length+' conteúdo(s) carregado(s).');}
-function edit(a){$('id').value=a.id;$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('internal').value=String(a.is_internal);$('formTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
+function edit(a){$('id').value=a.id;$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
 async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
 async function showSession(session){if(session){currentSessionEmail=session.user.email;$('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;showView('dashboard','Painel');await load();}else{currentSessionEmail='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Entre com o e-mail administrador podcastdosmozambicans@gmail.com.');}}
 $('togglePassword').onclick=()=>{const field=$('password');const visible=field.type==='password';field.type=visible?'text':'password';$('togglePassword').setAttribute('aria-label',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('title',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('aria-pressed',String(visible));};
@@ -305,7 +305,7 @@ function openNewArticleForm(e){
   try{
     reset();
     showView('editorView','Nova publicação');
-    $('formTitle').textContent='Nova publicação';
+    $('pageTitle').textContent='Nova publicação';
     window.scrollTo({top:0,behavior:'smooth'});
     $('articleTitle').focus();
   }catch(error){msg('Não foi possível abrir o formulário: '+(error?.message||error));}
