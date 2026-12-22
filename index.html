@@ -294,6 +294,57 @@ button:active{transform:translateY(1px)}
 @media(max-width:390px){.dashboard-visibility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-update-row{align-items:flex-start}.dashboard-update-status{font-size:8px;padding:4px 6px}}
 @media(max-width:760px){.dashboard-metrics-card{width:100%;margin-top:12px;padding:16px}.dashboard-metrics-grid{gap:7px}.dashboard-metric{padding:10px}.dashboard-metric strong{font-size:19px}.dashboard-metric span{font-size:10px}.visitor-growth-chart{min-height:150px}}
 @media(max-width:390px){.dashboard-metrics-grid{grid-template-columns:1fr}.dashboard-metric{display:flex;align-items:center;justify-content:space-between;gap:12px}.dashboard-metric span{margin:0;text-align:right}}
+
+/* Correcção estrutural final do Painel: três filas directas e independentes. */
+#dashboard.active{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row;
+  align-items:start;
+  gap:0;
+}
+#dashboard.active>.dashboard-module-row{
+  grid-column:1/-1;
+  grid-row:1;
+  order:initial;
+  width:100%;
+  min-width:0;
+}
+#dashboard.active>.dashboard-insights-row{
+  grid-column:1/-1;
+  grid-row:2;
+  order:initial;
+  display:grid;
+  grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+  margin-top:16px;
+}
+#dashboard.active>#dashboardProfileCard{
+  grid-column:1/-1;
+  grid-row:3;
+  order:initial;
+  position:relative!important;
+  inset:auto!important;
+  float:none!important;
+  clear:both;
+  display:grid;
+  width:100%;
+  min-width:0;
+  margin:16px 0 0!important;
+  transform:none!important;
+  align-self:stretch;
+}
+@media(max-width:760px){
+  #dashboard.active>.dashboard-insights-row{
+    grid-template-columns:minmax(0,1fr);
+  }
+  #dashboard.active>#dashboardProfileCard{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
 </style>
 </head>
 <body>
