@@ -213,6 +213,7 @@ button:active{transform:translateY(1px)}
 .article-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#fff;border:1px solid #eceff2;border-top:0;border-radius:0 0 13px 13px}.article-pagination button{margin:0;padding:8px 13px;font-size:12px}.article-pagination button:disabled{opacity:.4}.article-page-label{font-size:12px;color:#788292;font-weight:600}.category-chips{display:flex;flex-wrap:wrap;gap:8px;padding:17px 20px}.category-chip{display:inline-flex;padding:7px 11px;border-radius:999px;background:#fff8d8;color:#735b00;border:1px solid #f1dfa0;font-size:12px;font-weight:700}.category-chip:before{content:'#';margin-right:2px}.category-topbar{display:flex;justify-content:flex-end;padding:14px 16px 0}.category-topbar button{margin:0}.summary-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}.summary-tools small{color:#8a929d;font-size:11px}.summary-tools button{margin:0;padding:7px 10px;font-size:11px}.schedule-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.schedule-fields{grid-template-columns:1fr}.article-pagination{padding:12px}}
 .gallery-upload-panel{margin:16px 0;padding:14px;border:1px solid #e7e9ed;border-radius:12px;background:#fafafa}.gallery-upload-panel small{display:block;margin-top:6px;color:#7b8491;font-size:11px}.gallery-preview{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.gallery-preview img{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid #e1e4e8}.gallery-preview .muted{font-size:12px;color:#89919d}
 .works-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:18px}.works-card{overflow:hidden;border:1px solid #e8ebef;border-radius:13px;background:#fff}.works-card-image{position:relative;aspect-ratio:1.18/1;background:#f1f3f5;overflow:hidden}.works-card-image>img{width:100%;height:100%;object-fit:cover;display:block}.works-card-placeholder{height:100%;display:grid;place-items:center;background:#171717;color:#f2c400;font-weight:900;letter-spacing:.16em}.works-card-actions{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-end;gap:7px;padding:10px;background:linear-gradient(180deg,rgba(0,0,0,.48),transparent 50%);opacity:0;transition:opacity .2s}.works-card:hover .works-card-actions,.works-card:focus-within .works-card-actions{opacity:1}.works-card-actions button,.works-card-action-file{width:34px;height:34px;border:0;border-radius:8px;background:rgba(255,255,255,.95);color:#171717;display:grid;place-items:center;font-size:19px;font-weight:800;cursor:pointer}.works-card-actions .delete{color:#b42318}.works-card-action-file{position:relative}.works-card-action-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.works-card-info{display:grid;gap:5px;padding:12px 14px}.works-card-info strong{font-size:13px;color:#202631}.works-card-info span,.works-card-info small{font-size:11px;color:#7d8794}.works-card-info small{text-transform:capitalize}@media(max-width:600px){.works-card-actions{opacity:1}}
+.profile-avatar{width:100%;height:100%;object-fit:cover;border-radius:7px}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.admin-grid .panel h2,.section-view>.panel h2{margin:6px 0 18px;font-size:18px}.team-member{display:grid;grid-template-columns:minmax(0,1fr) 150px 130px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f2}.team-member:last-child{border-bottom:0}.team-member strong{display:block;font-size:13px}.team-member small{color:#7c8794;font-size:11px}.team-member select,.team-member button{margin:0}.team-member button{padding:8px 10px;font-size:11px}.team-status{font-size:11px;color:#687385}@media(max-width:760px){.admin-grid{grid-template-columns:1fr}.team-member{grid-template-columns:1fr 1fr}.team-member button{grid-column:2}}
 </style>
 </head>
 <body>
@@ -231,11 +232,12 @@ button:active{transform:translateY(1px)}
 <button data-view="mediaView"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>Média</button>
 <button data-view="salesView"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 13h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg>Vendas</button>
 <button data-view="worksView"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg>Portfólio</button>
+<button data-view="adminView"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M4 20a8 8 0 0 1 16 0M19 4l1 2 2 .5-2 1.5.3 2.5L19 9l-2.3 1.5.3-2.5-2-1.5 2-.5z"/></svg>Administração</button>
 </nav>
 <div class="sidebar-bottom"><button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>Terminar sessão</button></div></aside>
 <div class="workspace">
 <div class="topbar"><div class="global-search"><button type="button" id="searchToggle" aria-label="Abrir pesquisa" title="Pesquisar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><input id="globalSearch" type="search" placeholder="Pesquisar em todo o painel…" autocomplete="off" aria-label="Pesquisar em todo o painel"><div id="searchResults" class="search-results hidden"></div></div>
-<div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Sessão iniciada</div><strong id="profileEmail"></strong><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
+<div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><img id="profileAvatar" class="profile-avatar hidden" alt=""><svg id="profileFallback" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Sessão iniciada</div><strong id="profileEmail"></strong><button type="button" id="profileEdit" class="profile-logout">Editar perfil</button><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
 <div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1></div><div id="pageActions"></div></div>
 <section id="dashboard" class="section-view active">
 <div class="dashboard-layout"><div class="dashboard-main">
@@ -267,7 +269,18 @@ button:active{transform:translateY(1px)}
 </form></section></section>
 <section id="categoriesView" class="section-view"><section id="categoryFormPanel" class="panel hidden"><form id="categoryForm"><label for="categoryName">Nome da categoria</label><input id="categoryName" maxlength="60" required placeholder="Ex.: Marketing digital"><div class="actions"><button id="saveCategory">Guardar categoria</button><button type="button" class="secondary" id="cancelCategory">Cancelar</button></div></form></section><div class="article-list"><div class="category-topbar"><button type="button" class="new-button" id="newCategory">+ Nova categoria</button></div><div class="category-chips" id="categoryList"></div></div></section>
 <section id="mediaView" class="section-view"><div class="media-summary"><div><span class="eyebrow">Biblioteca de imagens</span><h2 id="mediaCount">A carregar imagens…</h2><p class="muted">São apresentadas apenas imagens carregadas a partir do dispositivo para o CMS.</p></div><button type="button" class="secondary" id="refreshMedia">Actualizar</button></div><div class="media-grid" id="mediaGrid"></div></section>
-<section id="salesView" class="section-view"><div class="article-list"><div class="future-row"><span class="article-number">01</span><span><strong>Área de Vendas</strong><small>Estrutura visual preparada. A gestão de vendas será implementada numa fase futura.</small></span><span class="future-label">Em preparação</span></div></div></section>
+<section id="salesView" class="section-view">
+<div class="panel"><h2 id="saleFormTitle">Registar oportunidade</h2><form id="saleForm"><input type="hidden" id="saleId"><div class="grid"><div><label for="saleCustomer">Cliente</label><input id="saleCustomer" required maxlength="160"></div><div><label for="saleAmount">Valor (MZN)</label><input id="saleAmount" type="number" min="0" step="0.01" required value="0"></div></div><label for="saleDescription">Descrição</label><textarea id="saleDescription" rows="3"></textarea><div class="grid"><div><label for="saleStatus">Estado</label><select id="saleStatus"><option value="lead">Potencial cliente</option><option value="quoted">Orçamento enviado</option><option value="won">Fechado</option><option value="lost">Perdido</option></select></div><div><label for="saleDueDate">Data de seguimento</label><input id="saleDueDate" type="date"></div></div><div class="actions"><button id="saveSale">Guardar oportunidade</button><button type="button" class="secondary" id="resetSale">Limpar</button></div></form></div>
+<div class="article-list"><div class="media-summary"><div><span class="eyebrow">Vendas</span><h2 id="salesCount">A carregar oportunidades…</h2></div></div><div id="salesList"></div></div></section>
+<section id="profileView" class="section-view">
+<section class="panel"><span class="eyebrow">Conta</span><h2>Meu perfil</h2><form id="profileForm"><label for="profileName">Nome completo</label><input id="profileName" maxlength="160"><div class="grid"><div><label for="profilePhone">Contacto</label><input id="profilePhone" type="tel" maxlength="40"></div><div><label for="profileLocation">Localização</label><input id="profileLocation" maxlength="120"></div></div><label for="profileImage">Fotografia de perfil</label><input id="profileImage" type="file" accept="image/jpeg,image/png,image/webp"><div class="actions"><button id="saveProfile">Guardar perfil</button></div></form></section>
+</section>
+<section id="adminView" class="section-view">
+<div class="admin-grid">
+<section class="panel"><span class="eyebrow">Equipa</span><h2>Convidar novo gestor</h2><form id="inviteForm"><label for="inviteName">Nome</label><input id="inviteName" maxlength="160"><label for="inviteEmail">E-mail</label><input id="inviteEmail" type="email" required><label for="inviteRole">Permissão</label><select id="inviteRole"><option value="editor">Editor — Painel, Artigos e Portfólio</option><option value="manager">Gestor — apenas Vendas</option><option value="admin">Administrador — acesso total</option></select><div class="actions"><button id="sendInvite">Enviar convite</button></div></form><p class="muted">O acesso só fica activo depois de o convidado confirmar o convite por e-mail.</p></section>
+</div>
+<section class="panel"><span class="eyebrow">Controlo de acesso</span><h2>Gestores do sistema</h2><div id="teamMembers">A carregar membros…</div></section>
+</section>
 <section id="worksView" class="section-view">
 <div id="worksListPanel"><div class="media-summary"><div><span class="eyebrow">Gestão do Portfólio</span><h2 id="worksCount">A carregar projectos…</h2><p class="muted">Cada projecto criado aqui corresponde a um item da página pública do Portfólio.</p></div></div><div class="article-list" id="worksList"></div></div>
 <section id="workEditorPanel" class="panel hidden"><form id="workEditorForm"><input type="hidden" id="workId">
@@ -291,7 +304,7 @@ const SUPABASE_KEY='sb_publishable_bJ24VT71Vhs9Irw9lX3S9g_un-JrxOF';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id), msg=t=>$('message').textContent=t;
 let cachedArticles=[],cachedCategories=[],cachedMedia=[],cachedWorks=[],cachedWorkCategories=[];
-let currentSessionEmail='';
+let currentSessionEmail='';let currentRole='';let currentUserId='';
 
 const articleForm=document.querySelector('#editorView form#contentEditorForm');
 if(!(articleForm instanceof HTMLFormElement)) throw new Error('O formulário de publicação não foi encontrado.');
@@ -373,16 +386,94 @@ async function saveArticleGallery(articleId){
  return {error:insertError};
 }
 function edit(a){$('id').value=a.id;$('galleryImages').value='';loadArticleGallery(a.id);$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('summary').dataset.generated='false';updateSummaryCount();$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleScheduleDate').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,10):'';$('articleScheduleTime').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(11,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
+async function loadProfile(){
+ const {data,error}=await supabase.from('cms_profiles').select('*').eq('user_id',currentUserId).maybeSingle();
+ if(error){msg('Não foi possível carregar o perfil: '+error.message);return;}
+ $('profileName').value=data?.full_name||'';
+ $('profilePhone').value=data?.phone||'';
+ $('profileLocation').value=data?.location||'';
+ if(data?.avatar_url){$('profileAvatar').src=data.avatar_url;$('profileAvatar').classList.remove('hidden');$('profileFallback').classList.add('hidden');}
+ else{$('profileAvatar').classList.add('hidden');$('profileFallback').classList.remove('hidden');}
+}
+$('profileForm').onsubmit=async e=>{
+ e.preventDefault();$('saveProfile').disabled=true;
+ let avatarUrl=null;const file=$('profileImage').files?.[0];
+ if(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){msg('A fotografia deve ser JPG, PNG ou WEBP até 5 MB.');$('saveProfile').disabled=false;return;}
+ const path='profiles/'+currentUserId+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
+ const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});
+ if(up.error){msg('Não foi possível carregar a fotografia: '+up.error.message);$('saveProfile').disabled=false;return;}
+ avatarUrl=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
+ const payload={user_id:currentUserId,full_name:$('profileName').value.trim(),phone:$('profilePhone').value.trim(),location:$('profileLocation').value.trim(),updated_at:new Date().toISOString()};
+ if(avatarUrl)payload.avatar_url=avatarUrl;
+ const {error}=await supabase.from('cms_profiles').upsert(payload,{onConflict:'user_id'});
+ if(error)msg('Não foi possível guardar o perfil: '+error.message);else{msg('Perfil actualizado.');await loadProfile();}
+ $('saveProfile').disabled=false;
+};
+async function loadTeamMembers(){
+ const target=$('teamMembers');target.textContent='A carregar membros…';
+ const {data,error}=await supabase.from('cms_team_members').select('id,user_id,email,full_name,role,status,created_at').order('created_at');
+ if(error){target.textContent='Não foi possível carregar membros: '+error.message;return;}
+ target.innerHTML=(data||[]).map(member=>'<div class="team-member"><div><strong>'+esc(member.full_name||member.email)+'</strong><small>'+esc(member.email)+'</small><br><span class="team-status">'+(member.user_id?'Conta associada':'Convite pendente')+'</span></div><select data-member-role="'+member.id+'"><option value="admin" '+(member.role==='admin'?'selected':'')+'>Administrador</option><option value="editor" '+(member.role==='editor'?'selected':'')+'>Editor</option><option value="manager" '+(member.role==='manager'?'selected':'')+'>Gestor</option></select><div><select data-member-status="'+member.id+'"><option value="active" '+(member.status==='active'?'selected':'')+'>Activo</option><option value="invited" '+(member.status==='invited'?'selected':'')+'>Convidado</option><option value="suspended" '+(member.status==='suspended'?'selected':'')+'>Suspenso</option></select><button type="button" class="secondary" data-save-member="'+member.id+'">Guardar</button></div></div>').join('')||'<p class="muted">Ainda não existem membros registados.</p>';
+ target.querySelectorAll('[data-save-member]').forEach(button=>button.onclick=async()=>{
+  const id=button.dataset.saveMember;const role=target.querySelector('[data-member-role="'+id+'"]').value;const status=target.querySelector('[data-member-status="'+id+'"]').value;
+  button.disabled=true;const {error}=await supabase.from('cms_team_members').update({role,status,updated_at:new Date().toISOString()}).eq('id',id);
+  msg(error?'Não foi possível actualizar o membro: '+error.message:'Permissões do membro actualizadas.');button.disabled=false;await loadTeamMembers();
+ });
+}
+$('inviteForm').onsubmit=async e=>{
+ e.preventDefault();$('sendInvite').disabled=true;msg('A enviar convite…');
+ const {data:{session}}=await supabase.auth.getSession();
+ const response=await fetch('https://kfldiswlmpfdemjvjivi.supabase.co/functions/v1/invite-cms-member',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:'sb_publishable_bJ24VT71Vhs9Irw9lX3S9g_un-JrxOF'},body:JSON.stringify({email:$('inviteEmail').value,role:$('inviteRole').value,full_name:$('inviteName').value})});
+ const result=await response.json();msg(response.ok?result.message:'Não foi possível enviar convite: '+(result.error||'Erro desconhecido.'));
+ $('sendInvite').disabled=false;if(response.ok){$('inviteForm').reset();await loadTeamMembers();}
+};
+async function loadSales(){
+ const target=$('salesList');target.textContent='A carregar oportunidades…';
+ const {data,error}=await supabase.from('cms_sales').select('*').order('created_at',{ascending:false});
+ if(error){$('salesCount').textContent='Não foi possível carregar vendas';target.textContent=error.message;return;}
+ $('salesCount').textContent=(data||[]).length+' oportunidade(s)';
+ target.innerHTML=(data||[]).map(item=>'<div class="article-title" style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><strong>'+esc(item.customer_name)+'</strong><small class="muted">'+esc(item.description||'')+' · '+Number(item.amount).toLocaleString('pt-MZ')+' MZN · '+esc(item.status)+'</small></div><div class="actions"><button type="button" class="secondary" data-edit-sale="'+item.id+'">Editar</button><button type="button" class="danger" data-delete-sale="'+item.id+'">Eliminar</button></div></div>').join('')||'<div class="article-empty">Ainda não existem oportunidades de venda.</div>';
+ target.querySelectorAll('[data-edit-sale]').forEach(button=>button.onclick=()=>{const item=data.find(x=>x.id===button.dataset.editSale);if(!item)return;$('saleId').value=item.id;$('saleCustomer').value=item.customer_name;$('saleAmount').value=item.amount;$('saleDescription').value=item.description;$('saleStatus').value=item.status;$('saleDueDate').value=item.due_date||'';$('saleFormTitle').textContent='Editar oportunidade';window.scrollTo({top:0,behavior:'smooth'});});
+ target.querySelectorAll('[data-delete-sale]').forEach(button=>button.onclick=async()=>{if(!confirm('Eliminar esta oportunidade?'))return;const {error}=await supabase.from('cms_sales').delete().eq('id',button.dataset.deleteSale);msg(error?'Erro ao eliminar: '+error.message:'Oportunidade eliminada.');await loadSales();});
+}
+$('saleForm').onsubmit=async e=>{e.preventDefault();$('saveSale').disabled=true;const id=$('saleId').value;const payload={customer_name:$('saleCustomer').value.trim(),description:$('saleDescription').value.trim(),amount:Number($('saleAmount').value),status:$('saleStatus').value,due_date:$('saleDueDate').value||null,updated_at:new Date().toISOString()};if(!id)payload.created_by=currentUserId;const result=id?await supabase.from('cms_sales').update(payload).eq('id',id):await supabase.from('cms_sales').insert(payload);msg(result.error?'Não foi possível guardar: '+result.error.message:'Oportunidade guardada.');$('saveSale').disabled=false;if(!result.error){$('saleForm').reset();$('saleId').value='';$('saleFormTitle').textContent='Registar oportunidade';await loadSales();}};
+$('resetSale').onclick=()=>{$('saleForm').reset();$('saleId').value='';$('saleFormTitle').textContent='Registar oportunidade';};
 async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
-async function showSession(session){if(session){currentSessionEmail=session.user.email;$('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;const savedView=sessionStorage.getItem('idsCmsCurrentView');const savedTitle=sessionStorage.getItem('idsCmsCurrentViewTitle');const validViews=['dashboard','articlesView','categoriesView','mediaView','salesView','worksView'];showView(validViews.includes(savedView)?savedView:'dashboard',validViews.includes(savedView)?(savedTitle||'Painel'):'Painel');await load();}else{currentSessionEmail='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Entre com o e-mail administrador podcastdosmozambicans@gmail.com.');}}
+async function showSession(session){
+ if(session){
+  currentSessionEmail=(session.user.email||'').toLowerCase();currentUserId=session.user.id;
+  const {data:member}=await supabase.from('cms_team_members').select('role,status,full_name').eq('user_id',currentUserId).maybeSingle();
+  currentRole=member?(member.status==='active'?member.role:''):(currentSessionEmail==='podcastdosmozambicans@gmail.com'?'admin':'');
+  if(!currentRole){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Esta conta ainda não tem permissões activas no CMS. Contacte um administrador.');return;}
+  $('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;
+  document.querySelectorAll('.nav [data-view]').forEach(button=>{button.classList.toggle('hidden',!roleAllows(button.dataset.view));});
+  $('profileButton').classList.remove('hidden');document.querySelector('.global-search').classList.toggle('hidden',currentRole==='manager');await loadProfile();
+  const savedView=sessionStorage.getItem('idsCmsCurrentView');const savedTitle=sessionStorage.getItem('idsCmsCurrentViewTitle');
+  const defaultView=currentRole==='manager'?'salesView':'dashboard';
+  const validViews=['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','adminView','profileView'];
+  const target=validViews.includes(savedView)&&roleAllows(savedView)?savedView:defaultView;
+  showView(target,target==='salesView'?'Vendas':target==='adminView'?'Administração':(savedTitle||'Painel'));
+  if(currentRole!=='manager')await load();
+ }else{
+  currentSessionEmail='';currentRole='';currentUserId='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');$('profileAvatar').classList.add('hidden');$('profileFallback').classList.remove('hidden');msg('Entre com o e-mail autorizado para o CMS.');
+ }
+}
 $('togglePassword').onclick=()=>{const field=$('password');const visible=field.type==='password';field.type=visible?'text':'password';$('togglePassword').setAttribute('aria-label',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('title',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('aria-pressed',String(visible));};
 $('passwordForm').onsubmit=async e=>{e.preventDefault();$('passwordBtn').disabled=true;msg('A validar acesso…');const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim().toLowerCase(),password:$('password').value});msg(error?'Não foi possível entrar: '+error.message:'Acesso validado. A abrir o painel…');$('passwordBtn').disabled=false;};
 $('recoverBtn').onclick=async()=>{const email=$('email').value.trim().toLowerCase();if(!email){msg('Introduza primeiro o e-mail administrador.');return;}$('recoverBtn').disabled=true;msg('A solicitar recuperação de palavra-passe…');const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:base});msg(error?'Não foi possível solicitar recuperação: '+error.message:'Pedido aceite. Verifique a caixa de entrada e o spam.');$('recoverBtn').disabled=false;};
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;msg('A solicitar link de acesso…');const {error}=await supabase.auth.signInWithOtp({email:$('magicEmail').value.trim().toLowerCase(),options:{emailRedirectTo:base}});msg(error?'Não foi possível enviar: '+error.message:'Pedido aceite. Verifique a caixa de entrada e o spam. O link deve abrir este painel.');$('loginBtn').disabled=false;};
 $('logout').onclick=async()=>{await supabase.auth.signOut();};
 $('reset').onclick=reset;
+function roleAllows(view){
+ if(view==='profileView')return Boolean(currentRole);
+ if(currentRole==='admin')return true;
+ if(currentRole==='manager')return view==='salesView';
+ if(currentRole==='editor')return ['dashboard','articlesView','editorView','categoriesView','mediaView','worksView'].includes(view);
+ return false;
+}
 function showView(id,title){
-if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksView'].includes(id)){
+ if(!roleAllows(id)){id=currentRole==='manager'?'salesView':'dashboard';title=id==='salesView'?'Vendas':'Painel';}
+if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','adminView','profileView'].includes(id)){
  sessionStorage.setItem('idsCmsCurrentView',id);
  sessionStorage.setItem('idsCmsCurrentViewTitle',title||'Painel');
 }
@@ -398,6 +489,9 @@ else actions.innerHTML='';
 if(id==='categoriesView') loadCategories();
 if(id==='mediaView') loadMedia();
 if(id==='worksView'){loadWorks();loadPortfolioSettings();}
+if(id==='profileView')loadProfile();
+if(id==='adminView')loadTeamMembers();
+if(id==='salesView')loadSales();
 bindPageActions();
 }
 function bindPageActions(){
@@ -484,6 +578,7 @@ async function loadMedia(){
 }
 $('refreshMedia').onclick=loadMedia;
 $('profileButton').onclick=()=>{$('profileMenu').classList.toggle('hidden');};
+$('profileEdit').onclick=()=>showView('profileView','Meu perfil');
 $('profileLogout').onclick=async()=>{await supabase.auth.signOut();};
 document.addEventListener('click',e=>{if(!e.target.closest('.profile-wrap'))$('profileMenu').classList.add('hidden');});
 function searchAll(query){
