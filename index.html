@@ -447,7 +447,7 @@ async function loadDashboardUpdates(){
  const list=$('dashboardUpdatesList');const status=$('dashboardUpdatesStatus');if(!list)return;
  list.innerHTML='<div class="dashboard-updates-empty">A carregar actualizações…</div>';
  const [articlesResult,worksResult,salesResult]=await Promise.all([
-  supabase.from('cms_articles').select('id,title,status,created_at,updated_at,published_at,scheduled_at').order('updated_at',{ascending:false,nullsFirst:false}).limit(100),
+  supabase.from('cms_articles').select('id,title,status,created_at,published_at,scheduled_at').order('created_at',{ascending:false}).limit(100),
   supabase.from('cms_works').select('id,title,status,created_at,updated_at,published_at,scheduled_at').order('updated_at',{ascending:false,nullsFirst:false}).limit(100),
   supabase.from('cms_sales').select('id,customer_name,description,status,created_at,updated_at').order('updated_at',{ascending:false,nullsFirst:false}).limit(100)
  ]);
