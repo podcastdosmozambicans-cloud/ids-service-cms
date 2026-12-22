@@ -252,7 +252,15 @@ button:active{transform:translateY(1px)}
 .dashboard-metric strong{display:block;color:#202631;font-size:23px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
 .dashboard-metric span{display:block;margin-top:6px;color:#788292;font-size:11px;line-height:1.35}
 .dashboard-metrics-status{margin:11px 0 0;color:#89919d;font-size:10px;line-height:1.5}
-@media(max-width:760px){.dashboard-metrics-card{width:100%;margin-top:12px;padding:16px}.dashboard-metrics-grid{gap:7px}.dashboard-metric{padding:10px}.dashboard-metric strong{font-size:19px}.dashboard-metric span{font-size:10px}}
+.visitor-growth{margin-top:18px;padding-top:16px;border-top:1px solid #edf0f3}
+.visitor-growth-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.visitor-growth-heading h3{margin:0;color:#252a32;font-size:13px;font-weight:750}
+.visitor-growth-heading span{display:block;margin-top:3px;color:#89919d;font-size:10px}
+.visitor-growth-period{flex:none;padding:5px 8px;border-radius:20px;background:#fff8d8;color:#806500;font-size:9px!important;font-weight:800;letter-spacing:.08em}
+.visitor-growth-chart{width:100%;min-height:174px;overflow:hidden}
+.visitor-growth-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.visitor-growth-empty{display:grid;place-items:center;min-height:150px;color:#89919d;font-size:11px;text-align:center}
+@media(max-width:760px){.dashboard-metrics-card{width:100%;margin-top:12px;padding:16px}.dashboard-metrics-grid{gap:7px}.dashboard-metric{padding:10px}.dashboard-metric strong{font-size:19px}.dashboard-metric span{font-size:10px}.visitor-growth-chart{min-height:150px}}
 @media(max-width:390px){.dashboard-metrics-grid{grid-template-columns:1fr}.dashboard-metric{display:flex;align-items:center;justify-content:space-between;gap:12px}.dashboard-metric span{margin:0;text-align:right}}
 </style>
 </head>
@@ -294,6 +302,7 @@ button:active{transform:translateY(1px)}
 <div class="dashboard-metric"><strong id="visitorPageviews">—</strong><span>Visualizações · 7 dias</span></div>
 <div class="dashboard-metric"><strong id="visitorTotal">—</strong><span>Visualizações totais</span></div>
 </div>
+<div class="visitor-growth"><div class="visitor-growth-heading"><div><h3>Evolução do website</h3><span>Crescimento diário de visualizações · 7 dias</span></div><span class="visitor-growth-period">7 DIAS</span></div><div id="visitorGrowthChart" class="visitor-growth-chart" role="img" aria-label="Gráfico de evolução diária das visualizações">A carregar gráfico…</div></div>
 <p class="dashboard-metrics-status" id="visitorStatsStatus" role="status">A carregar métricas…</p>
 </section>
 <div class="dashboard-runtime" aria-hidden="true">
@@ -389,7 +398,15 @@ function reset(){
   $('internal').value='true';
   $('pageTitle').textContent='Nova publicação';
 }
-async function loadVisitorStats(){const status=$('visitorStatsStatus');try{const since=new Date(Date.now()-6*86400000).toISOString().slice(0,10);const [{data,error},{count:recentViews,recentError},{count:totalViews,totalError}]=await Promise.all([supabase.from('cms_visitor_events').select('visitor_hash').gte('visit_day',since).limit(10000),supabase.from('cms_visitor_events').select('id',{count:'exact',head:true}).gte('visit_day',since),supabase.from('cms_visitor_events').select('id',{count:'exact',head:true})]);if(error||recentError||totalError)throw error||recentError||totalError;const unique=new Set((data||[]).map(row=>row.visitor_hash)).size;$('visitorSessions').textContent=unique.toLocaleString('pt-MZ');$('visitorPageviews').textContent=(recentViews||0).toLocaleString('pt-MZ');$('visitorTotal').textContent=(totalViews||0).toLocaleString('pt-MZ');if(status)status.textContent='Dados dos registos de visita do website. A área de gestão não é contabilizada; não são recolhidos IP ou dados pessoais.';}catch(error){if(status)status.textContent='Não foi possível carregar as métricas: '+(error?.message||'erro desconhecido');}}
+function renderVisitorGrowth(rows,since){
+ const target=$('visitorGrowthChart');if(!target)return;
+ const counts=Array.from({length:7},(_,i)=>{const d=new Date(since+'T00:00:00');d.setDate(d.getDate()+i);const key=d.toISOString().slice(0,10);return{key,label:d.toLocaleDateString('pt-MZ',{weekday:'short'}).replace('.',''),value:rows.filter(row=>row.visit_day===key).length};});
+ const max=Math.max(1,...counts.map(day=>day.value));const points=counts.map((day,i)=>({x:24+i*85.3,y:118-(day.value/max)*88}));
+ const polyline=points.map(point=>point.x+','+point.y).join(' ');
+ const area='24,118 '+polyline+' 536,118';
+ target.innerHTML='<svg viewBox="0 0 560 158" role="img" aria-label="Visualizações por dia nos últimos sete dias"><defs><linearGradient id="visitorGrowthFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f4c400" stop-opacity=".28"/><stop offset="100%" stop-color="#f4c400" stop-opacity="0"/></linearGradient></defs><path d="M24 30H536 M24 74H536 M24 118H536" fill="none" stroke="#edf0f3" stroke-width="1"/><polygon points="'+area+'" fill="url(#visitorGrowthFill)"/><polyline points="'+polyline+'" fill="none" stroke="#d6aa00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+points.map((point,i)=>'<circle cx="'+point.x+'" cy="'+point.y+'" r="4" fill="#fff" stroke="#c49a00" stroke-width="2"><title>'+counts[i].label+': '+counts[i].value+' visualizações</title></circle>').join('')+counts.map((day,i)=>'<text x="'+points[i].x+'" y="145" text-anchor="middle" fill="#89919d" font-size="10">'+esc(day.label)+'</text>').join('')+'</svg>';
+}
+async function loadVisitorStats(){const status=$('visitorStatsStatus');try{const since=new Date(Date.now()-6*86400000).toISOString().slice(0,10);const [{data,error},{count:recentViews,recentError},{count:totalViews,totalError},{data:dailyRows,dailyError}]=await Promise.all([supabase.from('cms_visitor_events').select('visitor_hash').gte('visit_day',since).limit(10000),supabase.from('cms_visitor_events').select('id',{count:'exact',head:true}).gte('visit_day',since),supabase.from('cms_visitor_events').select('id',{count:'exact',head:true}),supabase.from('cms_visitor_events').select('visit_day').gte('visit_day',since).order('visit_day',{ascending:true})]);if(error||recentError||totalError||dailyError)throw error||recentError||totalError||dailyError;const unique=new Set((data||[]).map(row=>row.visitor_hash)).size;$('visitorSessions').textContent=unique.toLocaleString('pt-MZ');$('visitorPageviews').textContent=(recentViews||0).toLocaleString('pt-MZ');$('visitorTotal').textContent=(totalViews||0).toLocaleString('pt-MZ');renderVisitorGrowth(dailyRows||[],since);if(status)status.textContent='Dados dos registos de visita do website. A área de gestão não é contabilizada; não são recolhidos IP ou dados pessoais.';}catch(error){if(status)status.textContent='Não foi possível carregar as métricas: '+(error?.message||'erro desconhecido');}}
 function renderRecentPosts(){
  const target=$('recentPosts');if(!target)return;
  const recent=[...cachedArticles].sort((a,b)=>new Date(b.published_at||b.created_at||0)-new Date(a.published_at||a.created_at||0)).slice(0,5);
