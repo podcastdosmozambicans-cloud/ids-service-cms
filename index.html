@@ -680,7 +680,7 @@ $('workTitle').addEventListener('input',()=>{if(!$('workSlug').dataset.manual)$(
 $('workSlug').addEventListener('input',()=>{$('workSlug').dataset.manual='1';});
 $('workCategory').addEventListener('change',suggestWorkDescription);
 $('workDescription').addEventListener('input',()=>{$('workDescription').dataset.manual='1';});
-async async function loadWorkCategories(){
+async function loadWorkCategories(){
  const select=$('workCategory');
  select.innerHTML='<option value="">A carregar categorias…</option>';
  const {data,error}=await supabase.from('cms_work_categories').select('id,name').order('name');
