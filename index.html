@@ -264,7 +264,7 @@ button:active{transform:translateY(1px)}
 <label for="summary">Resumo</label><textarea id="summary" maxlength="240" placeholder="Resumo automático (até 240 caracteres)"></textarea><div class="summary-tools"><small id="summaryCount">0 / 240 caracteres</small><button type="button" class="secondary" id="regenerateSummary">Gerar resumo do texto</button></div>
 <label>Editor de conteúdo</label>
 <div class="rich-toolbar" role="toolbar" aria-label="Ferramentas de formatação">
-<button type="button" data-rich-command="bold" title="Negrito"><strong>B</strong></button><button type="button" data-rich-command="italic" title="Itálico"><em>I</em></button><button type="button" data-rich-command="formatBlock" data-rich-value="H2" title="Título">H2</button><button type="button" data-rich-command="formatBlock" data-rich-value="H3" title="Subtítulo">H3</button><button type="button" data-rich-command="insertUnorderedList" title="Lista">• Lista</button><button type="button" data-rich-command="formatBlock" data-rich-value="BLOCKQUOTE" title="Citação">❝</button><button type="button" data-rich-command="createLink" title="Inserir ligação">Ligação</button><button type="button" data-rich-command="removeFormat" title="Limpar formatação">Limpar</button>
+<button type="button" data-rich-command="bold" title="Negrito"><strong>B</strong></button><button type="button" data-rich-command="italic" title="Itálico"><em>I</em></button><button type="button" data-rich-command="formatBlock" data-rich-value="H2" title="Título">H2</button><button type="button" data-rich-command="formatBlock" data-rich-value="H3" title="Subtítulo">H3</button><button type="button" data-rich-command="insertUnorderedList" title="Lista">• Lista</button><button type="button" data-rich-command="insertOrderedList" title="Lista numerada">1. Lista</button><button type="button" data-rich-command="formatBlock" data-rich-value="BLOCKQUOTE" title="Citação">❝</button><button type="button" data-rich-command="createLink" title="Inserir ligação">Ligação</button><button type="button" data-rich-command="removeFormat" title="Limpar formatação">Limpar</button>
 </div>
 <div id="richEditor" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto completo do artigo" data-placeholder="Escreva aqui o conteúdo do artigo…"></div>
 <textarea id="content" class="hidden" aria-hidden="true"></textarea>
@@ -379,6 +379,7 @@ function markdownToRichHtml(markdown=''){
   if(text.startsWith('## '))return '<h2>'+markdownInlineToHtml(text.slice(3))+'</h2>';
   if(text.startsWith('# '))return '<h2>'+markdownInlineToHtml(text.slice(2))+'</h2>';
   if(text.split('\n').every(line=>/^[-*] /.test(line)))return '<ul>'+text.split('\n').map(line=>'<li>'+markdownInlineToHtml(line.slice(2))+'</li>').join('')+'</ul>';
+  if(text.split('\n').every(line=>/^\d+\. /.test(line)))return '<ol>'+text.split('\n').map(line=>'<li>'+markdownInlineToHtml(line.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
   if(text.startsWith('> '))return '<blockquote>'+markdownInlineToHtml(text.split('\n').map(line=>line.replace(/^> ?/,'')).join(' '))+'</blockquote>';
   return '<p>'+markdownInlineToHtml(text).replace(/\n/g,'<br>')+'</p>';
  }).join('');
@@ -406,6 +407,7 @@ function syncRichEditor(){
  $('content').dispatchEvent(new Event('input',{bubbles:true}));
 }
 $('richEditor').addEventListener('input',syncRichEditor);
+document.querySelectorAll('[data-rich-command]').forEach(button=>button.addEventListener('mousedown',event=>event.preventDefault()));
 document.querySelectorAll('[data-rich-command]').forEach(button=>button.onclick=()=>{
  $('richEditor').focus();const command=button.dataset.richCommand;
  if(command==='createLink'){const url=prompt('Introduza o endereço da ligação (https:// ou mailto:):');if(url&&(/^(https?:\/\/|mailto:)/i.test(url)))document.execCommand(command,false,url);}
