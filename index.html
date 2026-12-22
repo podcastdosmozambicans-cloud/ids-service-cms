@@ -711,7 +711,7 @@ async function loadWorks(){
  $('worksList').querySelectorAll('[data-delete-work]').forEach(b=>b.onclick=async()=>{const w=cachedWorks.find(x=>x.id===b.dataset.deleteWork);if(!w||!confirm('Eliminar definitivamente o projecto “'+w.title+'”?'))return;const {error}=await supabase.from('cms_works').delete().eq('id',w.id);if(error)msg('Erro ao eliminar: '+error.message);else{msg('Projecto eliminado.');await loadWorks();await loadWorkCategories();}});
  await loadWorkCategories();
 }
-async async function openWorkEditor(w=null){
+async function openWorkEditor(w=null){
  if(!cachedWorkCategories.length){const loaded=await loadWorkCategories();if(!loaded){msg('Não foi possível abrir o formulário: as categorias do Portfólio não estão disponíveis.');return;}}
  $('worksListPanel').classList.add('hidden');$('workCategoriesPanel').classList.add('hidden');$('portfolioSettingsPanel').classList.add('hidden');$('workEditorPanel').classList.remove('hidden');
  $('workId').value=w?.id||'';$('workTitle').value=w?.title||'';$('workSlug').value=w?.slug||'';$('workSlug').dataset.manual=w?'1':'';
