@@ -177,6 +177,18 @@ button:active{transform:translateY(1px)}
 .nav{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:3px;scrollbar-width:thin}
 .nav button{width:auto;flex:0 0 auto;white-space:nowrap}
 }
+
+/* Pesquisa compacta: ícone independente imediatamente à esquerda do perfil. */
+.global-search{width:40px;height:40px;padding:0;gap:0;border:0;background:transparent;box-shadow:none;flex:0 0 40px;transition:width .2s ease}
+.global-search>button{width:40px;height:40px;margin:0;padding:10px;display:grid;place-items:center;background:#fff;border:1px solid #e7eaee;border-radius:50%;color:#596273;box-shadow:0 3px 14px rgba(16,24,40,.025)}
+.global-search>button:hover{background:#fffbed;color:#8b6d00}
+.global-search>button svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.global-search input{display:none}
+.global-search.search-open{width:230px;flex:0 1 230px;padding:0 10px;gap:8px;border:1px solid #e7eaee;background:#fff;border-radius:10px;box-shadow:0 3px 14px rgba(16,24,40,.025)}
+.global-search.search-open>button{width:26px;height:30px;padding:5px;border:0;border-radius:6px;box-shadow:none;flex:none}
+.global-search.search-open input{display:block;min-width:0}
+@media(max-width:760px){.global-search.search-open{width:min(220px,calc(100vw - 130px));flex-basis:min(220px,calc(100vw - 130px))}}
+
 </style>
 </head>
 <body>
@@ -198,7 +210,7 @@ button:active{transform:translateY(1px)}
 </nav>
 <div class="sidebar-bottom"><button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>Terminar sessão</button></div></aside>
 <div class="workspace">
-<div class="topbar"><div class="global-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="globalSearch" type="search" placeholder="Pesquisar em todo o painel…" autocomplete="off" aria-label="Pesquisar em todo o painel"><div id="searchResults" class="search-results hidden"></div></div>
+<div class="topbar"><div class="global-search"><button type="button" id="searchToggle" aria-label="Abrir pesquisa" title="Pesquisar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><input id="globalSearch" type="search" placeholder="Pesquisar em todo o painel…" autocomplete="off" aria-label="Pesquisar em todo o painel"><div id="searchResults" class="search-results hidden"></div></div>
 <div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Sessão iniciada</div><strong id="profileEmail"></strong><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
 <div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1></div><div id="pageActions"></div></div>
 <section id="dashboard" class="section-view active">
@@ -220,13 +232,25 @@ button:active{transform:translateY(1px)}
 <label for="content">Texto completo (Markdown)</label><textarea id="content" style="min-height:220px"></textarea>
 <div class="grid"><div><label for="cover">URL da imagem de capa</label><input id="cover" type="url" placeholder="https://…"></div><div><label for="image">Ou carregar imagem</label><input id="image" type="file" accept="image/*"></div></div>
 <div class="grid"><div><label for="source">Fonte</label><input id="source" value="IDS SERVICE"></div><div><label for="sourceUrl">Link da fonte</label><input id="sourceUrl" type="url"></div></div>
-<div class="grid"><div><label for="status">Estado</label><select id="status"><option value="draft">Rascunho</option><option value="published">Publicado</option><option value="archived">Arquivado</option></select></div><div><label for="internal">Origem</label><select id="internal"><option value="true">Conteúdo interno</option><option value="false">Fonte externa</option></select></div></div>
-<div class="actions"><button id="saveBtn">Guardar conteúdo</button><button type="button" class="secondary" id="reset">Limpar formulário</button></div>
+<div class="grid"><div><label for="status">Estado</label><select id="status"><option value="draft">Rascunho</option><option value="scheduled">Agendar publicação</option><option value="published">Publicado</option><option value="archived">Arquivado</option></select></div><div><label for="internal">Origem</label><select id="internal"><option value="true">Conteúdo interno</option><option value="false">Fonte externa</option></select></div></div>
+<div id="articleScheduleWrap" class="hidden"><label for="articleSchedule">Data e hora da publicação (Moçambique)</label><input id="articleSchedule" type="datetime-local"></div><div class="actions"><button id="saveBtn">Guardar conteúdo</button><button type="button" class="secondary" id="reset">Limpar formulário</button></div>
 </form></section></section>
 <section id="categoriesView" class="section-view"><div class="article-list" id="categoryList"></div><section id="categoryFormPanel" class="panel hidden"><form id="categoryForm"><label for="categoryName">Nome da categoria</label><input id="categoryName" maxlength="60" required placeholder="Ex.: Marketing digital"><div class="actions"><button id="saveCategory">Guardar categoria</button><button type="button" class="secondary" id="cancelCategory">Cancelar</button></div></form></section></section>
 <section id="mediaView" class="section-view"><div class="media-summary"><div><span class="eyebrow">Biblioteca de imagens</span><h2 id="mediaCount">A carregar imagens…</h2><p class="muted">São apresentadas apenas imagens carregadas a partir do dispositivo para o CMS.</p></div><button type="button" class="secondary" id="refreshMedia">Actualizar</button></div><div class="media-grid" id="mediaGrid"></div></section>
 <section id="salesView" class="section-view"><div class="article-list"><div class="future-row"><span class="article-number">01</span><span><strong>Área de Vendas</strong><small>Estrutura visual preparada. A gestão de vendas será implementada numa fase futura.</small></span><span class="future-label">Em preparação</span></div></div></section>
-<section id="worksView" class="section-view"><div class="article-list"><div class="future-row"><span class="article-number">01</span><span><strong>Área de Trabalhos</strong><small>Estrutura visual preparada para a futura gestão de trabalhos.</small></span><span class="future-label">Em preparação</span></div></div></section>
+<section id="worksView" class="section-view">
+<div id="worksListPanel"><div class="media-summary"><div><span class="eyebrow">Portfólio público</span><h2 id="worksCount">A carregar trabalhos…</h2><p class="muted">Projectos publicados no website IDS SERVICE.</p></div></div><div class="article-list" id="worksList"></div></div>
+<section id="workEditorPanel" class="panel hidden"><form id="workEditorForm"><input type="hidden" id="workId">
+<label for="workTitle">Título do trabalho</label><input id="workTitle" required maxlength="150">
+<div class="grid"><div><label for="workSlug">Endereço (slug)</label><input id="workSlug" placeholder="Gerado automaticamente"></div><div><label for="workCategory">Categoria</label><select id="workCategory" required></select></div></div>
+<label for="workDescription">Descrição do projecto</label><textarea id="workDescription" rows="4"></textarea><p class="muted">Sugestão automática baseada apenas no título e na categoria. Pode editar livremente.</p>
+<div class="grid"><div><label for="workCover">URL da imagem</label><input id="workCover" type="url" placeholder="https://…"></div><div><label for="workImage">Ou carregar imagem</label><input id="workImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div></div>
+<label for="workUrl">Link do projecto (opcional)</label><input id="workUrl" type="url" placeholder="https://…">
+<div class="grid"><div><label for="workStatus">Estado</label><select id="workStatus"><option value="draft">Rascunho</option><option value="scheduled">Agendar publicação</option><option value="published">Publicar imediatamente</option><option value="archived">Arquivado</option></select></div><div id="workScheduleWrap" class="hidden"><label for="workSchedule">Data e hora (Moçambique)</label><input id="workSchedule" type="datetime-local"></div></div>
+<div class="actions"><button id="saveWorkBtn">Guardar trabalho</button><button type="button" class="secondary" id="cancelWorkBtn">Cancelar</button></div></form></section>
+<section id="workCategoriesPanel" class="panel hidden"><h2>Categorias de Trabalhos</h2><div class="article-list" id="workCategoryList"></div><form id="workCategoryForm"><label for="workCategoryName">Nova categoria</label><div class="grid"><input id="workCategoryName" maxlength="60" required placeholder="Nome da categoria"><button id="saveWorkCategory">Adicionar categoria</button></div></form></section>
+<section id="portfolioSettingsPanel" class="panel hidden"><h2>Apresentação da página Portfólio</h2><form id="portfolioSettingsForm"><label for="portfolioHeading">Título da secção</label><input id="portfolioHeading" maxlength="100" required><label for="portfolioDescription">Descrição</label><textarea id="portfolioDescription" rows="3" required maxlength="300"></textarea><div class="actions"><button id="savePortfolioSettings">Guardar apresentação</button></div></form></section>
+</section>
 </div></section>
 </section>
 </main>
@@ -236,7 +260,7 @@ const SUPABASE_URL='https://kfldiswlmpfdemjvjivi.supabase.co';
 const SUPABASE_KEY='sb_publishable_bJ24VT71Vhs9Irw9lX3S9g_un-JrxOF';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id), msg=t=>$('message').textContent=t;
-let cachedArticles=[],cachedCategories=[],cachedMedia=[];
+let cachedArticles=[],cachedCategories=[],cachedMedia=[],cachedWorks=[],cachedWorkCategories=[];
 let currentSessionEmail='';
 
 const articleForm=document.querySelector('#editorView form#contentEditorForm');
@@ -267,6 +291,7 @@ function reset(){
   $('source').value='IDS SERVICE';
   $('sourceUrl').value='';
   $('status').value='draft';
+  $('articleSchedule').value='';$('articleScheduleWrap').classList.add('hidden');
   $('internal').value='true';
   $('pageTitle').textContent='Nova publicação';
 }
@@ -274,7 +299,7 @@ async function load(){msg('A carregar conteúdos…');const {data,error}=await s
 const published=data.filter(a=>a.status==='published').length;const total=data.length;const percent=total?Math.round(published/total*100):0;$('visibilityLevel').textContent=published?'Activa':'Sem publicações';$('visibilitySummary').textContent=published+' / '+total;$('visibilityNote').textContent=percent+'% dos conteúdos estão publicados';
 const visible=data.slice(0,30);$('articles').innerHTML=visible.length?visible.map((a,i)=>`<button class="article-title" type="button" data-edit="${a.id}"><span class="article-number">${String(i+1).padStart(2,'0')}</span><span>${esc(a.title)}</span></button>`).join(''):'<div class="article-empty">Ainda não existem conteúdos publicados.</div>';
 $('articles').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{edit(data.find(a=>a.id===b.dataset.edit));showView('editorView','Editar publicação')});msg(data.length+' conteúdo(s) carregado(s).');}
-function edit(a){$('id').value=a.id;$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
+function edit(a){$('id').value=a.id;$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleSchedule').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
 async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
 async function showSession(session){if(session){currentSessionEmail=session.user.email;$('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;showView('dashboard','Painel');await load();}else{currentSessionEmail='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Entre com o e-mail administrador podcastdosmozambicans@gmail.com.');}}
 $('togglePassword').onclick=()=>{const field=$('password');const visible=field.type==='password';field.type=visible?'text':'password';$('togglePassword').setAttribute('aria-label',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('title',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('aria-pressed',String(visible));};
@@ -291,15 +316,20 @@ const actions=$('pageActions');
 if(id==='articlesView') actions.innerHTML='<button class="new-button" id="newArticle" type="button">+ Nova publicação</button>';
 else if(id==='editorView') actions.innerHTML='<button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button>';
 else if(id==='categoriesView') actions.innerHTML='<button class="new-button" id="newCategory" type="button">+ Nova categoria</button>';
+else if(id==='worksView') actions.innerHTML='<button class="new-button" id="newWork" type="button">+ Novo trabalho</button><button class="secondary" id="manageWorkCategories" type="button">Categorias</button><button class="secondary" id="managePortfolioSettings" type="button">Página Portfólio</button>';
 else actions.innerHTML='';
 if(id==='categoriesView') loadCategories();
 if(id==='mediaView') loadMedia();
+if(id==='worksView'){loadWorks();loadWorkCategories();loadPortfolioSettings();}
 bindPageActions();
 }
 function bindPageActions(){
 const n=$('newArticle');if(n)n.onclick=openNewArticleForm;
 const back=$('backToArticles');if(back)back.onclick=()=>showView('articlesView','Artigos');
 const nc=$('newCategory');if(nc)nc.onclick=()=>{$('categoryFormPanel').classList.remove('hidden');$('categoryName').value='';$('categoryName').focus();};
+const nw=$('newWork');if(nw)nw.onclick=()=>openWorkEditor();
+const wc=$('manageWorkCategories');if(wc)wc.onclick=()=>{$('workCategoriesPanel').classList.toggle('hidden');$('portfolioSettingsPanel').classList.add('hidden');};
+const ps=$('managePortfolioSettings');if(ps)ps.onclick=()=>{$('portfolioSettingsPanel').classList.toggle('hidden');$('workCategoriesPanel').classList.add('hidden');};
 }
 document.querySelectorAll('.nav [data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view,b.textContent.trim()));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const id=b.dataset.go;const nav=document.querySelector('.nav [data-view="'+id+'"]');showView(id,nav?nav.textContent.trim():'Painel');});
@@ -320,7 +350,7 @@ document.addEventListener('click',e=>{
   if(target) openNewArticleForm(e);
 },true);
 articleForm.onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;msg('A guardar conteúdo…');let cover=$('cover').value.trim()||null;const file=$('image').files[0];if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){msg('Formato não permitido. Use JPG, PNG, WEBP ou GIF.');$('saveBtn').disabled=false;return;}if(file.size>5*1024*1024){msg('A imagem excede o limite de 5 MB.');$('saveBtn').disabled=false;return;}const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const path=slugify($('articleTitle').value)+'/'+crypto.randomUUID()+'-'+safe;const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});if(up.error){msg('Erro no carregamento da imagem: '+up.error.message);$('saveBtn').disabled=false;return;}cover=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
-const status=$('status').value;const payload={title:$('articleTitle').value.trim(),slug:$('slug').value.trim()||slugify($('articleTitle').value),category:$('category').value.trim()||'Geral',summary:$('summary').value.trim(),content_markdown:$('content').value,cover_image_url:cover,source_name:$('source').value.trim()||'IDS SERVICE',source_url:$('sourceUrl').value.trim()||null,status,is_internal:$('internal').value==='true',published_at:status==='published'?new Date().toISOString():null};
+const status=$('status').value;let scheduledAt=null;if(status==='scheduled'){if(!$('articleSchedule').value){msg('Escolha a data e a hora da publicação.');$('saveBtn').disabled=false;return;}scheduledAt=new Date($('articleSchedule').value+'+02:00').toISOString();if(new Date(scheduledAt)<=new Date()){msg('A data agendada deve estar no futuro.');$('saveBtn').disabled=false;return;}}const payload={title:$('articleTitle').value.trim(),slug:$('slug').value.trim()||slugify($('articleTitle').value),category:$('category').value.trim()||'Geral',summary:$('summary').value.trim(),content_markdown:$('content').value,cover_image_url:cover,source_name:$('source').value.trim()||'IDS SERVICE',source_url:$('sourceUrl').value.trim()||null,status,is_internal:$('internal').value==='true',scheduled_at:scheduledAt,published_at:status==='published'?new Date().toISOString():null};
 const id=$('id').value;const result=id?await supabase.from('cms_articles').update(payload).eq('id',id):await supabase.from('cms_articles').insert(payload);if(result.error){msg(result.error.code==='23505'?'Este endereço (slug) já existe. Escolha outro.':'Não foi possível guardar: '+result.error.message);}else{msg('Conteúdo guardado com sucesso.');reset();await load();showView('articlesView','Artigos');}$('saveBtn').disabled=false;};
 
 async function loadCategories(){
@@ -372,15 +402,18 @@ document.addEventListener('click',e=>{if(!e.target.closest('.profile-wrap'))$('p
 function searchAll(query){
  const q=query.trim().toLocaleLowerCase('pt');if(!q){$('searchResults').classList.add('hidden');$('searchResults').innerHTML='';return;}
  const hits=[];
- const pages=[['Painel','dashboard','Área administrativa Acesso rápido Nível de visibilidade Resumo de visibilidade Tráfego do website Estatísticas de visitas'],['Artigos','articlesView','Biblioteca de conteúdos Nova publicação Rascunho Publicado Arquivado'],['Categorias','categoriesView','Lista de categorias Nova categoria Guardar categoria'],['Média','mediaView','Biblioteca de imagens Imagens carregadas do dispositivo Actualizar'],['Vendas','salesView','Área de Vendas Em preparação'],['Trabalhos','worksView','Área de Trabalhos Em preparação']];
+ const pages=[['Painel','dashboard','Área administrativa Acesso rápido Nível de visibilidade Resumo de visibilidade Tráfego do website Estatísticas de visitas'],['Artigos','articlesView','Biblioteca de conteúdos Nova publicação Rascunho Agendar Publicado Arquivado'],['Categorias','categoriesView','Lista de categorias Nova categoria Guardar categoria'],['Média','mediaView','Biblioteca de imagens Imagens carregadas do dispositivo Actualizar'],['Vendas','salesView','Área de Vendas Em preparação'],['Trabalhos','worksView','Portfólio Novo trabalho Categorias Websites Perfil institucional Identidade visual Campanhas digitais Arquitectura']];
  pages.forEach(([label,id,terms])=>{if((label+' '+terms).toLocaleLowerCase('pt').includes(q))hits.push({kind:'secção',label,sub:'Abrir área do painel',view:id});});
  cachedArticles.forEach(a=>{const hay=[a.title,a.summary,a.content_markdown,a.category,a.slug,a.source_name,a.source_url,a.status].join(' ').toLocaleLowerCase('pt');if(hay.includes(q))hits.push({kind:'artigo',label:a.title,sub:'Artigos · '+(a.category||'Sem categoria'),article:a.id});});
  cachedCategories.forEach(c=>{if(c.name.toLocaleLowerCase('pt').includes(q))hits.push({kind:'categoria',label:c.name,sub:'Categorias',view:'categoriesView'});});
  if(currentSessionEmail.toLocaleLowerCase('pt').includes(q))hits.push({kind:'perfil',label:currentSessionEmail,sub:'Perfil administrativo',view:'dashboard'});
  cachedMedia.forEach(m=>{if(m.name.toLocaleLowerCase('pt').includes(q)||m.path.toLocaleLowerCase('pt').includes(q))hits.push({kind:'imagem',label:m.name,sub:'Média · imagem carregada',view:'mediaView'});});
+ cachedWorks.forEach(w=>{if([w.title,w.description,w.slug,w.category?.name,w.status].join(' ').toLocaleLowerCase('pt').includes(q))hits.push({kind:'trabalho',label:w.title,sub:'Trabalhos · '+(w.category?.name||'Sem categoria'),view:'worksView'});});
+ cachedWorkCategories.forEach(cat=>{if(cat.name.toLocaleLowerCase('pt').includes(q))hits.push({kind:'categoria',label:cat.name,sub:'Categorias de Trabalhos',view:'worksView'});});
  $('searchResults').innerHTML=hits.length?hits.slice(0,12).map(h=>'<button class="search-result" type="button" '+(h.article?'data-result-article="'+esc(h.article)+'"':'data-result-view="'+esc(h.view)+'"')+'><span class="search-kind">'+(h.kind==='artigo'?'AR':h.kind==='categoria'?'CA':h.kind==='imagem'?'IM':'PA')+'</span><span><strong>'+esc(h.label)+'</strong><small>'+esc(h.sub)+'</small></span></button>').join(''):'<div class="search-empty">Não foram encontrados resultados no painel.</div>';
  $('searchResults').classList.remove('hidden');
 }
+$('searchToggle').onclick=()=>{const box=$('searchToggle').closest('.global-search');box.classList.toggle('search-open');if(box.classList.contains('search-open'))$('globalSearch').focus();else{$('globalSearch').value='';searchAll('');}};
 $('globalSearch').addEventListener('input',e=>searchAll(e.target.value));
 $('globalSearch').addEventListener('focus',e=>searchAll(e.target.value));
 $('globalSearch').addEventListener('keydown',e=>{if(e.key==='Escape'){$('searchResults').classList.add('hidden');e.target.blur();}});
@@ -390,6 +423,60 @@ $('searchResults').addEventListener('click',e=>{
  if(b.dataset.resultArticle){const a=cachedArticles.find(x=>x.id===b.dataset.resultArticle);if(a){edit(a);showView('editorView','Editar publicação');}}
  else{const id=b.dataset.resultView;const nav=document.querySelector('.nav [data-view="'+id+'"]');showView(id,nav?nav.textContent.trim():'Painel');}
 });
+
+
+$('status').addEventListener('change',()=>{$('articleScheduleWrap').classList.toggle('hidden',$('status').value!=='scheduled');});
+$('workStatus').addEventListener('change',()=>{$('workScheduleWrap').classList.toggle('hidden',$('workStatus').value!=='scheduled');});
+function suggestWorkDescription(){const title=$('workTitle').value.trim(),cat=$('workCategory').selectedOptions[0]?.textContent||'';if(!$('workDescription').dataset.manual&&title)$('workDescription').value='Projecto da IDS SERVICE na área de '+cat+', apresentado no nosso portfólio: '+title+'.';}
+$('workTitle').addEventListener('input',()=>{if(!$('workSlug').dataset.manual)$('workSlug').value=slugify($('workTitle').value);suggestWorkDescription();});
+$('workSlug').addEventListener('input',()=>{$('workSlug').dataset.manual='1';});
+$('workCategory').addEventListener('change',suggestWorkDescription);
+$('workDescription').addEventListener('input',()=>{$('workDescription').dataset.manual='1';});
+async function loadWorkCategories(){
+ const {data,error}=await supabase.from('cms_work_categories').select('id,name').order('name');
+ if(error){msg('Erro ao carregar categorias de trabalhos: '+error.message);return;}
+ cachedWorkCategories=data||[];
+ $('workCategory').innerHTML=cachedWorkCategories.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
+ $('workCategoryList').innerHTML=cachedWorkCategories.map(x=>'<div class="category-row"><span class="category-dot"></span><span class="category-name">'+esc(x.name)+'</span><span class="category-count">'+cachedWorks.filter(w=>w.category_id===x.id).length+' trabalho(s)</span></div>').join('');
+}
+async function loadWorks(){
+ const {data,error}=await supabase.from('cms_works').select('*,category:cms_work_categories(id,name)').order('created_at',{ascending:false});
+ if(error){msg('Não foi possível carregar trabalhos: '+error.message);return;}
+ cachedWorks=data||[];$('worksCount').textContent=cachedWorks.length+' trabalho(s)';
+ $('worksList').innerHTML=cachedWorks.length?cachedWorks.map((w,i)=>'<div class="article-title" style="display:flex;gap:12px"><button type="button" data-edit-work="'+w.id+'" style="flex:1;margin:0;padding:0;background:transparent;color:inherit;text-align:left"><span class="article-number">'+String(i+1).padStart(2,'0')+'</span>'+esc(w.title)+' <small class="muted"> · '+esc(w.category?.name||'')+' · '+esc(w.status)+'</small></button><button type="button" class="danger" data-delete-work="'+w.id+'" style="margin:0;padding:7px 10px">Eliminar</button></div>').join(''):'<div class="article-empty">Ainda não existem trabalhos. Use “Novo trabalho” para começar.</div>';
+ $('worksList').querySelectorAll('[data-edit-work]').forEach(b=>b.onclick=()=>{const w=cachedWorks.find(x=>x.id===b.dataset.editWork);if(w)openWorkEditor(w);});
+ $('worksList').querySelectorAll('[data-delete-work]').forEach(b=>b.onclick=async()=>{const w=cachedWorks.find(x=>x.id===b.dataset.deleteWork);if(!w||!confirm('Eliminar definitivamente “'+w.title+'”?'))return;const {error}=await supabase.from('cms_works').delete().eq('id',w.id);if(error)msg('Erro ao eliminar: '+error.message);else{msg('Trabalho eliminado.');await loadWorks();await loadWorkCategories();}});
+ await loadWorkCategories();
+}
+function openWorkEditor(w=null){
+ $('worksListPanel').classList.add('hidden');$('workCategoriesPanel').classList.add('hidden');$('portfolioSettingsPanel').classList.add('hidden');$('workEditorPanel').classList.remove('hidden');
+ $('workId').value=w?.id||'';$('workTitle').value=w?.title||'';$('workSlug').value=w?.slug||'';$('workSlug').dataset.manual=w?'1':'';
+ $('workCategory').value=w?.category_id||cachedWorkCategories[0]?.id||'';
+ $('workDescription').value=w?.description||'';$('workDescription').dataset.manual=w?'1':'';
+ $('workCover').value=w?.cover_image_url||'';$('workImage').value='';$('workUrl').value=w?.project_url||'';
+ $('workStatus').value=w?.status||'draft';$('workSchedule').value=w?.scheduled_at?new Date(new Date(w.scheduled_at).getTime()+120*60000).toISOString().slice(0,16):'';
+ $('workScheduleWrap').classList.toggle('hidden',$('workStatus').value!=='scheduled');
+ $('pageTitle').textContent=w?'Editar trabalho':'Novo trabalho';$('pageActions').innerHTML='<button class="back-button" type="button" id="backToWorks">Voltar aos trabalhos</button>';$('backToWorks').onclick=()=>{$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');showView('worksView','Trabalhos');};$('workTitle').focus();
+}
+$('cancelWorkBtn').onclick=()=>{$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');showView('worksView','Trabalhos');};
+$('workEditorForm').onsubmit=async e=>{
+ e.preventDefault();$('saveWorkBtn').disabled=true;msg('A guardar trabalho…');
+ let image=$('workCover').value.trim()||null;const file=$('workImage').files[0];
+ if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('Use JPG, PNG, WEBP ou GIF até 5 MB.');$('saveWorkBtn').disabled=false;return;}
+ const path='trabalhos/'+slugify($('workTitle').value)+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
+ const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});if(up.error){msg('Erro no carregamento da imagem: '+up.error.message);$('saveWorkBtn').disabled=false;return;}
+ image=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
+ const status=$('workStatus').value;let scheduledAt=null;
+ if(status==='scheduled'){if(!$('workSchedule').value){msg('Escolha a data e hora da publicação.');$('saveWorkBtn').disabled=false;return;}scheduledAt=new Date($('workSchedule').value+'+02:00').toISOString();if(new Date(scheduledAt)<=new Date()){msg('A data agendada deve estar no futuro.');$('saveWorkBtn').disabled=false;return;}}
+ const payload={title:$('workTitle').value.trim(),slug:$('workSlug').value.trim()||slugify($('workTitle').value),category_id:$('workCategory').value,description:$('workDescription').value.trim(),cover_image_url:image,project_url:$('workUrl').value.trim()||null,status,scheduled_at:scheduledAt,published_at:status==='published'?new Date().toISOString():null,updated_at:new Date().toISOString()};
+ const id=$('workId').value;const result=id?await supabase.from('cms_works').update(payload).eq('id',id):await supabase.from('cms_works').insert(payload);
+ if(result.error)msg(result.error.code==='23505'?'Este slug já existe. Escolha outro.':'Não foi possível guardar: '+result.error.message);
+ else{msg(status==='scheduled'?'Trabalho agendado com sucesso.':'Trabalho guardado com sucesso.');$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');$('pageTitle').textContent='Trabalhos';await loadWorks();await loadWorkCategories();showView('worksView','Trabalhos');}
+ $('saveWorkBtn').disabled=false;
+};
+$('workCategoryForm').onsubmit=async e=>{e.preventDefault();const name=$('workCategoryName').value.trim();if(!name)return;$('saveWorkCategory').disabled=true;const {error}=await supabase.from('cms_work_categories').insert({name});if(error)msg(error.code==='23505'?'Esta categoria já existe.':'Erro: '+error.message);else{$('workCategoryName').value='';msg('Categoria adicionada.');await loadWorkCategories();} $('saveWorkCategory').disabled=false;};
+async function loadPortfolioSettings(){const {data,error}=await supabase.from('cms_portfolio_settings').select('*').eq('id',true).maybeSingle();if(error){msg('Erro ao carregar apresentação do Portfólio: '+error.message);return;}if(data){$('portfolioHeading').value=data.heading;$('portfolioDescription').value=data.description;}}
+$('portfolioSettingsForm').onsubmit=async e=>{e.preventDefault();$('savePortfolioSettings').disabled=true;const {error}=await supabase.from('cms_portfolio_settings').update({heading:$('portfolioHeading').value.trim(),description:$('portfolioDescription').value.trim(),updated_at:new Date().toISOString()}).eq('id',true);msg(error?'Não foi possível guardar: '+error.message:'Apresentação do Portfólio actualizada.');$('savePortfolioSettings').disabled=false;};
 
 supabase.auth.onAuthStateChange((_event,session)=>{void showSession(session)});
 const {data:{session}}=await supabase.auth.getSession();await showSession(session);
