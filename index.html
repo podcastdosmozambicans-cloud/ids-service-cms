@@ -154,7 +154,7 @@ button:active{transform:translateY(1px)}
 .media-summary button{margin:0}
 .media-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .media-card{overflow:hidden;background:#fff;border:1px solid #eceff2;border-radius:12px;box-shadow:0 4px 18px rgba(16,24,40,.03)}
-.media-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f1f3f5}
+.media-card img{display:block;width:100%;aspect-ratio:1/1;max-height:150px;object-fit:cover;background:#f1f3f5}.media-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.media-card{max-width:190px}
 .media-meta{padding:10px 11px}
 .media-name{font-size:11px;font-weight:650;color:#333;overflow-wrap:anywhere}
 .media-date{font-size:10px;color:#969da7;margin-top:4px}
@@ -231,7 +231,7 @@ button:active{transform:translateY(1px)}
 <button class="active" data-view="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Painel</button>
 <button data-view="articlesView"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Artigos</button>
 <button data-view="categoriesView"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Categorias</button>
-<button data-view="mediaView"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>Média</button>
+<button data-view="mediaView"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>Memória</button>
 <button data-view="salesView"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 13h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg>Vendas</button>
 <button data-view="worksView"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg>Portfólio</button>
 <button data-view="adminView"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M4 20a8 8 0 0 1 16 0M19 4l1 2 2 .5-2 1.5.3 2.5L19 9l-2.3 1.5.3-2.5-2-1.5 2-.5z"/></svg>Administração</button>
@@ -248,7 +248,7 @@ button:active{transform:translateY(1px)}
 <div class="favorites-grid">
 <button class="favorite-card" data-go="articlesView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="favorite-title">Artigos</span><span class="favorite-description">Publicações, rascunhos e conteúdos do site.</span><span class="favorite-arrow">↗</span></button>
 <button class="favorite-card" data-go="categoriesView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="favorite-title">Categorias</span><span class="favorite-description">Organize os conteúdos por temas.</span><span class="favorite-arrow">↗</span></button>
-<button class="favorite-card" data-go="mediaView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span><span class="favorite-title">Média</span><span class="favorite-description">Imagens carregadas a partir do dispositivo.</span><span class="favorite-arrow">↗</span></button>
+<button class="favorite-card" data-go="mediaView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span><span class="favorite-title">Memória</span><span class="favorite-description">Imagens carregadas a partir do dispositivo.</span><span class="favorite-arrow">↗</span></button>
 <button class="favorite-card future-card" data-go="salesView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 13h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></span><span class="favorite-title">Vendas</span><span class="favorite-description">Área preparada para futura implementação.</span><span class="favorite-arrow">↗</span></button>
 <button class="favorite-card future-card" data-go="worksView"><span class="favorite-icon"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span class="favorite-title">Portfólio</span><span class="favorite-description">Projectos, categorias e apresentação pública do website.</span><span class="favorite-arrow">↗</span></button>
 </div></div></div>
@@ -275,12 +275,12 @@ button:active{transform:translateY(1px)}
 <div id="articleScheduleWrap" class="hidden"><label>Agendamento (hora de Moçambique, UTC+2)</label><div class="schedule-fields"><div><label for="articleScheduleDate">Data</label><input id="articleScheduleDate" type="date"></div><div><label for="articleScheduleTime">Hora</label><input id="articleScheduleTime" type="time"></div></div></div><div class="actions"><button id="saveBtn">Guardar conteúdo</button><button type="button" class="secondary" id="reset">Limpar formulário</button></div>
 </form></section></section>
 <section id="categoriesView" class="section-view"><section id="categoryFormPanel" class="panel hidden"><form id="categoryForm"><label for="categoryName">Nome da categoria</label><input id="categoryName" maxlength="60" required placeholder="Ex.: Marketing digital"><div class="actions"><button id="saveCategory">Guardar categoria</button><button type="button" class="secondary" id="cancelCategory">Cancelar</button></div></form></section><div class="article-list"><div class="category-topbar"><button type="button" class="new-button" id="newCategory">+ Nova categoria</button></div><div class="category-chips" id="categoryList"></div></div></section>
-<section id="mediaView" class="section-view"><div class="media-summary"><div><span class="eyebrow">Biblioteca de imagens</span><h2 id="mediaCount">A carregar imagens…</h2><p class="muted">São apresentadas apenas imagens carregadas a partir do dispositivo para o CMS.</p></div><button type="button" class="secondary" id="refreshMedia">Actualizar</button></div><div class="media-grid" id="mediaGrid"></div></section>
+<section id="mediaView" class="section-view"><div class="media-summary"><div><span class="eyebrow">Memória visual</span><h2 id="mediaCount">A carregar imagens…</h2><p class="muted">São apresentadas apenas imagens carregadas a partir do dispositivo para o CMS.</p></div><button type="button" class="secondary" id="refreshMedia">Actualizar</button></div><div class="media-grid" id="mediaGrid"></div></section>
 <section id="salesView" class="section-view">
 <div class="panel"><h2 id="saleFormTitle">Registar oportunidade</h2><form id="saleForm"><input type="hidden" id="saleId"><div class="grid"><div><label for="saleCustomer">Cliente</label><input id="saleCustomer" required maxlength="160"></div><div><label for="saleAmount">Valor (MZN)</label><input id="saleAmount" type="number" min="0" step="0.01" required value="0"></div></div><label for="saleDescription">Descrição</label><textarea id="saleDescription" rows="3"></textarea><div class="grid"><div><label for="saleStatus">Estado</label><select id="saleStatus"><option value="lead">Potencial cliente</option><option value="quoted">Orçamento enviado</option><option value="won">Fechado</option><option value="lost">Perdido</option></select></div><div><label for="saleDueDate">Data de seguimento</label><input id="saleDueDate" type="date"></div></div><div class="actions"><button id="saveSale">Guardar oportunidade</button><button type="button" class="secondary" id="resetSale">Limpar</button></div></form></div>
 <div class="article-list"><div class="media-summary"><div><span class="eyebrow">Vendas</span><h2 id="salesCount">A carregar oportunidades…</h2></div></div><div id="salesList"></div></div></section>
 <section id="profileView" class="section-view">
-<section class="panel"><span class="eyebrow">Conta</span><h2>Meu perfil</h2><form id="profileForm"><label for="profileName">Nome completo</label><input id="profileName" maxlength="160"><div class="grid"><div><label for="profilePhone">Contacto</label><input id="profilePhone" type="tel" maxlength="40"></div><div><label for="profileLocation">Localização</label><input id="profileLocation" maxlength="120"></div></div><label for="profileImage">Fotografia de perfil</label><input id="profileImage" type="file" accept="image/jpeg,image/png,image/webp"><div class="actions"><button id="saveProfile">Guardar perfil</button></div></form></section>
+<section class="panel"><span class="eyebrow">Conta</span><h2>Meu perfil</h2><form id="profileForm"><label for="profileName">Nome completo</label><input id="profileName" maxlength="160"><div class="grid"><div><label for="profilePhone">Contacto</label><input id="profilePhone" type="tel" maxlength="40"></div><div><label for="profileLocation">Localização</label><input id="profileLocation" maxlength="120"></div></div><label for="profileAvatarUrl">Link da fotografia de perfil (opcional)</label><input id="profileAvatarUrl" type="url" placeholder="https://…"><label for="profileImage">Ou carregar fotografia</label><input id="profileImage" type="file" accept="image/jpeg,image/png,image/webp"><p class="muted">Pode usar uma imagem já existente na Memória ou indicar o respectivo link. A fotografia aparece no ícone do perfil.</p><div class="actions"><button id="saveProfile">Guardar perfil</button></div></form></section>
 </section>
 <section id="adminView" class="section-view">
 <div class="admin-grid">
@@ -454,13 +454,14 @@ async function loadProfile(){
  if(error){msg('Não foi possível carregar o perfil: '+error.message);return;}
  $('profileName').value=data?.full_name||'';
  $('profilePhone').value=data?.phone||'';
- $('profileLocation').value=data?.location||'';
+ $('profileLocation').value=data?.location||'';$('profileAvatarUrl').value=data?.avatar_url||'';
  if(data?.avatar_url){$('profileAvatar').src=data.avatar_url;$('profileAvatar').classList.remove('hidden');$('profileFallback').classList.add('hidden');}
  else{$('profileAvatar').classList.add('hidden');$('profileFallback').classList.remove('hidden');}
 }
 $('profileForm').onsubmit=async e=>{
  e.preventDefault();$('saveProfile').disabled=true;
- let avatarUrl=null;const file=$('profileImage').files?.[0];
+ let avatarUrl=$('profileAvatarUrl').value.trim()||null;const file=$('profileImage').files?.[0];
+ if(avatarUrl&&!/^https:\/\//i.test(avatarUrl)){msg('O link da fotografia deve começar por https://');$('saveProfile').disabled=false;return;}
  if(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){msg('A fotografia deve ser JPG, PNG ou WEBP até 5 MB.');$('saveProfile').disabled=false;return;}
  const path='profiles/'+currentUserId+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
  const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});
@@ -626,7 +627,7 @@ async function listMediaFolder(folder='',depth=0){
   const ext=item.name.split('.').pop().toLowerCase();
   if(mime.startsWith('image/')||['jpg','jpeg','png','webp','gif','avif','svg'].includes(ext)){
    const url=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;
-   files.push({name:item.name,path,url,created_at:item.created_at||item.updated_at||null});
+   files.push({name:item.name,path,url,size:item.metadata?.size||null,created_at:item.created_at||item.updated_at||null});
   }
  }
  return files;
@@ -634,8 +635,10 @@ async function listMediaFolder(folder='',depth=0){
 async function loadMedia(){
  $('mediaCount').textContent='A carregar imagens…';
  try{
-  cachedMedia=await listMediaFolder();
-  $('mediaCount').textContent=cachedMedia.length+' imagem(ns)';
+  const stored=await listMediaFolder();
+  const seen=new Set();let repeated=0;cachedMedia=[];
+  for(const item of stored){const key=(item.name||'').toLocaleLowerCase('pt')+'|'+(item.size??'');if(seen.has(key)){repeated++;continue;}seen.add(key);cachedMedia.push(item);}
+  $('mediaCount').textContent=cachedMedia.length+' imagem(ns)'+(repeated?' · '+repeated+' repetição(ões) ocultada(s)':'');
   $('mediaGrid').innerHTML=cachedMedia.length?cachedMedia.map((m,i)=>'<article class="media-card"><img loading="lazy" src="'+esc(m.url)+'" alt="'+esc(m.name)+'"><div class="media-meta"><div class="media-name">'+esc(m.name)+'</div><div class="media-date">'+(m.created_at?new Date(m.created_at).toLocaleDateString('pt-PT'):'Imagem carregada no CMS')+'</div></div></article>').join(''):'<div class="media-empty">Ainda não existem imagens carregadas a partir do dispositivo.</div>';
  }catch(error){$('mediaCount').textContent='Não foi possível carregar as imagens';$('mediaGrid').innerHTML='<div class="media-empty">Erro ao consultar a biblioteca de imagens: '+esc(error.message)+'</div>';}
 }
@@ -647,7 +650,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.profile-wrap'))$('p
 function searchAll(query){
  const q=query.trim().toLocaleLowerCase('pt');if(!q){$('searchResults').classList.add('hidden');$('searchResults').innerHTML='';return;}
  const hits=[];
- const pages=[['Painel','dashboard','Área administrativa Acesso rápido Nível de visibilidade Resumo de visibilidade Tráfego do website Estatísticas de visitas'],['Artigos','articlesView','Biblioteca de conteúdos Nova publicação Rascunho Agendar Publicado Arquivado'],['Categorias','categoriesView','Lista de categorias Nova categoria Guardar categoria'],['Média','mediaView','Biblioteca de imagens Imagens carregadas do dispositivo Actualizar'],['Vendas','salesView','Área de Vendas Em preparação'],['Portfólio','worksView','Portfólio Novo projecto Categorias Websites Perfil institucional Identidade visual Campanhas digitais Arquitectura']];
+ const pages=[['Painel','dashboard','Área administrativa Acesso rápido Nível de visibilidade Resumo de visibilidade Tráfego do website Estatísticas de visitas'],['Artigos','articlesView','Biblioteca de conteúdos Nova publicação Rascunho Agendar Publicado Arquivado'],['Categorias','categoriesView','Lista de categorias Nova categoria Guardar categoria'],['Memória','mediaView','Biblioteca de imagens Imagens carregadas do dispositivo Actualizar'],['Vendas','salesView','Área de Vendas Em preparação'],['Portfólio','worksView','Portfólio Novo projecto Categorias Websites Perfil institucional Identidade visual Campanhas digitais Arquitectura']];
  pages.forEach(([label,id,terms])=>{if((label+' '+terms).toLocaleLowerCase('pt').includes(q))hits.push({kind:'secção',label,sub:'Abrir área do painel',view:id});});
  cachedArticles.forEach(a=>{const hay=[a.title,a.summary,a.content_markdown,a.category,a.slug,a.source_name,a.source_url,a.status].join(' ').toLocaleLowerCase('pt');if(hay.includes(q))hits.push({kind:'artigo',label:a.title,sub:'Artigos · '+(a.category||'Sem categoria'),article:a.id});});
  cachedCategories.forEach(c=>{if(c.name.toLocaleLowerCase('pt').includes(q))hits.push({kind:'categoria',label:c.name,sub:'Categorias',view:'categoriesView'});});
