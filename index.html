@@ -173,6 +173,10 @@ button:active{transform:translateY(1px)}
 }
 @media(max-width:420px){.favorites-grid{grid-template-columns:1fr}.favorite-card{min-height:125px}.media-grid{gap:9px}}
 
+@media(max-width:760px){
+.nav{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:3px;scrollbar-width:thin}
+.nav button{width:auto;flex:0 0 auto;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -370,8 +374,9 @@ function searchAll(query){
  const hits=[];
  const pages=[['Painel','dashboard','Área administrativa Acesso rápido Nível de visibilidade Resumo de visibilidade Tráfego do website Estatísticas de visitas'],['Artigos','articlesView','Biblioteca de conteúdos Nova publicação Rascunho Publicado Arquivado'],['Categorias','categoriesView','Lista de categorias Nova categoria Guardar categoria'],['Média','mediaView','Biblioteca de imagens Imagens carregadas do dispositivo Actualizar'],['Vendas','salesView','Área de Vendas Em preparação'],['Trabalhos','worksView','Área de Trabalhos Em preparação']];
  pages.forEach(([label,id,terms])=>{if((label+' '+terms).toLocaleLowerCase('pt').includes(q))hits.push({kind:'secção',label,sub:'Abrir área do painel',view:id});});
- cachedArticles.forEach(a=>{const hay=[a.title,a.summary,a.content_markdown,a.category,a.slug,a.source_name].join(' ').toLocaleLowerCase('pt');if(hay.includes(q))hits.push({kind:'artigo',label:a.title,sub:'Artigos · '+(a.category||'Sem categoria'),article:a.id});});
+ cachedArticles.forEach(a=>{const hay=[a.title,a.summary,a.content_markdown,a.category,a.slug,a.source_name,a.source_url,a.status].join(' ').toLocaleLowerCase('pt');if(hay.includes(q))hits.push({kind:'artigo',label:a.title,sub:'Artigos · '+(a.category||'Sem categoria'),article:a.id});});
  cachedCategories.forEach(c=>{if(c.name.toLocaleLowerCase('pt').includes(q))hits.push({kind:'categoria',label:c.name,sub:'Categorias',view:'categoriesView'});});
+ if(currentSessionEmail.toLocaleLowerCase('pt').includes(q))hits.push({kind:'perfil',label:currentSessionEmail,sub:'Perfil administrativo',view:'dashboard'});
  cachedMedia.forEach(m=>{if(m.name.toLocaleLowerCase('pt').includes(q)||m.path.toLocaleLowerCase('pt').includes(q))hits.push({kind:'imagem',label:m.name,sub:'Média · imagem carregada',view:'mediaView'});});
  $('searchResults').innerHTML=hits.length?hits.slice(0,12).map(h=>'<button class="search-result" type="button" '+(h.article?'data-result-article="'+esc(h.article)+'"':'data-result-view="'+esc(h.view)+'"')+'><span class="search-kind">'+(h.kind==='artigo'?'AR':h.kind==='categoria'?'CA':h.kind==='imagem'?'IM':'PA')+'</span><span><strong>'+esc(h.label)+'</strong><small>'+esc(h.sub)+'</small></span></button>').join(''):'<div class="search-empty">Não foram encontrados resultados no painel.</div>';
  $('searchResults').classList.remove('hidden');
