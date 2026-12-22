@@ -386,7 +386,7 @@ async function saveArticleGallery(articleId){
  return {error:insertError};
 }
 function edit(a){$('id').value=a.id;$('galleryImages').value='';loadArticleGallery(a.id);$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('summary').dataset.generated='false';updateSummaryCount();$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleScheduleDate').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,10):'';$('articleScheduleTime').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(11,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
-async async function loadProfile(){
+async function loadProfile(){
  const {data,error}=await supabase.from('cms_profiles').select('*').eq('user_id',currentUserId).maybeSingle();
  if(error){msg('Não foi possível carregar o perfil: '+error.message);return;}
  $('profileName').value=data?.full_name||'';
@@ -438,7 +438,7 @@ async function loadSales(){
 }
 $('saleForm').onsubmit=async e=>{e.preventDefault();$('saveSale').disabled=true;const id=$('saleId').value;const payload={customer_name:$('saleCustomer').value.trim(),description:$('saleDescription').value.trim(),amount:Number($('saleAmount').value),status:$('saleStatus').value,due_date:$('saleDueDate').value||null,updated_at:new Date().toISOString()};if(!id)payload.created_by=currentUserId;const result=id?await supabase.from('cms_sales').update(payload).eq('id',id):await supabase.from('cms_sales').insert(payload);msg(result.error?'Não foi possível guardar: '+result.error.message:'Oportunidade guardada.');$('saveSale').disabled=false;if(!result.error){$('saleForm').reset();$('saleId').value='';$('saleFormTitle').textContent='Registar oportunidade';await loadSales();}};
 $('resetSale').onclick=()=>{$('saleForm').reset();$('saleId').value='';$('saleFormTitle').textContent='Registar oportunidade';};
-function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
+async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
 async function showSession(session){
  if(session){
   currentSessionEmail=(session.user.email||'').toLowerCase();currentUserId=session.user.id;
