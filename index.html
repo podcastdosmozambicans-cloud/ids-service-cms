@@ -302,7 +302,7 @@ const SUPABASE_KEY='sb_publishable_bJ24VT71Vhs9Irw9lX3S9g_un-JrxOF';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id), msg=t=>$('message').textContent=t;
 let cachedArticles=[],cachedCategories=[],cachedMedia=[],cachedWorks=[],cachedWorkCategories=[];
-let currentSessionEmail='';
+let currentSessionEmail='';let currentRole='';let currentUserId='';
 
 const articleForm=document.querySelector('#editorView form#contentEditorForm');
 if(!(articleForm instanceof HTMLFormElement)) throw new Error('O formulário de publicação não foi encontrado.');
@@ -384,16 +384,93 @@ async function saveArticleGallery(articleId){
  return {error:insertError};
 }
 function edit(a){$('id').value=a.id;$('galleryImages').value='';loadArticleGallery(a.id);$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('summary').dataset.generated='false';updateSummaryCount();$('content').value=a.content_markdown;$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleScheduleDate').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,10):'';$('articleScheduleTime').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(11,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
-async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
-async function showSession(session){if(session){currentSessionEmail=session.user.email;$('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;const savedView=sessionStorage.getItem('idsCmsCurrentView');const savedTitle=sessionStorage.getItem('idsCmsCurrentViewTitle');const validViews=['dashboard','articlesView','categoriesView','mediaView','salesView','worksView'];showView(validViews.includes(savedView)?savedView:'dashboard',validViews.includes(savedView)?(savedTitle||'Painel'):'Painel');await load();}else{currentSessionEmail='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Entre com o e-mail administrador podcastdosmozambicans@gmail.com.');}}
+async async function loadProfile(){
+ const {data,error}=await supabase.from('cms_profiles').select('*').eq('user_id',currentUserId).maybeSingle();
+ if(error){msg('Não foi possível carregar o perfil: '+error.message);return;}
+ $('profileName').value=data?.full_name||'';
+ $('profilePhone').value=data?.phone||'';
+ $('profileLocation').value=data?.location||'';
+ if(data?.avatar_url){$('profileAvatar').src=data.avatar_url;$('profileAvatar').classList.remove('hidden');$('profileFallback').classList.add('hidden');}
+ else{$('profileAvatar').classList.add('hidden');$('profileFallback').classList.remove('hidden');}
+}
+$('profileForm').onsubmit=async e=>{
+ e.preventDefault();$('saveProfile').disabled=true;
+ let avatarUrl=null;const file=$('profileImage').files?.[0];
+ if(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){msg('A fotografia deve ser JPG, PNG ou WEBP até 5 MB.');$('saveProfile').disabled=false;return;}
+ const path='profiles/'+currentUserId+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
+ const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});
+ if(up.error){msg('Não foi possível carregar a fotografia: '+up.error.message);$('saveProfile').disabled=false;return;}
+ avatarUrl=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
+ const payload={user_id:currentUserId,full_name:$('profileName').value.trim(),phone:$('profilePhone').value.trim(),location:$('profileLocation').value.trim(),updated_at:new Date().toISOString()};
+ if(avatarUrl)payload.avatar_url=avatarUrl;
+ const {error}=await supabase.from('cms_profiles').upsert(payload,{onConflict:'user_id'});
+ if(error)msg('Não foi possível guardar o perfil: '+error.message);else{msg('Perfil actualizado.');await loadProfile();}
+ $('saveProfile').disabled=false;
+};
+async function loadTeamMembers(){
+ const target=$('teamMembers');target.textContent='A carregar membros…';
+ const {data,error}=await supabase.from('cms_team_members').select('id,user_id,email,full_name,role,status,created_at').order('created_at');
+ if(error){target.textContent='Não foi possível carregar membros: '+error.message;return;}
+ target.innerHTML=(data||[]).map(member=>'<div class="team-member"><div><strong>'+esc(member.full_name||member.email)+'</strong><small>'+esc(member.email)+'</small><br><span class="team-status">'+(member.user_id?'Conta associada':'Convite pendente')+'</span></div><select data-member-role="'+member.id+'"><option value="admin" '+(member.role==='admin'?'selected':'')+'>Administrador</option><option value="editor" '+(member.role==='editor'?'selected':'')+'>Editor</option><option value="manager" '+(member.role==='manager'?'selected':'')+'>Gestor</option></select><div><select data-member-status="'+member.id+'"><option value="active" '+(member.status==='active'?'selected':'')+'>Activo</option><option value="invited" '+(member.status==='invited'?'selected':'')+'>Convidado</option><option value="suspended" '+(member.status==='suspended'?'selected':'')+'>Suspenso</option></select><button type="button" class="secondary" data-save-member="'+member.id+'">Guardar</button></div></div>').join('')||'<p class="muted">Ainda não existem membros registados.</p>';
+ target.querySelectorAll('[data-save-member]').forEach(button=>button.onclick=async()=>{
+  const id=button.dataset.saveMember;const role=target.querySelector('[data-member-role="'+id+'"]').value;const status=target.querySelector('[data-member-status="'+id+'"]').value;
+  button.disabled=true;const {error}=await supabase.from('cms_team_members').update({role,status,updated_at:new Date().toISOString()}).eq('id',id);
+  msg(error?'Não foi possível actualizar o membro: '+error.message:'Permissões do membro actualizadas.');button.disabled=false;await loadTeamMembers();
+ });
+}
+$('inviteForm').onsubmit=async e=>{
+ e.preventDefault();$('sendInvite').disabled=true;msg('A enviar convite…');
+ const {data:{session}}=await supabase.auth.getSession();
+ const response=await fetch('https://kfldiswlmpfdemjvjivi.supabase.co/functions/v1/invite-cms-member',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:'sb_publishable_bJ24VT71Vhs9Irw9lX3S9g_un-JrxOF'},body:JSON.stringify({email:$('inviteEmail').value,role:$('inviteRole').value,full_name:$('inviteName').value})});
+ const result=await response.json();msg(response.ok?result.message:'Não foi possível enviar convite: '+(result.error||'Erro desconhecido.'));
+ $('sendInvite').disabled=false;if(response.ok){$('inviteForm').reset();await loadTeamMembers();}
+};
+async function loadSales(){
+ const target=$('salesList');target.textContent='A carregar oportunidades…';
+ const {data,error}=await supabase.from('cms_sales').select('*').order('created_at',{ascending:false});
+ if(error){$('salesCount').textContent='Não foi possível carregar vendas';target.textContent=error.message;return;}
+ $('salesCount').textContent=(data||[]).length+' oportunidade(s)';
+ target.innerHTML=(data||[]).map(item=>'<div class="article-title" style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><strong>'+esc(item.customer_name)+'</strong><small class="muted">'+esc(item.description||'')+' · '+Number(item.amount).toLocaleString('pt-MZ')+' MZN · '+esc(item.status)+'</small></div><div class="actions"><button type="button" class="secondary" data-edit-sale="'+item.id+'">Editar</button><button type="button" class="danger" data-delete-sale="'+item.id+'">Eliminar</button></div></div>').join('')||'<div class="article-empty">Ainda não existem oportunidades de venda.</div>';
+ target.querySelectorAll('[data-edit-sale]').forEach(button=>button.onclick=()=>{const item=data.find(x=>x.id===button.dataset.editSale);if(!item)return;$('saleId').value=item.id;$('saleCustomer').value=item.customer_name;$('saleAmount').value=item.amount;$('saleDescription').value=item.description;$('saleStatus').value=item.status;$('saleDueDate').value=item.due_date||'';$('saleFormTitle').textContent='Editar oportunidade';window.scrollTo({top:0,behavior:'smooth'});});
+ target.querySelectorAll('[data-delete-sale]').forEach(button=>button.onclick=async()=>{if(!confirm('Eliminar esta oportunidade?'))return;const {error}=await supabase.from('cms_sales').delete().eq('id',button.dataset.deleteSale);msg(error?'Erro ao eliminar: '+error.message:'Oportunidade eliminada.');await loadSales();});
+}
+$('saleForm').onsubmit=async e=>{e.preventDefault();$('saveSale').disabled=true;const id=$('saleId').value;const payload={customer_name:$('saleCustomer').value.trim(),description:$('saleDescription').value.trim(),amount:Number($('saleAmount').value),status:$('saleStatus').value,due_date:$('saleDueDate').value||null,updated_at:new Date().toISOString()};if(!id)payload.created_by=currentUserId;const result=id?await supabase.from('cms_sales').update(payload).eq('id',id):await supabase.from('cms_sales').insert(payload);msg(result.error?'Não foi possível guardar: '+result.error.message:'Oportunidade guardada.');$('saveSale').disabled=false;if(!result.error){$('saleForm').reset();$('saleId').value='';$('saleFormTitle').textContent='Registar oportunidade';await loadSales();}};
+$('resetSale').onclick=()=>{$('saleForm').reset();$('saleId').value='';$('saleFormTitle').textContent='Registar oportunidade';};
+function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
+async function showSession(session){
+ if(session){
+  currentSessionEmail=(session.user.email||'').toLowerCase();currentUserId=session.user.id;
+  const {data:member}=await supabase.from('cms_team_members').select('role,status,full_name').eq('user_id',currentUserId).maybeSingle();
+  currentRole=member?.status==='active'?member.role:(currentSessionEmail==='podcastdosmozambicans@gmail.com'?'admin':'');
+  if(!currentRole){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Esta conta ainda não tem permissões activas no CMS. Contacte um administrador.');return;}
+  $('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;
+  document.querySelectorAll('.nav [data-view]').forEach(button=>{button.classList.toggle('hidden',!roleAllows(button.dataset.view));});
+  $('profileButton').classList.toggle('hidden',currentRole!=='admin');
+  const savedView=sessionStorage.getItem('idsCmsCurrentView');const savedTitle=sessionStorage.getItem('idsCmsCurrentViewTitle');
+  const defaultView=currentRole==='manager'?'salesView':'dashboard';
+  const validViews=['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','adminView'];
+  const target=validViews.includes(savedView)&&roleAllows(savedView)?savedView:defaultView;
+  showView(target,target==='salesView'?'Vendas':target==='adminView'?'Administração':(savedTitle||'Painel'));
+  if(currentRole!=='manager')await load();
+ }else{
+  currentSessionEmail='';currentRole='';currentUserId='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');$('profileAvatar').classList.add('hidden');$('profileFallback').classList.remove('hidden');msg('Entre com o e-mail autorizado para o CMS.');
+ }
+}
 $('togglePassword').onclick=()=>{const field=$('password');const visible=field.type==='password';field.type=visible?'text':'password';$('togglePassword').setAttribute('aria-label',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('title',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('aria-pressed',String(visible));};
 $('passwordForm').onsubmit=async e=>{e.preventDefault();$('passwordBtn').disabled=true;msg('A validar acesso…');const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim().toLowerCase(),password:$('password').value});msg(error?'Não foi possível entrar: '+error.message:'Acesso validado. A abrir o painel…');$('passwordBtn').disabled=false;};
 $('recoverBtn').onclick=async()=>{const email=$('email').value.trim().toLowerCase();if(!email){msg('Introduza primeiro o e-mail administrador.');return;}$('recoverBtn').disabled=true;msg('A solicitar recuperação de palavra-passe…');const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:base});msg(error?'Não foi possível solicitar recuperação: '+error.message:'Pedido aceite. Verifique a caixa de entrada e o spam.');$('recoverBtn').disabled=false;};
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;msg('A solicitar link de acesso…');const {error}=await supabase.auth.signInWithOtp({email:$('magicEmail').value.trim().toLowerCase(),options:{emailRedirectTo:base}});msg(error?'Não foi possível enviar: '+error.message:'Pedido aceite. Verifique a caixa de entrada e o spam. O link deve abrir este painel.');$('loginBtn').disabled=false;};
 $('logout').onclick=async()=>{await supabase.auth.signOut();};
 $('reset').onclick=reset;
+function roleAllows(view){
+ if(currentRole==='admin')return true;
+ if(currentRole==='manager')return view==='salesView';
+ if(currentRole==='editor')return ['dashboard','articlesView','editorView','categoriesView','mediaView','worksView'].includes(view);
+ return false;
+}
 function showView(id,title){
-if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksView'].includes(id)){
+ if(!roleAllows(id)){id=currentRole==='manager'?'salesView':'dashboard';title=id==='salesView'?'Vendas':'Painel';}
+if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','adminView'].includes(id)){
  sessionStorage.setItem('idsCmsCurrentView',id);
  sessionStorage.setItem('idsCmsCurrentViewTitle',title||'Painel');
 }
@@ -409,6 +486,8 @@ else actions.innerHTML='';
 if(id==='categoriesView') loadCategories();
 if(id==='mediaView') loadMedia();
 if(id==='worksView'){loadWorks();loadPortfolioSettings();}
+if(id==='adminView'){loadProfile();loadTeamMembers();}
+if(id==='salesView')loadSales();
 bindPageActions();
 }
 function bindPageActions(){
