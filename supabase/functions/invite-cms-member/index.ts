@@ -34,8 +34,10 @@ Deno.serve(async (req: Request) => {
   const user = authData.user;
   const { data: roleRow } = await admin.from("cms_team_members")
     .select("role,status").eq("user_id", user.id).maybeSingle();
-  let allowed = roleRow?.role === "admin" && roleRow?.status === "active";
-  if (!allowed && user.email) {
+  let allowed = roleRow
+    ? roleRow.role === "admin" && roleRow.status === "active"
+    : false;
+  if (!roleRow && user.email) {
     const { data } = await admin.from("cms_admins").select("email")
       .eq("email", user.email.toLowerCase()).maybeSingle();
     allowed = Boolean(data);
