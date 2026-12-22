@@ -24,11 +24,11 @@ button.secondary{background:#e8edf3}button.danger{background:#fee2e2}.row{displa
 .hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{margin-top:8px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}main{margin:18px auto}.panel{padding:16px}}
 /* Campo de palavra-passe com controlo de visibilidade. */
-.password-field{display:flex;align-items:center;position:relative;width:100%}
-.password-field input{padding-right:46px}
-.password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:7px;border:0;background:transparent;color:#64748b;display:grid;place-items:center;cursor:pointer}
-.password-toggle:hover{color:var(--blue);background:#f1f5f9}
-.password-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.password-field{display:flex;align-items:center;position:relative;width:100%;min-width:0}
+.password-field input{display:block;width:100%;min-width:0;padding-right:48px}
+.password-field .password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;min-width:34px;margin:0;padding:6px;border:0;border-radius:6px;background:transparent;color:#64748b;display:grid;place-items:center;line-height:1;cursor:pointer}
+.password-field .password-toggle:hover{color:var(--blue);background:#f1f5f9}
+.password-field .password-toggle svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
