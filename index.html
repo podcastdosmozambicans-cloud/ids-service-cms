@@ -489,32 +489,39 @@ button:active{transform:translateY(1px)}
 }
 
 
-/* Cartão de perfil em destaque, exclusivo da página Administração. */
-#adminView .admin-grid{align-items:stretch}
-#adminView .admin-grid>.panel{min-width:0;height:100%;box-sizing:border-box}
-#adminView .admin-profile-card{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:22px;background:linear-gradient(145deg,#fff 0%,#fbfbf8 100%);border:1px solid #e8ebef;border-radius:14px}
-#adminView .admin-profile-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#adminView .admin-profile-status{padding:5px 9px;border-radius:20px;background:#eaf7ef;color:#247447;font-size:10px;font-weight:750}
-#adminView .admin-profile-main{display:flex;align-items:center;gap:18px;margin:18px 0 20px;min-width:0}
-#adminView .admin-profile-photo,#adminView .admin-profile-photo-fallback{width:112px;height:112px;flex:none;border-radius:16px;object-fit:cover}
-#adminView .admin-profile-photo-fallback{display:grid;place-items:center;background:#17191e;color:#f4c400;font-size:25px;font-weight:900;letter-spacing:.12em}
-#adminView .admin-profile-identity{min-width:0}
-#adminView .admin-profile-identity h2{margin:0 0 8px!important;overflow-wrap:anywhere;font-size:20px!important;line-height:1.25}
-#adminView .admin-profile-role{display:inline-flex;padding:6px 10px;border-radius:7px;background:#fff5cc;color:#745d00;font-size:11px;font-weight:800}
-#adminView .admin-profile-details{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:14px;border-top:1px solid #eceef1}
-#adminView .admin-profile-details>div{display:grid;gap:4px;min-width:0}
-#adminView .admin-profile-details small{color:#89919d;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
-#adminView .admin-profile-details strong{color:#252a32;font-size:12px;overflow-wrap:anywhere}
-@media(max-width:760px){#adminView .admin-grid{grid-template-columns:1fr}#adminView .admin-profile-main{gap:14px}#adminView .admin-profile-photo,#adminView .admin-profile-photo-fallback{width:96px;height:96px}}
-
+/* Gestão de membros — página dedicada, sem dependência da antiga Administração. */
+#teamView .team-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 20px;padding:30px 34px;background:linear-gradient(115deg,#111318,#252a33);border-radius:16px;color:#fff;overflow:hidden}
+#teamView .team-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#f4c400}
+#teamView .team-hero h2{margin:8px 0 7px;font-size:26px;letter-spacing:-.035em;color:#fff}
+#teamView .team-hero p{max-width:570px;margin:0;color:#c3c8d0;font-size:12px;line-height:1.65}
+#teamView .team-hero-mark{width:76px;height:76px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #555b65;border-radius:18px;color:#f4c400}
+#teamView .team-hero-mark span{font-size:24px;font-weight:900;letter-spacing:.1em}
+#teamView .team-hero-mark small{font-size:8px;letter-spacing:.2em;color:#fff}
+#teamView .team-management-grid{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.35fr);gap:16px;align-items:start}
+#teamView .team-management-grid>.panel{padding:24px;min-width:0}
+#teamView .team-management-grid h2{margin:7px 0 5px;font-size:19px;color:#20242b}
+#teamView .team-panel-copy{margin:0 0 20px;color:#858d99;font-size:11px;line-height:1.6}
+#teamView .team-invite-panel form label{display:block;margin:13px 0 6px;font-size:11px;font-weight:700;color:#4d5561}
+#teamView .team-invite-panel input,#teamView .team-invite-panel select{width:100%;min-height:42px;padding:10px 12px;background:#fff;border:1px solid #e2e6eb;border-radius:8px;font-size:12px}
+#teamView .team-permission-note{display:grid;gap:4px;margin-top:17px;padding:12px 13px;background:#fff9df;border-left:3px solid #f4c400;border-radius:7px}
+#teamView .team-permission-note strong{font-size:10px;color:#715b00}
+#teamView .team-permission-note span{font-size:10px;line-height:1.5;color:#776f55}
+#teamView .team-invite-panel .actions{margin-top:17px}
+#teamView .team-invite-panel .actions button{width:100%;min-height:42px}
+#teamView .team-list-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#teamView .team-count-label{padding:7px 9px;background:#f4f5f7;border-radius:20px;font-size:8px;font-weight:800;letter-spacing:.08em;color:#78818d;white-space:nowrap}
+#teamView .team-members-list{border-top:1px solid #edf0f3}
+#teamView .team-member{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,145px) minmax(130px,155px);align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #edf0f3}
+#teamView .team-member strong{display:block;font-size:12px;color:#272c34;overflow-wrap:anywhere}
+#teamView .team-member small{display:block;margin-top:3px;color:#858d99;font-size:10px;overflow-wrap:anywhere}
+#teamView .team-member select{min-width:0;width:100%;margin:0;padding:8px 7px;font-size:10px;border:1px solid #e2e6eb;border-radius:7px;background:#fff}
+#teamView .team-member button{grid-column:3;margin:0;padding:8px 10px;font-size:10px}
+#teamView .team-status{display:inline-block;margin-top:5px;font-size:9px;color:#798391}
+#teamView .team-member [data-member-role]:disabled{opacity:1;background:#f1f3f5;color:#596273;cursor:not-allowed}
+@media(max-width:1050px){#teamView .team-management-grid{grid-template-columns:1fr}#teamView .team-invite-panel{max-width:none}}
+@media(max-width:600px){#teamView .team-hero{padding:23px 20px}#teamView .team-hero h2{font-size:22px}#teamView .team-hero-mark{width:60px;height:60px}#teamView .team-management-grid>.panel{padding:18px}#teamView .team-member{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}#teamView .team-member>div:first-child{grid-column:1/-1}#teamView .team-member button{grid-column:2}#teamView .team-list-heading{flex-direction:column}}
 
 /* Administração: dimensões fixas; em zoom elevado, deslocamento horizontal sem reflow. */
-#adminView{width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:visible;overscroll-behavior-x:contain;box-sizing:border-box;}
-#adminView .admin-grid{display:grid;grid-template-columns:repeat(2,460px);gap:16px;width:max-content;min-width:936px;max-width:none;}
-#adminView .admin-grid>.panel{width:460px;min-width:460px;max-width:460px;box-sizing:border-box;}
-#adminView>.panel{width:936px;min-width:936px;max-width:none;box-sizing:border-box;}
-#adminView .team-member{grid-template-columns:minmax(0,1fr) 150px 130px;min-width:0;}
-#adminView .team-member [data-member-role]:disabled{opacity:1;background:#f1f3f5;color:#596273;cursor:not-allowed;}
 
 /* Correcção consolidada e responsiva — exclusiva da página Painel. */
 #dashboard.active{
@@ -692,12 +699,11 @@ button:active{transform:translateY(1px)}
 <button data-view="mediaView"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>Memória</button>
 <button data-view="salesView"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 13h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg>Vendas</button>
 <button data-view="worksView"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg>Portfólio</button>
-<button data-view="adminView"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M4 20a8 8 0 0 1 16 0M19 4l1 2 2 .5-2 1.5.3 2.5L19 9l-2.3 1.5.3-2.5-2-1.5 2-.5z"/></svg>Administração</button>
 </nav>
 <div class="sidebar-bottom"><button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>Terminar sessão</button></div></aside>
 <div class="workspace">
 <div class="topbar"><div class="global-search"><button type="button" id="searchToggle" aria-label="Abrir pesquisa" title="Pesquisar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><input id="globalSearch" type="search" placeholder="Pesquisar em todo o painel…" autocomplete="off" aria-label="Pesquisar em todo o painel"><div id="searchResults" class="search-results hidden"></div></div>
-<div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><img id="profileAvatar" class="profile-avatar hidden" alt=""><svg id="profileFallback" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Sessão iniciada</div><strong id="profileEmail"></strong><button type="button" id="profileEdit" class="profile-logout">Editar perfil</button><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
+<div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><img id="profileAvatar" class="profile-avatar hidden" alt=""><svg id="profileFallback" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Conta IDS SERVICE</div><strong id="profileEmail"></strong><button type="button" id="profileManage" class="profile-logout hidden">Gerir</button><button type="button" id="profileEdit" class="profile-logout">Editar perfil</button><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
 <div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1></div><div id="pageActions"></div></div>
 <section id="dashboard" class="section-view active" aria-label="Painel">
 <div class="dashboard-module-row" aria-label="Módulos principais">
@@ -758,12 +764,12 @@ button:active{transform:translateY(1px)}
 <section id="profileView" class="section-view">
 <section class="panel"><span class="eyebrow">Conta</span><h2>Meu perfil</h2><form id="profileForm"><label for="profileName">Nome completo</label><input id="profileName" maxlength="160"><div class="grid"><div><label for="profilePhone">Contacto</label><input id="profilePhone" type="tel" maxlength="40"></div><div><label for="profileLocation">Localização</label><input id="profileLocation" maxlength="120"></div></div><label for="profileAvatarUrl">Link da fotografia de perfil (opcional)</label><input id="profileAvatarUrl" type="url" placeholder="https://…"><label for="profileImage">Ou carregar fotografia</label><input id="profileImage" type="file" accept="image/jpeg,image/png,image/webp"><p class="muted">Pode usar uma imagem já existente na Memória ou indicar o respectivo link. A fotografia aparece no ícone do perfil.</p><div class="actions"><button id="saveProfile">Guardar perfil</button></div></form></section>
 </section>
-<section id="adminView" class="section-view">
-<div class="admin-grid">
-<section class="panel"><span class="eyebrow">Equipa</span><h2>Convidar novo gestor</h2><form id="inviteForm"><label for="inviteName">Nome</label><input id="inviteName" maxlength="160"><label for="inviteEmail">E-mail</label><input id="inviteEmail" type="email" required><label for="inviteRole">Permissão</label><select id="inviteRole"><option value="editor">Editor — Painel, Artigos e Portfólio</option><option value="manager">Gestor — apenas Vendas</option><option value="admin">Administrador — acesso total</option></select><div class="actions"><button id="sendInvite">Enviar convite</button></div></form><p class="muted">O acesso só fica activo depois de o convidado confirmar o convite por e-mail.</p></section>
-<section class="panel admin-profile-card"><div class="admin-profile-heading"><span class="eyebrow">Perfil de acesso</span><span class="admin-profile-status">Sessão activa</span></div><div class="admin-profile-main"><img id="adminProfilePhoto" class="admin-profile-photo hidden" alt="Fotografia do perfil"><div id="adminProfilePhotoFallback" class="admin-profile-photo-fallback">IDS</div><div class="admin-profile-identity"><h2 id="adminProfileName">A carregar perfil…</h2><span id="adminProfileRole" class="admin-profile-role">—</span></div></div><div class="admin-profile-details"><div><small>E-mail</small><strong id="adminProfileEmail">—</strong></div><div><small>Contacto</small><strong id="adminProfilePhone">Não indicado</strong></div></div></section>
-</div>
-<section class="panel"><span class="eyebrow">Controlo de acesso</span><h2>Gestores do sistema</h2><div id="teamMembers">A carregar membros…</div></section>
+<section id="teamView" class="section-view">
+ <div class="team-hero"><div><span class="team-kicker">IDS SERVICE · ÁREA RESTRITA</span><h2>Gestão de membros</h2><p>Organize a equipa, convide colaboradores e controle os níveis de acesso ao CMS num único lugar.</p></div><div class="team-hero-mark"><span>IDS</span><small>TEAM</small></div></div>
+ <div class="team-management-grid">
+  <section class="panel team-invite-panel"><span class="eyebrow">NOVO ACESSO</span><h2>Adicionar membro</h2><p class="team-panel-copy">Preencha os dados abaixo para enviar um convite seguro por e-mail.</p><form id="inviteForm"><label for="inviteName">Nome completo</label><input id="inviteName" maxlength="160" placeholder="Nome do colaborador"><label for="inviteEmail">E-mail profissional</label><input id="inviteEmail" type="email" required placeholder="nome@exemplo.com"><label for="inviteRole">Categoria de acesso</label><select id="inviteRole"><option value="editor">Editor — Painel, Artigos e Portfólio</option><option value="manager">Gestor — apenas Vendas</option><option value="admin">Administrador — acesso total</option></select><div class="team-permission-note"><strong>Nota de segurança</strong><span>O acesso só será activado depois de o convidado confirmar o convite por e-mail.</span></div><div class="actions"><button id="sendInvite" class="new-button" type="submit">+ Enviar convite</button></div></form></section>
+  <section class="panel team-list-panel"><div class="team-list-heading"><div><span class="eyebrow">EQUIPA IDS SERVICE</span><h2>Membros registados</h2><p class="team-panel-copy">Consulte e actualize as categorias e o estado de cada membro.</p></div><span class="team-count-label">GESTÃO DE ACESSOS</span></div><div id="teamMembers" class="team-members-list">A carregar membros…</div></section>
+ </div>
 </section>
 <section id="worksView" class="section-view">
 <div id="worksListPanel" class="portfolio-admin"><section class="portfolio-hero"><div class="portfolio-hero-copy"><span class="portfolio-kicker">IDS SERVICE · GESTÃO DE PROJECTOS</span><div class="portfolio-live-stats"><span id="worksCount">A carregar projectos…</span><span id="worksPublishedCount">A calcular publicados…</span></div></div><div class="portfolio-hero-mark" aria-hidden="true"><span>IDS</span><small>SERVICE</small></div></section><div class="portfolio-list-heading"><div><span class="eyebrow">BIBLIOTECA DE PROJECTOS</span><h3>Trabalhos registados</h3><p>Crie, organize e acompanhe os seus projectos.</p></div><span class="portfolio-sync-note"><i></i> Ligação ao website activa</span></div><div class="article-list" id="worksList"></div></div>
@@ -1045,12 +1051,12 @@ async function showSession(session){
   if(!currentRole){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Esta conta ainda não tem permissões activas no CMS. Contacte um administrador.');return;}
   $('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;
   document.querySelectorAll('.nav [data-view]').forEach(button=>{button.classList.toggle('hidden',!roleAllows(button.dataset.view));});
-  $('profileButton').classList.remove('hidden');document.querySelector('.global-search').classList.toggle('hidden',currentRole==='manager');await loadProfile();await loadDashboardProfile();
+  $('profileButton').classList.remove('hidden');$('profileManage').classList.toggle('hidden',currentRole!=='admin');document.querySelector('.global-search').classList.toggle('hidden',currentRole==='manager');await loadProfile();await loadDashboardProfile();
   const savedView=sessionStorage.getItem('idsCmsCurrentView');const savedTitle=sessionStorage.getItem('idsCmsCurrentViewTitle');
   const defaultView=currentRole==='manager'?'salesView':'dashboard';
-  const validViews=['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','adminView','profileView'];
+  const validViews=['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','teamView','profileView'];
   const target=validViews.includes(savedView)&&roleAllows(savedView)?savedView:defaultView;
-  showView(target,target==='salesView'?'Vendas':target==='adminView'?'Administração':(savedTitle||'Painel'));
+  showView(target,target==='salesView'?'Vendas':target==='teamView'?'Gestão de membros':(savedTitle||'Painel'));
   if(currentRole!=='manager')await load();
  }else{
   currentSessionEmail='';currentRole='';currentUserId='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');$('profileAvatar').classList.add('hidden');$('profileFallback').classList.remove('hidden');msg('Entre com o e-mail autorizado para o CMS.');
@@ -1071,13 +1077,13 @@ function roleAllows(view){
 }
 function showView(id,title){
  if(!roleAllows(id)){id=currentRole==='manager'?'salesView':'dashboard';title=id==='salesView'?'Vendas':'Painel';}
-if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','adminView','profileView'].includes(id)){
+if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','teamView','profileView'].includes(id)){
  sessionStorage.setItem('idsCmsCurrentView',id);
  sessionStorage.setItem('idsCmsCurrentViewTitle',title||'Painel');
 }
 document.querySelectorAll('.section-view').forEach(v=>v.classList.toggle('active',v.id===id));
 document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
-$('pageTitle').textContent=title;const pageEyebrow=document.querySelector('.page-head .eyebrow');if(pageEyebrow)pageEyebrow.classList.toggle('hidden',id==='categoriesView'||id==='worksView');$('pageTitle').classList.toggle('hidden',id==='categoriesView'||id==='worksView');$('profileMenu').classList.add('hidden');
+$('pageTitle').textContent=title;const pageEyebrow=document.querySelector('.page-head .eyebrow');if(pageEyebrow)pageEyebrow.classList.toggle('hidden',id==='categoriesView'||id==='worksView'||id==='teamView');$('pageTitle').classList.toggle('hidden',id==='categoriesView'||id==='worksView'||id==='teamView');$('profileMenu').classList.add('hidden');
 const actions=$('pageActions');
 if(id==='articlesView') actions.innerHTML='<button class="new-button" id="newArticle" type="button">+ Nova publicação</button>';
 else if(id==='editorView') actions.innerHTML='<button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button>';
@@ -1090,7 +1096,7 @@ if(id==='categoriesView') loadCategories();
 if(id==='mediaView') loadMedia();
 if(id==='worksView'){loadWorks();}
 if(id==='profileView')loadProfile();
-if(id==='adminView')loadTeamMembers();
+if(id==='teamView')loadTeamMembers();
 if(id==='salesView')loadSales();
 bindPageActions();
 }
@@ -1255,7 +1261,8 @@ async function loadMedia(){
 }
 $('refreshMedia').onclick=loadMedia;
 $('profileButton').onclick=()=>{$('profileMenu').classList.toggle('hidden');};
-$('profileEdit').onclick=()=>showView('profileView','Meu perfil');
+$('profileManage').onclick=()=>showView('teamView','Gestão de membros');
+ $('profileEdit').onclick=()=>showView('profileView','Meu perfil');
 $('profileLogout').onclick=async()=>{await supabase.auth.signOut();};
 document.addEventListener('click',e=>{if(!e.target.closest('.profile-wrap'))$('profileMenu').classList.add('hidden');});
 function searchAll(query){
