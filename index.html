@@ -1040,7 +1040,7 @@ function reset(){
   $('category').value='Geral';
   $('summary').value='';$('summary').dataset.generated='';updateSummaryCount();
   $('content').value='';$('richEditor').innerHTML='';
-  $('cover').value='';$('galleryImages').value='';$('articleGalleryPreview').innerHTML='<span class="muted">Ainda sem imagens adicionais.</span>';
+  $('cover').value='';$('galleryImages').value='';processedArticleGallery=[];$('processGalleryImages').disabled=false;$('processGalleryImages').textContent='↑ Processar e carregar fotos';$('articleGalleryPreview').innerHTML='<span class="muted">Ainda sem imagens adicionais.</span>';
   $('source').value='IDS SERVICE';
   $('sourceUrl').value='';
   $('status').value='draft';
@@ -1191,22 +1191,35 @@ async function loadArticleGallery(articleId){
  if(error){box.innerHTML='<span class="muted">Não foi possível carregar a galeria: '+esc(error.message)+'</span>';return;}
  box.innerHTML=data?.length?data.map(item=>'<img src="'+esc(item.image_url)+'" alt="'+esc(item.alt_text||'Imagem adicional')+'" title="'+esc(item.alt_text||'Imagem adicional')+'">').join(''):'<span class="muted">Ainda sem imagens adicionais.</span>';
 }
-$('chooseGalleryImages').onclick=()=> $('galleryImages').click();
+$('chooseGalleryImages').addEventListener('click',()=>{$('galleryImages').click();});
 $('galleryImages').addEventListener('change',()=>{
+ processedArticleGallery=[];
  const files=Array.from($('galleryImages').files||[]);const box=$('articleGalleryPreview');
  if(files.length>10){$('galleryImages').value='';box.innerHTML='<span class="muted">Seleccione no máximo 10 imagens.</span>';return;}
  if(files.some(file=>!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024)){$('galleryImages').value='';box.innerHTML='<span class="muted">Use JPG, PNG, WEBP ou GIF até 5 MB por imagem.</span>';return;}
  box.innerHTML=files.length?files.map(file=>'<span class="muted">'+esc(file.name)+'</span>').join(' · '):'<span class="muted">A galeria existente será mantida.</span>';
 });
-async function saveArticleGallery(articleId){
- const files=Array.from($('galleryImages').files||[]);if(!files.length)return {error:null};
- if(files.length>10)return {error:{message:'A galeria aceita no máximo 10 imagens.'}};
- const urls=[];
- for(let i=0;i<files.length;i++){
-  const file=files[i];if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024)return {error:{message:'Cada imagem deve ser JPG, PNG, WEBP ou GIF até 5 MB.'}};
-  try{urls.push(await saveMediaFile(file));}catch(uploadError){return {error:uploadError};}
+$('processGalleryImages').addEventListener('click',async()=>{
+ const button=$('processGalleryImages');const files=Array.from($('galleryImages').files||[]);const box=$('articleGalleryPreview');
+ if(!files.length){box.innerHTML='<span class="muted">Seleccione primeiro as imagens em “Adicionar fotos à galeria”.</span>';return;}
+ if(files.length>10||files.some(file=>!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024)){
+  box.innerHTML='<span class="muted">Seleccione até 10 imagens JPG, PNG, WEBP ou GIF, com máximo de 5 MB cada.</span>';return;
  }
- return await insertProcessedArticleGallery(articleId,urls);
+ button.disabled=true;button.textContent='A carregar imagens…';processedArticleGallery=[];
+ try{
+  for(let i=0;i<files.length;i++){
+   box.innerHTML='<span class="muted">A carregar imagem '+(i+1)+' de '+files.length+'…</span>';
+   const url=await saveMediaFile(files[i]);processedArticleGallery.push({url,name:files[i].name});
+  }
+  box.innerHTML=processedArticleGallery.map(item=>'<div class="gallery-preview-item"><img src="'+esc(item.url)+'" alt="'+esc(item.name)+'"><span class="muted">'+esc(item.name)+'</span></div>').join('');
+  button.textContent='✓ Fotos carregadas ('+processedArticleGallery.length+')';
+ }catch(error){
+  processedArticleGallery=[];box.innerHTML='<span class="muted">Falha ao carregar as imagens: '+esc(error?.message||'erro inesperado')+'. Tente novamente.</span>';button.textContent='↑ Processar e carregar fotos';
+ }finally{button.disabled=false;}
+});
+async function saveArticleGallery(articleId){
+ if(!processedArticleGallery.length)return {error:null};
+ return await insertProcessedArticleGallery(articleId,processedArticleGallery.map(item=>item.url));
 }
 async function insertProcessedArticleGallery(articleId,urls){
  const {error:deleteError}=await supabase.from('cms_article_images').delete().eq('article_id',articleId);
@@ -1224,7 +1237,7 @@ async function openArticleForEdit(articleId){
  cachedArticles=[...cachedArticles.filter(article=>article.id!==data.id),data];
  edit(data);showView('editorView','Editar publicação');
 }
-function edit(a){processedArticleGallery=[];$('id').value=a.id;$('galleryImages').value='';loadArticleGallery(a.id);$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('summary').dataset.generated='false';updateSummaryCount();$('content').value=a.content_markdown;$('richEditor').innerHTML=markdownToRichHtml(a.content_markdown||'');$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleScheduleDate').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,10):'';$('articleScheduleTime').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(11,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
+function edit(a){processedArticleGallery=[];$('processGalleryImages').disabled=false;$('processGalleryImages').textContent='↑ Processar e carregar fotos';$('id').value=a.id;$('galleryImages').value='';loadArticleGallery(a.id);$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('summary').dataset.generated='false';updateSummaryCount();$('content').value=a.content_markdown;$('richEditor').innerHTML=markdownToRichHtml(a.content_markdown||'');$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleScheduleDate').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,10):'';$('articleScheduleTime').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(11,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
 async function loadDashboardProfile(){
  const roleLabels={admin:"Administrador",editor:"Editor",manager:"Gestor"};
  const {data,error}=await supabase.from("cms_profiles").select("full_name,phone,location,avatar_url").eq("user_id",currentUserId).maybeSingle();
