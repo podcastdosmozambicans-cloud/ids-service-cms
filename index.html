@@ -1215,7 +1215,7 @@ function bindPageActions(){
 const n=$('newArticle');if(n)n.onclick=openNewArticleForm;
 const back=$('backToArticles');if(back)back.onclick=()=>showView('articlesView','Artigos');
 const nc=$('newCategory');if(nc)nc.onclick=()=>{$('categoryFormPanel').classList.remove('hidden');$('categoryName').value='';$('categoryName').focus();};
-const nw=$('newWork');if(nw)nw.onclick=async()=>{nw.disabled=true;try{const available=await loadWorkCategories();if(available){await openWorkEditor();}else{$('worksListPanel').classList.add('hidden');$('workCategoriesPanel').classList.remove('hidden');msg('Crie primeiro uma categoria do Portfólio. Depois poderá adicionar o trabalho.');}}catch(error){msg('Não foi possível abrir o formulário de trabalho: '+(error?.message||'erro inesperado'));}finally{nw.disabled=false;}};
+const nw=$('newWork');if(nw)nw.onclick=async()=>{nw.disabled=true;try{await loadWorkCategories();await openWorkEditor();}catch(error){msg('Não foi possível abrir o formulário de trabalho: '+(error?.message||'erro inesperado'));}finally{nw.disabled=false;}};
 const returnToPortfolio=()=>{$('workEditorPanel').classList.add('hidden');$('workCategoriesPanel').classList.add('hidden');$('portfolioSettingsPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');$('pageTitle').textContent='Portfólio';$('pageActions').innerHTML='';showView('worksView','Portfólio');};$('backFromWorkCategories').onclick=returnToPortfolio;$('backFromPortfolioSettings').onclick=returnToPortfolio;$('cancelWorkBtn').onclick=returnToPortfolio;const wc=$('manageWorkCategories');if(wc)wc.onclick=()=>{const panel=$('workCategoriesPanel');const opening=panel.classList.contains('hidden');panel.classList.toggle('hidden');$('workEditorPanel').classList.add('hidden');$('portfolioSettingsPanel').classList.add('hidden');$('worksListPanel').classList.toggle('hidden',opening);};
 
 }
@@ -1452,7 +1452,7 @@ async function loadWorks(){
  renderWorksPortfolio();
 }
 async function openWorkEditor(w=null){
- if(!cachedWorkCategories.length){const loaded=await loadWorkCategories();if(!loaded){msg('Não foi possível abrir o formulário: as categorias do Portfólio não estão disponíveis.');return;}}
+ if(!cachedWorkCategories.length) await loadWorkCategories();
  $('worksListPanel').classList.add('hidden');$('workCategoriesPanel').classList.add('hidden');$('portfolioSettingsPanel').classList.add('hidden');$('workEditorPanel').classList.remove('hidden');
  $('workId').value=w?.id||'';$('workTitle').value=w?.title||'';$('workSlug').value=w?.slug||'';$('workSlug').dataset.manual=w?'1':'';
  $('workCategory').value=w?.category_id||cachedWorkCategories[0]?.id||'';
