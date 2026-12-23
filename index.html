@@ -1208,7 +1208,8 @@ async function saveArticleGallery(articleId){
  }
  return await insertProcessedArticleGallery(articleId,urls);
 }
-async function insertProcessedArticleGallery(articleId,urls){\n const {error:deleteError}=await supabase.from('cms_article_images').delete().eq('article_id',articleId);
+async function insertProcessedArticleGallery(articleId,urls){
+ const {error:deleteError}=await supabase.from('cms_article_images').delete().eq('article_id',articleId);
  if(deleteError)return {error:deleteError};
  const rows=urls.map((url,position)=>({article_id:articleId,image_url:url,alt_text:$('articleTitle').value.trim()+' — imagem '+(position+1),position}));
  const {error:insertError}=await supabase.from('cms_article_images').insert(rows);
