@@ -1000,11 +1000,7 @@ async function loadMedia(){
   const refreshed=await listMediaFolder();
   const seen=new Set();let repeated=0;cachedMedia=[];
   for(const item of refreshed){const key=String(item.size??'unknown')+'|'+await storedMediaHash(item);if(seen.has(key)){repeated++;continue;}seen.add(key);cachedMedia.push(item);}
-  const notes=[];
-  if(consolidation.removed)notes.push(consolidation.removed+' duplicado(s) consolidado(s)');
-  if(repeated)notes.push(repeated+' repetição(ões) ocultada(s)');
-  if(consolidation.failed)notes.push(consolidation.failed+' não foi possível remover');
-  $('mediaCount').textContent=cachedMedia.length+' imagem(ns)'+(notes.length?' · '+notes.join(' · '):'');
+  $('mediaCount').textContent=cachedMedia.length+' imagem(ns)';
   $('mediaGrid').innerHTML=cachedMedia.length?cachedMedia.map((m,i)=>'<article class="media-card"><img loading="lazy" src="'+esc(m.url)+'" alt="'+esc(m.name)+'"><div class="media-meta"><div class="media-name">'+esc(m.name)+'</div><div class="media-date">'+(m.created_at?new Date(m.created_at).toLocaleDateString('pt-PT'):'Imagem carregada no CMS')+'</div></div></article>').join(''):'<div class="media-empty">Ainda não existem imagens carregadas a partir do dispositivo.</div>';
  }catch(error){$('mediaCount').textContent='Não foi possível carregar as imagens';$('mediaGrid').innerHTML='<div class="media-empty">Erro ao consultar a biblioteca de imagens: '+esc(error.message)+'</div>';}
 }
