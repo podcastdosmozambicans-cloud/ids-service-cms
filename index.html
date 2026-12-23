@@ -925,16 +925,29 @@ async function listMediaFolder(folder='',depth=0){
   const ext=item.name.split('.').pop().toLowerCase();
   if(mime.startsWith('image/')||['jpg','jpeg','png','webp','gif','avif','svg'].includes(ext)){
    const url=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;
-   files.push({name:item.name,path,url,size:item.metadata?.size||null,created_at:item.created_at||item.updated_at||null});
+   files.push({name:item.name,path,url,size:item.metadata?.size||null,etag:item.metadata?.eTag||item.metadata?.etag||'',created_at:item.created_at||item.updated_at||null});
   }
  }
  return files;
 }
-function mediaFileKey(name,size){return String(name||'').split('/').pop().trim().toLocaleLowerCase('pt')+'|'+String(size??'');}
+function mediaNameSizeKey(name,size){return String(name||'').split('/').pop().trim().toLocaleLowerCase('pt')+'|'+String(size??'');}
+function mediaFileKey(name,size,etag){return mediaNameSizeKey(name,size)+'|'+String(etag||'');}
+async function sameMediaBytes(file,item){
+ const {data,error}=await supabase.storage.from('cms-media').download(item.path);
+ if(error)throw error;
+ if(!data||data.size!==file.size)return false;
+ const [incoming,stored]=await Promise.all([file.arrayBuffer(),data.arrayBuffer()]);
+ const a=new Uint8Array(incoming),b=new Uint8Array(stored);
+ if(a.length!==b.length)return false;
+ for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;
+ return true;
+}
 async function findExistingMedia(file){
  const stored=await listMediaFolder();
- return stored.filter(item=>mediaFileKey(item.name,item.size)===mediaFileKey(file.name,file.size))
-  .sort((a,b)=>new Date(a.created_at||0)-new Date(b.created_at||0))[0]||null;
+ const candidates=stored.filter(item=>mediaNameSizeKey(item.name,item.size)===mediaNameSizeKey(file.name,file.size))
+  .sort((a,b)=>new Date(a.created_at||0)-new Date(b.created_at||0));
+ for(const item of candidates)if(await sameMediaBytes(file,item))return item;
+ return null;
 }
 async function saveMediaFile(file){
  const existing=await findExistingMedia(file);
@@ -960,7 +973,7 @@ async function replaceMediaReferences(oldUrl,newUrl){
 async function consolidateMediaDuplicates(stored){
  const groups=new Map();
  for(const item of stored){
-  const key=mediaFileKey(item.name,item.size);
+  const key=mediaFileKey(item.name,item.size,item.etag);
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push(item);
  }
@@ -987,7 +1000,7 @@ async function loadMedia(){
   const consolidation=await consolidateMediaDuplicates(stored);
   const refreshed=await listMediaFolder();
   const seen=new Set();let repeated=0;cachedMedia=[];
-  for(const item of refreshed){const key=mediaFileKey(item.name,item.size);if(seen.has(key)){repeated++;continue;}seen.add(key);cachedMedia.push(item);}
+  for(const item of refreshed){const key=mediaFileKey(item.name,item.size,item.etag);if(seen.has(key)){repeated++;continue;}seen.add(key);cachedMedia.push(item);}
   const notes=[];
   if(consolidation.removed)notes.push(consolidation.removed+' duplicado(s) consolidado(s)');
   if(repeated)notes.push(repeated+' repetição(ões) ocultada(s)');
