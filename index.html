@@ -988,6 +988,32 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id), msg=t=>$('message').textContent=t;
 let cachedArticles=[],cachedBlogArticles=[],cachedCategories=[],cachedMedia=[],cachedWorks=[],cachedProducts=[],cachedWorkCategories=[],cachedWorkGallery=[];
 let currentSessionEmail='';let currentRole='';let currentUserId='';
+const CMS_IDLE_LIMIT=10*60*1000;
+let cmsIdleTimer=null;let cmsIdleUserId='';
+const cmsActivityEvents=['mousemove','mousedown','keydown','touchstart','scroll','wheel','pointerdown'];
+function resetCmsIdleTimer(){
+ if(!currentUserId)return;
+ if(cmsIdleTimer)clearTimeout(cmsIdleTimer);
+ cmsIdleTimer=setTimeout(async()=>{
+  if(!currentUserId)return;
+  msg('Sessão terminada automaticamente após 10 minutos de inactividade. Entre novamente para continuar.');
+  await supabase.auth.signOut();
+ },CMS_IDLE_LIMIT);
+}
+function startCmsIdleMonitor(userId){
+ if(cmsIdleUserId!==userId){
+  cmsIdleUserId=userId;
+  if(!window.cmsIdleListenersAttached){
+   cmsActivityEvents.forEach(eventName=>document.addEventListener(eventName,resetCmsIdleTimer,{passive:true}));
+   window.cmsIdleListenersAttached=true;
+  }
+  resetCmsIdleTimer();
+ }else if(!cmsIdleTimer)resetCmsIdleTimer();
+}
+function stopCmsIdleMonitor(){
+ if(cmsIdleTimer)clearTimeout(cmsIdleTimer);
+ cmsIdleTimer=null;cmsIdleUserId='';
+}
 
 const articleForm=document.querySelector('#editorView form#contentEditorForm');
 if(!(articleForm instanceof HTMLFormElement)) throw new Error('O formulário de publicação não foi encontrado.');
@@ -1264,7 +1290,7 @@ $('productForm').onsubmit=async e=>{
 async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
 async function showSession(session){
  if(session){
-  currentSessionEmail=(session.user.email||'').toLowerCase();currentUserId=session.user.id;
+  currentSessionEmail=(session.user.email||'').toLowerCase();currentUserId=session.user.id;startCmsIdleMonitor(currentUserId);
   const {data:member}=await supabase.from('cms_team_members').select('role,status,full_name').eq('user_id',currentUserId).maybeSingle();
   currentRole=member?(member.status==='active'?member.role:''):(currentSessionEmail==='podcastdosmozambicans@gmail.com'?'admin':'');
   if(!currentRole){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Esta conta ainda não tem permissões activas no CMS. Contacte um administrador.');return;}
@@ -1278,7 +1304,7 @@ async function showSession(session){
   showView(target,target==='salesView'?'Vendas':target==='teamView'?'Gestão de membros':(savedTitle||'Painel'));
   if(currentRole!=='manager')await load();
  }else{
-  currentSessionEmail='';currentRole='';currentUserId='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');$('profileAvatar').classList.add('hidden');$('profileFallback').classList.remove('hidden');msg('Entre com o e-mail autorizado para o CMS.');
+  stopCmsIdleMonitor();currentSessionEmail='';currentRole='';currentUserId='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');$('profileAvatar').classList.add('hidden');$('profileFallback').classList.remove('hidden');msg('Entre com o e-mail autorizado para o CMS.');
  }
 }
 $('togglePassword').onclick=()=>{const field=$('password');const visible=field.type==='password';field.type=visible?'text':'password';$('togglePassword').setAttribute('aria-label',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('title',visible?'Ocultar palavra-passe':'Mostrar palavra-passe');$('togglePassword').setAttribute('aria-pressed',String(visible));};
