@@ -761,6 +761,68 @@ button:active{transform:translateY(1px)}
 @media(max-width:680px){#worksView .portfolio-command{align-items:flex-start;flex-direction:column;gap:20px;padding:25px 22px;border-radius:15px}#worksView .portfolio-command-actions{display:flex;width:100%;flex-wrap:wrap}#worksView .portfolio-command-actions button{flex:1}#worksView .portfolio-workspace{padding:20px 15px}#worksView .portfolio-workspace-heading{align-items:flex-start;flex-direction:column}#worksView .portfolio-form-panel,#worksView .portfolio-categories-panel{padding:20px 16px}#worksView .portfolio-category-admin-list{grid-template-columns:1fr}}
 @media(max-width:430px){#worksView .portfolio-project-grid{grid-template-columns:1fr}#worksView .portfolio-command-actions{display:grid;grid-template-columns:1fr}#worksView .portfolio-filter{font-size:10px;padding:0 9px}#worksView .portfolio-connection{white-space:normal}}
 
+
+/* Página Vendas — catálogo de produtos e faixa horizontal de destaques. */
+#salesView{max-width:1240px}
+#salesView .sales-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;min-height:220px;margin:0 0 30px;padding:34px 38px;border-radius:19px;background:radial-gradient(circle at 78% 15%,rgba(244,196,0,.19),transparent 25%),linear-gradient(118deg,#101114,#20242c 72%,#30343b);color:#fff;box-shadow:0 16px 34px rgba(16,20,28,.12)}
+#salesView .sales-hero:after{content:"";position:absolute;right:13%;top:-130px;width:260px;height:260px;border:1px solid #f4c40035;border-radius:50%;box-shadow:0 0 0 25px #f4c40009,0 0 0 52px #f4c40007}
+#salesView .sales-hero-copy{position:relative;z-index:1;max-width:690px}
+#salesView .sales-kicker,#salesView .sales-section-kicker{font-size:9px;font-weight:850;letter-spacing:.18em;color:#b18d00}
+#salesView .sales-kicker{color:#f4c400}
+#salesView .sales-hero h2{margin:10px 0 8px;color:#fff;font-size:clamp(26px,3vw,35px);letter-spacing:-.045em}
+#salesView .sales-hero p{max-width:580px;margin:0;color:#c5cad2;font-size:12px;line-height:1.7}
+#salesView .sales-hero-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}
+#salesView .sales-hero-stats span{padding:7px 10px;border:1px solid #ffffff2c;border-radius:7px;background:#ffffff0b;color:#f7f7f7;font-size:10px;font-weight:750}
+#salesView .sales-hero-mark{position:relative;z-index:1;display:grid;place-content:center;width:100px;height:100px;flex:none;border:1px solid #f4c40077;border-radius:27px;background:#f4c4000d;color:#f4c400;text-align:center;transform:rotate(3deg)}
+#salesView .sales-hero-mark strong{font-size:26px;letter-spacing:.1em}
+#salesView .sales-hero-mark small{font-size:8px;letter-spacing:.2em}
+#salesView .sales-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}
+#salesView .sales-toolbar h3,#salesView .featured-heading h3{margin:5px 0 3px;color:#20242b;font-size:20px;letter-spacing:-.03em}
+#salesView .sales-toolbar p,#salesView .featured-heading p{margin:0;color:#87909d;font-size:11px}
+#salesView .sales-new-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;margin:0;padding:0 18px;border:0;border-radius:9px;background:#f4c400;color:#171717;font-size:11px;font-weight:850;box-shadow:0 7px 17px #d6b40030}
+#salesView .sales-new-button:hover{background:#ffda2e;transform:translateY(-2px)}
+#salesView .products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#salesView .product-admin-card{overflow:hidden;min-width:0;border:1px solid #e8ebef;border-radius:14px;background:#fff;box-shadow:0 5px 18px #161c2609}
+#salesView .product-admin-image{position:relative;aspect-ratio:16/10;overflow:hidden;background:#17191e}
+#salesView .product-admin-image img{width:100%;height:100%;object-fit:cover}
+#salesView .product-image-placeholder,#salesView .featured-product-placeholder{display:grid;place-content:center;width:100%;height:100%;background:linear-gradient(135deg,#191c22,#343943);color:#f4c400;text-align:center;font-size:25px;font-weight:900;letter-spacing:.1em}
+#salesView .product-image-placeholder small{font-size:8px;letter-spacing:.2em}
+#salesView .product-state{position:absolute;top:11px;left:11px;padding:5px 8px;border-radius:6px;background:#fff;font-size:9px;font-weight:800}
+#salesView .product-state.is-active{color:#14734b}.product-state.is-inactive{color:#687382}
+#salesView .product-admin-info{display:grid;gap:7px;padding:15px}
+#salesView .product-admin-info>strong{color:#252a32;font-size:13px}
+#salesView .product-price{color:#826500;font-size:12px;font-weight:850}
+#salesView .product-admin-info p{margin:0;color:#7d8794;font-size:10px;line-height:1.55}
+#salesView .product-featured-tag{width:max-content;color:#876800;font-size:9px;font-weight:800}
+#salesView .product-card-actions{display:flex;gap:7px;margin-top:5px;padding-top:10px;border-top:1px solid #edf0f3}
+#salesView .product-card-actions button{margin:0;padding:8px 11px;font-size:10px}
+#salesView .products-empty,#salesView .featured-empty{grid-column:1/-1;padding:35px 18px;border:1px dashed #d9dfe6;border-radius:12px;background:#fff;color:#87909d;text-align:center;font-size:11px}
+#salesView .featured-products-section{margin-top:34px;padding:23px 24px 25px;border:1px solid #e8ebef;border-radius:16px;background:linear-gradient(135deg,#fff,#fbfcfd);box-shadow:0 7px 22px #10182808}
+#salesView .featured-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:17px}
+#salesView .featured-limit{flex:none;padding:7px 9px;border-radius:6px;background:#fff6cf;color:#806500;font-size:8px;font-weight:850;letter-spacing:.08em}
+#salesView .featured-products-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#salesView .featured-product-card{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:11px;min-width:0;padding:10px;border:1px solid #eceff2;border-radius:10px;background:#fff}
+#salesView .featured-product-card>img,#salesView .featured-product-placeholder{width:66px;height:66px;object-fit:cover;border-radius:7px}
+#salesView .featured-product-placeholder{font-size:15px}
+#salesView .featured-product-number{position:absolute;display:none}
+#salesView .featured-product-card>div:last-child{display:grid;gap:5px;min-width:0}
+#salesView .featured-product-card strong{overflow:hidden;color:#252a32;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+#salesView .featured-product-card small{color:#826500;font-size:10px;font-weight:800}
+#salesView .product-editor-panel{max-width:900px;margin:0 auto;padding:27px 29px;border:1px solid #e8ebef;border-radius:16px;background:#fff;box-shadow:0 9px 28px #1018280a}
+#salesView .product-editor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:22px;padding-bottom:17px;border-bottom:1px solid #edf0f3}
+#salesView .product-editor-heading h2{margin:6px 0;color:#20242b;font-size:24px}
+#salesView .product-editor-heading p{margin:0;color:#87909d;font-size:11px}
+#salesView .product-back-button{flex:none;margin:0;padding:10px 13px;border:1px solid #e4e8ed;background:#f4f6f8;color:#3c4653;font-size:10px}
+#salesView #productForm label{font-size:11px;font-weight:750;color:#414a57}
+#salesView #productForm input,#salesView #productForm textarea,#salesView #productForm select{margin-top:5px;border-radius:8px;font-size:12px}
+#salesView .product-feature-toggle{align-self:end;padding:10px 12px;border:1px solid #eceff2;border-radius:9px;background:#fbfcfd}
+#salesView .product-feature-toggle label{display:flex;align-items:center;gap:8px;margin:0}
+#salesView .product-feature-toggle input{width:auto;margin:0}
+#salesView .product-feature-toggle small{display:block;margin:5px 0 0 22px;color:#87909d;font-size:9px}
+#salesView .product-form-actions{margin-top:20px}
+@media(max-width:900px){#salesView .products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#salesView .featured-products-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#salesView .sales-hero{min-height:0;padding:25px 22px;border-radius:15px}#salesView .sales-hero-mark{width:67px;height:67px;border-radius:18px}#salesView .sales-hero-mark strong{font-size:19px}#salesView .sales-hero-mark small{font-size:6px}#salesView .sales-toolbar{align-items:flex-start;flex-direction:column}#salesView .sales-toolbar button{width:100%}#salesView .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#salesView .product-admin-info{padding:10px}#salesView .product-admin-info>strong{font-size:11px}#salesView .product-card-actions button{flex:1;padding:8px 5px}#salesView .featured-products-section{padding:17px 13px}#salesView .featured-heading{align-items:flex-start;flex-direction:column}#salesView .featured-products-row{grid-template-columns:1fr}#salesView .product-editor-panel{padding:20px 15px}#salesView .product-editor-heading{flex-direction:column}#salesView .product-back-button{align-self:flex-start}}
+
 </style>
 </head>
 <body>
@@ -839,8 +901,28 @@ button:active{transform:translateY(1px)}
 <section id="categoriesView" class="section-view"><section id="categoryFormPanel" class="panel hidden"><form id="categoryForm"><label for="categoryName">Nome da categoria</label><input id="categoryName" maxlength="60" required placeholder="Ex.: Marketing digital"><div class="grid"><div><label for="categoryImageUrl">Link da imagem (opcional)</label><input id="categoryImageUrl" type="url" placeholder="https://…"></div><div><label for="categoryImageFile">Ou carregar imagem</label><input id="categoryImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div></div><p class="muted">A imagem identifica visualmente a categoria. Pode reutilizar uma imagem da Memória.</p><div class="actions"><button id="saveCategory">Guardar categoria</button><button type="button" class="secondary" id="cancelCategory">Cancelar</button></div></form></section><section class="categories-hero"><div class="categories-hero-copy"><span class="eyebrow">Organização editorial</span><h2>As categorias do teu conteúdo</h2><p>Uma estrutura visual e simples para manter notícias, artigos e publicações bem organizados.</p></div><div class="categories-hero-mark"><span>IDS</span><small>CONTENT</small></div></section><div class="categories-toolbar"><div><strong id="categoryTotal">11 categorias</strong><span>Organizadas por ordem alfabética</span></div><button type="button" class="new-button" id="newCategory">+ Nova categoria</button></div><div class="category-chips" id="categoryList"></div><section id="categoryContentsPanel" class="category-contents-panel hidden" aria-live="polite"><div id="categoryContents"></div></section></section>
 <section id="mediaView" class="section-view"><div class="media-summary"><div><span class="eyebrow">Memória visual</span><h2 id="mediaCount">A carregar imagens…</h2></div><button type="button" class="secondary" id="refreshMedia">Actualizar</button></div><div class="media-grid" id="mediaGrid"></div></section>
 <section id="salesView" class="section-view">
-<div class="panel"><h2 id="saleFormTitle">Registar oportunidade</h2><form id="saleForm"><input type="hidden" id="saleId"><div class="grid"><div><label for="saleCustomer">Cliente</label><input id="saleCustomer" required maxlength="160"></div><div><label for="saleAmount">Valor (MZN)</label><input id="saleAmount" type="number" min="0" step="0.01" required value="0"></div></div><label for="saleDescription">Descrição</label><textarea id="saleDescription" rows="3"></textarea><div class="grid"><div><label for="saleStatus">Estado</label><select id="saleStatus"><option value="lead">Potencial cliente</option><option value="quoted">Orçamento enviado</option><option value="won">Fechado</option><option value="lost">Perdido</option></select></div><div><label for="saleDueDate">Data de seguimento</label><input id="saleDueDate" type="date"></div></div><div class="actions"><button id="saveSale">Guardar oportunidade</button><button type="button" class="secondary" id="resetSale">Limpar</button></div></form></div>
-<div class="article-list"><div class="media-summary"><div><span class="eyebrow">Vendas</span><h2 id="salesCount">A carregar oportunidades…</h2></div></div><div id="salesList"></div></div></section>
+ <div id="productsListPanel" class="sales-admin">
+  <header class="sales-hero">
+   <div class="sales-hero-copy"><span class="sales-kicker">IDS SERVICE · COMÉRCIO DIGITAL</span><h2>Gestão de produtos</h2><p>Organize o catálogo, actualize os produtos e destaque os artigos que merecem maior visibilidade.</p><div class="sales-hero-stats"><span id="productsCount">A carregar produtos…</span><span id="featuredCount">Destaques · —</span></div></div>
+   <div class="sales-hero-mark"><strong>IDS</strong><small>STORE</small></div>
+  </header>
+  <div class="sales-toolbar"><div><span class="sales-section-kicker">CATÁLOGO</span><h3>Todos os produtos</h3><p>Produtos registados e disponíveis para gestão.</p></div><button type="button" class="sales-new-button" id="newProduct">＋ Novo produto</button></div>
+  <div id="productsGrid" class="products-grid"><div class="products-empty">A carregar catálogo…</div></div>
+  <section class="featured-products-section"><div class="featured-heading"><div><span class="sales-section-kicker">SELECÇÃO ESPECIAL</span><h3>Mais vendidos ou em destaque</h3><p>Escolha até quatro produtos para esta faixa de destaque.</p></div><span class="featured-limit">ATÉ 4 PRODUTOS</span></div><div id="featuredProducts" class="featured-products-row"><div class="products-empty">A carregar destaques…</div></div></section>
+ </div>
+ <section id="productEditorPanel" class="product-editor-panel hidden">
+  <div class="product-editor-heading"><div><span class="sales-section-kicker">CATÁLOGO IDS SERVICE</span><h2 id="productFormTitle">Novo produto</h2><p>Preencha os dados e defina se o produto deve aparecer em destaque.</p></div><button type="button" class="product-back-button" id="backFromProduct">← Voltar</button></div>
+  <form id="productForm"><input type="hidden" id="productId">
+   <label for="productTitle">Nome do produto</label><input id="productTitle" required maxlength="160" placeholder="Nome do produto">
+   <div class="grid"><div><label for="productSlug">Endereço (slug)</label><input id="productSlug" placeholder="Gerado automaticamente"></div><div><label for="productPrice">Preço (MZN)</label><input id="productPrice" type="number" min="0" step="0.01" value="0" required></div></div>
+   <label for="productDescription">Descrição</label><textarea id="productDescription" rows="4" placeholder="Descreva o produto…"></textarea>
+   <div class="grid"><div><label for="productImageUrl">Imagem do produto — URL</label><input id="productImageUrl" type="url" placeholder="https://…"></div><div><label for="productImageFile">Ou carregar imagem</label><input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div></div>
+   <label for="productUrl">Link do produto (opcional)</label><input id="productUrl" type="url" placeholder="https://…">
+   <div class="grid"><div><label for="productStatus">Disponibilidade</label><select id="productStatus"><option value="active">Activo</option><option value="inactive">Inactivo</option></select></div><div class="product-feature-toggle"><label><input id="productFeatured" type="checkbox"> Colocar entre os produtos em destaque</label><small>Máximo de quatro produtos destacados.</small></div></div>
+   <div class="actions product-form-actions"><button type="submit" id="saveProduct" class="sales-new-button">Guardar produto</button><button type="button" class="secondary" id="cancelProduct">Cancelar</button></div>
+  </form>
+ </section>
+</section>
 <section id="profileView" class="section-view">
 <section class="panel"><span class="eyebrow">Conta</span><h2>Meu perfil</h2><form id="profileForm"><label for="profileName">Nome completo</label><input id="profileName" maxlength="160"><div class="grid"><div><label for="profilePhone">Contacto</label><input id="profilePhone" type="tel" maxlength="40"></div><div><label for="profileLocation">Localização</label><input id="profileLocation" maxlength="120"></div></div><label for="profileAvatarUrl">Link da fotografia de perfil (opcional)</label><input id="profileAvatarUrl" type="url" placeholder="https://…"><label for="profileImage">Ou carregar fotografia</label><input id="profileImage" type="file" accept="image/jpeg,image/png,image/webp"><p class="muted">Pode usar uma imagem já existente na Memória ou indicar o respectivo link. A fotografia aparece no ícone do perfil.</p><div class="actions"><button id="saveProfile">Guardar perfil</button></div></form></section>
 </section>
@@ -1142,17 +1224,43 @@ $('inviteForm').onsubmit=async e=>{
  const result=await response.json();msg(response.ok?result.message:'Não foi possível enviar convite: '+(result.error||'Erro desconhecido.'));
  $('sendInvite').disabled=false;if(response.ok){$('inviteForm').reset();await loadTeamMembers();}
 };
-async function loadSales(){
- const target=$('salesList');target.textContent='A carregar oportunidades…';
- const {data,error}=await supabase.from('cms_sales').select('*').order('created_at',{ascending:false});
- if(error){$('salesCount').textContent='Não foi possível carregar vendas';target.textContent=error.message;return;}
- $('salesCount').textContent=(data||[]).length+' oportunidade(s)';
- target.innerHTML=(data||[]).map(item=>'<div class="article-title" style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><strong>'+esc(item.customer_name)+'</strong><small class="muted">'+esc(item.description||'')+' · '+Number(item.amount).toLocaleString('pt-MZ')+' MZN · '+esc(item.status)+'</small></div><div class="actions"><button type="button" class="secondary" data-edit-sale="'+item.id+'">Editar</button><button type="button" class="danger" data-delete-sale="'+item.id+'">Eliminar</button></div></div>').join('')||'<div class="article-empty">Ainda não existem oportunidades de venda.</div>';
- target.querySelectorAll('[data-edit-sale]').forEach(button=>button.onclick=()=>{const item=data.find(x=>x.id===button.dataset.editSale);if(!item)return;$('saleId').value=item.id;$('saleCustomer').value=item.customer_name;$('saleAmount').value=item.amount;$('saleDescription').value=item.description;$('saleStatus').value=item.status;$('saleDueDate').value=item.due_date||'';$('saleFormTitle').textContent='Editar oportunidade';window.scrollTo({top:0,behavior:'smooth'});});
- target.querySelectorAll('[data-delete-sale]').forEach(button=>button.onclick=async()=>{if(!confirm('Eliminar esta oportunidade?'))return;const {error}=await supabase.from('cms_sales').delete().eq('id',button.dataset.deleteSale);msg(error?'Erro ao eliminar: '+error.message:'Oportunidade eliminada.');await loadSales();});
+async function loadProducts(){
+ const {data,error}=await supabase.from('cms_products').select('*').order('created_at',{ascending:false});
+ const grid=$('productsGrid'),featured=$('featuredProducts');
+ if(error){$('productsCount').textContent='Erro ao carregar produtos';grid.innerHTML='<div class="products-empty">'+esc(error.message)+'</div>';return;}
+ cachedProducts=data||[];
+ const active=cachedProducts.filter(p=>p.status==='active');
+ const highlights=active.filter(p=>p.is_featured).sort((a,b)=>Number(b.sold_count||0)-Number(a.sold_count||0)).slice(0,4);
+ $('productsCount').textContent=cachedProducts.length+' produto(s) registado(s)';
+ $('featuredCount').textContent='Destaques · '+highlights.length+'/4';
+ grid.innerHTML=cachedProducts.length?cachedProducts.map(p=>'<article class="product-admin-card"><div class="product-admin-image">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'" loading="lazy">':'<div class="product-image-placeholder">IDS<br><small>SERVICE</small></div>')+'<span class="product-state '+(p.status==='active'?'is-active':'is-inactive')+'">'+(p.status==='active'?'Activo':'Inactivo')+'</span></div><div class="product-admin-info"><strong>'+esc(p.title)+'</strong><span class="product-price">'+Number(p.price||0).toLocaleString('pt-MZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' MZN</span><p>'+esc(p.description||'Sem descrição.')+'</p>'+(p.is_featured?'<span class="product-featured-tag">★ Em destaque</span>':'')+'<div class="product-card-actions"><button type="button" class="secondary" data-edit-product="'+p.id+'">Editar</button><button type="button" class="danger" data-delete-product="'+p.id+'">Eliminar</button></div></div></article>').join(''):'<div class="products-empty">Ainda não existem produtos. Seleccione “Novo produto” para adicionar o primeiro.</div>';
+ featured.innerHTML=highlights.length?highlights.map((p,i)=>'<article class="featured-product-card"><span class="featured-product-number">0'+(i+1)+'</span>'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'" loading="lazy">':'<div class="featured-product-placeholder">IDS</div>')+'<div><strong>'+esc(p.title)+'</strong><small>'+Number(p.price||0).toLocaleString('pt-MZ')+' MZN</small></div></article>').join(''):'<div class="featured-empty">Ainda não há produtos destacados. Edite um produto e active a opção de destaque.</div>';
+ grid.querySelectorAll('[data-edit-product]').forEach(b=>b.onclick=()=>openProductEditor(cachedProducts.find(p=>p.id===b.dataset.editProduct)));
+ grid.querySelectorAll('[data-delete-product]').forEach(b=>b.onclick=async()=>{const p=cachedProducts.find(x=>x.id===b.dataset.deleteProduct);if(!p||!confirm('Eliminar definitivamente “'+p.title+'”?'))return;const {error}=await supabase.from('cms_products').delete().eq('id',p.id);msg(error?'Não foi possível eliminar: '+error.message:'Produto eliminado.');await loadProducts();});
 }
-$('saleForm').onsubmit=async e=>{e.preventDefault();$('saveSale').disabled=true;const id=$('saleId').value;const payload={customer_name:$('saleCustomer').value.trim(),description:$('saleDescription').value.trim(),amount:Number($('saleAmount').value),status:$('saleStatus').value,due_date:$('saleDueDate').value||null,updated_at:new Date().toISOString()};if(!id)payload.created_by=currentUserId;const result=id?await supabase.from('cms_sales').update(payload).eq('id',id):await supabase.from('cms_sales').insert(payload);msg(result.error?'Não foi possível guardar: '+result.error.message:'Oportunidade guardada.');$('saveSale').disabled=false;if(!result.error){$('saleForm').reset();$('saleId').value='';$('saleFormTitle').textContent='Registar oportunidade';await loadSales();}};
-$('resetSale').onclick=()=>{$('saleForm').reset();$('saleId').value='';$('saleFormTitle').textContent='Registar oportunidade';};
+function openProductEditor(p=null){
+ $('productsListPanel').classList.add('hidden');$('productEditorPanel').classList.remove('hidden');
+ $('productId').value=p?.id||'';$('productTitle').value=p?.title||'';$('productSlug').value=p?.slug||'';$('productPrice').value=p?.price??0;$('productDescription').value=p?.description||'';$('productImageUrl').value=p?.image_url||'';$('productImageFile').value='';$('productUrl').value=p?.product_url||'';$('productStatus').value=p?.status||'active';$('productFeatured').checked=Boolean(p?.is_featured);
+ $('productFormTitle').textContent=p?'Editar produto':'Novo produto';$('saveProduct').textContent=p?'Guardar alterações':'Guardar produto';$('pageTitle').textContent=p?'Editar produto':'Novo produto';$('pageActions').innerHTML='';$('productTitle').focus();window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeProductEditor(){ $('productEditorPanel').classList.add('hidden');$('productsListPanel').classList.remove('hidden');$('productForm').reset();$('productId').value='';$('productPrice').value='0';$('productFormTitle').textContent='Novo produto';$('pageTitle').textContent='Vendas';window.scrollTo({top:0,behavior:'smooth'}); }
+$('newProduct').onclick=()=>openProductEditor();
+$('backFromProduct').onclick=closeProductEditor;$('cancelProduct').onclick=closeProductEditor;
+$('productTitle').addEventListener('input',()=>{if(!$('productSlug').dataset.manual)$('productSlug').value=slugify($('productTitle').value);});
+$('productSlug').addEventListener('input',()=>{$('productSlug').dataset.manual='1';});
+$('productForm').onsubmit=async e=>{
+ e.preventDefault();$('saveProduct').disabled=true;msg('A guardar produto…');
+ let image=$('productImageUrl').value.trim()||null;const file=$('productImageFile').files?.[0];
+ if(image&&!/^https:\/\//i.test(image)){msg('O link da imagem deve começar por https://');$('saveProduct').disabled=false;return;}
+ if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('A imagem deve ser JPG, PNG, WEBP ou GIF até 5 MB.');$('saveProduct').disabled=false;return;}try{image=await saveMediaFile(file);}catch(err){msg('Não foi possível carregar a imagem: '+err.message);$('saveProduct').disabled=false;return;}}
+ const featured=$('productFeatured').checked;const id=$('productId').value;
+ if(featured){const count=cachedProducts.filter(p=>p.is_featured&&p.status==='active'&&p.id!==id).length;if(count>=4){msg('Já existem quatro produtos activos em destaque. Retire o destaque de outro produto primeiro.');$('saveProduct').disabled=false;return;}}
+ const payload={title:$('productTitle').value.trim(),slug:$('productSlug').value.trim()||slugify($('productTitle').value),price:Number($('productPrice').value),description:$('productDescription').value.trim(),image_url:image,product_url:$('productUrl').value.trim()||null,status:$('productStatus').value,is_featured:featured,updated_at:new Date().toISOString()};
+ const result=id?await supabase.from('cms_products').update(payload).eq('id',id):await supabase.from('cms_products').insert({...payload,created_by:currentUserId});
+ if(result.error)msg(result.error.code==='23505'?'Este endereço já está em uso. Escolha outro.':'Não foi possível guardar: '+result.error.message);
+ else{msg(id?'Produto actualizado com sucesso.':'Produto criado com sucesso.');closeProductEditor();await loadProducts();}
+ $('saveProduct').disabled=false;
+};
 async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
 async function showSession(session){
  if(session){
@@ -1208,7 +1316,7 @@ if(id==='mediaView') loadMedia();
 if(id==='worksView'){loadWorks();}
 if(id==='profileView')loadProfile();
 if(id==='teamView')loadTeamMembers();
-if(id==='salesView')loadSales();
+if(id==='salesView')loadProducts();
 bindPageActions();
 }
 function bindPageActions(){
@@ -1379,7 +1487,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.profile-wrap'))$('p
 function searchAll(query){
  const q=query.trim().toLocaleLowerCase('pt');if(!q){$('searchResults').classList.add('hidden');$('searchResults').innerHTML='';return;}
  const hits=[];
- const pages=[['Painel','dashboard','Área administrativa Acesso rápido Nível de visibilidade Resumo de visibilidade Tráfego do website Estatísticas de visitas'],['Artigos','articlesView','Biblioteca de conteúdos Nova publicação Rascunho Agendar Publicado Arquivado'],['Categorias','categoriesView','Lista de categorias Nova categoria Guardar categoria'],['Memória','mediaView','Biblioteca de imagens Imagens carregadas do dispositivo Actualizar'],['Vendas','salesView','Área de Vendas Em preparação'],['Portfólio','worksView','Portfólio Novo projecto Categorias Websites Perfil institucional Identidade visual Campanhas digitais Arquitectura']];
+ const pages=[['Painel','dashboard','Área administrativa Acesso rápido Nível de visibilidade Resumo de visibilidade Tráfego do website Estatísticas de visitas'],['Artigos','articlesView','Biblioteca de conteúdos Nova publicação Rascunho Agendar Publicado Arquivado'],['Categorias','categoriesView','Lista de categorias Nova categoria Guardar categoria'],['Memória','mediaView','Biblioteca de imagens Imagens carregadas do dispositivo Actualizar'],['Vendas','salesView','Gestão de produtos Novo produto Todos os produtos Mais vendidos em destaque'],['Portfólio','worksView','Portfólio Novo projecto Categorias Websites Perfil institucional Identidade visual Campanhas digitais Arquitectura']];
  pages.forEach(([label,id,terms])=>{if((label+' '+terms).toLocaleLowerCase('pt').includes(q))hits.push({kind:'secção',label,sub:'Abrir área do painel',view:id});});
  cachedArticles.forEach(a=>{const hay=[a.title,a.summary,a.content_markdown,a.category,a.slug,a.source_name,a.source_url,a.status].join(' ').toLocaleLowerCase('pt');if(hay.includes(q))hits.push({kind:'artigo',label:a.title,sub:'Artigos · '+(a.category||'Sem categoria'),article:a.id});});
  cachedCategories.forEach(c=>{if(c.name.toLocaleLowerCase('pt').includes(q))hits.push({kind:'categoria',label:c.name,sub:'Categorias',view:'categoriesView'});});
