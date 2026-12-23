@@ -23,7 +23,8 @@ button.secondary{background:#e8edf3}button.danger{background:#fee2e2}.row{displa
 .article{border-top:1px solid var(--line);padding:14px 0}.article:first-child{border-top:0}.muted{color:var(--muted);font-size:13px}
 .hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{margin-top:8px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}main{margin:18px auto}.panel{padding:16px}}
-/* Botão de processamento da galeria de artigos. */\n.gallery-buttons{display:flex;gap:10px;flex-wrap:wrap}.gallery-buttons button{margin:8px 0}.gallery-process-button{background:#111;color:#f4c400}.gallery-processed-item{display:inline-grid;gap:6px;max-width:145px;margin:8px 10px 0 0}.gallery-processed-item img{width:130px;height:95px;object-fit:cover;border-radius:8px;border:1px solid #dce1e7}.gallery-processed-item span{font-size:11px;color:#15803d}\n/* Campo de palavra-passe com controlo de visibilidade. */
+/* Botão de processamento da galeria de artigos. */\n.gallery-buttons{display:flex;gap:10px;flex-wrap:wrap}.gallery-buttons button{margin:8px 0}.gallery-process-button{background:#111;color:#f4c400}.gallery-processed-item{display:inline-grid;gap:6px;max-width:145px;margin:8px 10px 0 0}.gallery-processed-item img{width:130px;height:95px;object-fit:cover;border-radius:8px;border:1px solid #dce1e7}.gallery-processed-item span{font-size:11px;color:#15803d}
+/* Campo de palavra-passe com controlo de visibilidade. */
 .password-field{display:flex;align-items:center;position:relative;width:100%;min-width:0}
 .password-field input{display:block;width:100%;min-width:0;padding-right:48px}
 .password-field .password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;min-width:34px;margin:0;padding:6px;border:0;border-radius:6px;background:transparent;color:#64748b;display:grid;place-items:center;line-height:1;cursor:pointer}
@@ -1178,7 +1179,8 @@ document.querySelectorAll('[data-rich-command]').forEach(button=>button.onclick=
  else document.execCommand(command,false,button.dataset.richValue||null);
  syncRichEditor();
 });
-let processedArticleGallery=[];\nfunction makeSummary(value){const plain=(value||'').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\[[^\]]*\]\([^)]*\)/g,' ').replace(/[#>*_~-]/g,' ').replace(/\s+/g,' ').trim();if(!plain)return '';if(plain.length<=240)return plain;const cut=plain.slice(0,237);const boundary=cut.lastIndexOf(' ');return (boundary>180?cut.slice(0,boundary):cut).trim().replace(/[.,;:!?-]+$/,'')+'…';}
+let processedArticleGallery=[];
+function makeSummary(value){const plain=(value||'').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\[[^\]]*\]\([^)]*\)/g,' ').replace(/[#>*_~-]/g,' ').replace(/\s+/g,' ').trim();if(!plain)return '';if(plain.length<=240)return plain;const cut=plain.slice(0,237);const boundary=cut.lastIndexOf(' ');return (boundary>180?cut.slice(0,boundary):cut).trim().replace(/[.,;:!?-]+$/,'')+'…';}
 function updateSummaryCount(){$('summaryCount').textContent=$('summary').value.length+' / 240 caracteres';}
 $('content').addEventListener('input',()=>{if(!$('summary').value.trim()||$('summary').dataset.generated==='true'){$('summary').value=makeSummary($('content').value);$('summary').dataset.generated='true';updateSummaryCount();}});
 $('summary').addEventListener('input',()=>{$('summary').dataset.generated='false';updateSummaryCount();});
@@ -1204,7 +1206,9 @@ async function saveArticleGallery(articleId){
   const file=files[i];if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024)return {error:{message:'Cada imagem deve ser JPG, PNG, WEBP ou GIF até 5 MB.'}};
   try{urls.push(await saveMediaFile(file));}catch(uploadError){return {error:uploadError};}
  }
- return await insertProcessedArticleGallery(articleId,urls);\n}\nasync function insertProcessedArticleGallery(articleId,urls){\n const {error:deleteError}=await supabase.from('cms_article_images').delete().eq('article_id',articleId);
+ return await insertProcessedArticleGallery(articleId,urls);
+}
+async function insertProcessedArticleGallery(articleId,urls){\n const {error:deleteError}=await supabase.from('cms_article_images').delete().eq('article_id',articleId);
  if(deleteError)return {error:deleteError};
  const rows=urls.map((url,position)=>({article_id:articleId,image_url:url,alt_text:$('articleTitle').value.trim()+' — imagem '+(position+1),position}));
  const {error:insertError}=await supabase.from('cms_article_images').insert(rows);
