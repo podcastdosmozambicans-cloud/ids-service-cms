@@ -488,6 +488,25 @@ button:active{transform:translateY(1px)}
  #worksView .works-card-grid{grid-template-columns:1fr}
 }
 
+
+/* Cartão de perfil em destaque, exclusivo da página Administração. */
+#adminView .admin-grid{align-items:stretch}
+#adminView .admin-grid>.panel{min-width:0;height:100%;box-sizing:border-box}
+#adminView .admin-profile-card{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:22px;background:linear-gradient(145deg,#fff 0%,#fbfbf8 100%);border:1px solid #e8ebef;border-radius:14px}
+#adminView .admin-profile-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#adminView .admin-profile-status{padding:5px 9px;border-radius:20px;background:#eaf7ef;color:#247447;font-size:10px;font-weight:750}
+#adminView .admin-profile-main{display:flex;align-items:center;gap:18px;margin:18px 0 20px;min-width:0}
+#adminView .admin-profile-photo,#adminView .admin-profile-photo-fallback{width:112px;height:112px;flex:none;border-radius:16px;object-fit:cover}
+#adminView .admin-profile-photo-fallback{display:grid;place-items:center;background:#17191e;color:#f4c400;font-size:25px;font-weight:900;letter-spacing:.12em}
+#adminView .admin-profile-identity{min-width:0}
+#adminView .admin-profile-identity h2{margin:0 0 8px!important;overflow-wrap:anywhere;font-size:20px!important;line-height:1.25}
+#adminView .admin-profile-role{display:inline-flex;padding:6px 10px;border-radius:7px;background:#fff5cc;color:#745d00;font-size:11px;font-weight:800}
+#adminView .admin-profile-details{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:14px;border-top:1px solid #eceef1}
+#adminView .admin-profile-details>div{display:grid;gap:4px;min-width:0}
+#adminView .admin-profile-details small{color:#89919d;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+#adminView .admin-profile-details strong{color:#252a32;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:760px){#adminView .admin-grid{grid-template-columns:1fr}#adminView .admin-profile-main{gap:14px}#adminView .admin-profile-photo,#adminView .admin-profile-photo-fallback{width:96px;height:96px}}
+
 </style>
 </head>
 <body>
@@ -575,6 +594,7 @@ button:active{transform:translateY(1px)}
 <section id="adminView" class="section-view">
 <div class="admin-grid">
 <section class="panel"><span class="eyebrow">Equipa</span><h2>Convidar novo gestor</h2><form id="inviteForm"><label for="inviteName">Nome</label><input id="inviteName" maxlength="160"><label for="inviteEmail">E-mail</label><input id="inviteEmail" type="email" required><label for="inviteRole">Permissão</label><select id="inviteRole"><option value="editor">Editor — Painel, Artigos e Portfólio</option><option value="manager">Gestor — apenas Vendas</option><option value="admin">Administrador — acesso total</option></select><div class="actions"><button id="sendInvite">Enviar convite</button></div></form><p class="muted">O acesso só fica activo depois de o convidado confirmar o convite por e-mail.</p></section>
+<section class="panel admin-profile-card"><div class="admin-profile-heading"><span class="eyebrow">Perfil de acesso</span><span class="admin-profile-status">Sessão activa</span></div><div class="admin-profile-main"><img id="adminProfilePhoto" class="admin-profile-photo hidden" alt="Fotografia do perfil"><div id="adminProfilePhotoFallback" class="admin-profile-photo-fallback">IDS</div><div class="admin-profile-identity"><h2 id="adminProfileName">A carregar perfil…</h2><span id="adminProfileRole" class="admin-profile-role">—</span></div></div><div class="admin-profile-details"><div><small>E-mail</small><strong id="adminProfileEmail">—</strong></div><div><small>Contacto</small><strong id="adminProfilePhone">Não indicado</strong></div></div></section>
 </div>
 <section class="panel"><span class="eyebrow">Controlo de acesso</span><h2>Gestores do sistema</h2><div id="teamMembers">A carregar membros…</div></section>
 </section>
@@ -782,11 +802,13 @@ async function saveArticleGallery(articleId){
 function edit(a){$('id').value=a.id;$('galleryImages').value='';loadArticleGallery(a.id);$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('summary').dataset.generated='false';updateSummaryCount();$('content').value=a.content_markdown;$('richEditor').innerHTML=markdownToRichHtml(a.content_markdown||'');$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleScheduleDate').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,10):'';$('articleScheduleTime').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(11,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
 async function loadDashboardProfile(){
  const roleLabels={admin:"Administrador",editor:"Editor",manager:"Gestor"};
- const {data,error}=await supabase.from("cms_profiles").select("full_name,phone,location").eq("user_id",currentUserId).maybeSingle();
+ const {data,error}=await supabase.from("cms_profiles").select("full_name,phone,location,avatar_url").eq("user_id",currentUserId).maybeSingle();
  if(error){msg("Não foi possível carregar os dados do cartão de perfil: "+error.message);return;}
  const name=(data?.full_name||"").trim()||currentSessionEmail||"Utilizador CMS";
- const phone=(data?.phone||"").trim();const location=(data?.location||"").trim();
- $("dashboardProfileName").textContent=name;$("dashboardProfileRole").textContent=roleLabels[currentRole]||currentRole||"Utilizador";$("dashboardProfilePhone").textContent=phone||"Não indicado";$("dashboardProfileLocation").textContent=location||"Não indicada";$("dashboardProfileEmail").textContent=currentSessionEmail||"—";
+ const phone=(data?.phone||"").trim();const location=(data?.location||"").trim();const role=roleLabels[currentRole]||currentRole||"Utilizador";
+ $("dashboardProfileName").textContent=name;$("dashboardProfileRole").textContent=role;$("dashboardProfilePhone").textContent=phone||"Não indicado";$("dashboardProfileLocation").textContent=location||"Não indicada";$("dashboardProfileEmail").textContent=currentSessionEmail||"—";
+ $("adminProfileName").textContent=name;$("adminProfileRole").textContent=role;$("adminProfileEmail").textContent=currentSessionEmail||"—";$("adminProfilePhone").textContent=phone||"Não indicado";
+ if(data?.avatar_url){$("adminProfilePhoto").src=data.avatar_url;$("adminProfilePhoto").classList.remove("hidden");$("adminProfilePhotoFallback").classList.add("hidden");}else{$("adminProfilePhoto").classList.add("hidden");$("adminProfilePhotoFallback").classList.remove("hidden");}
  const qr=$("dashboardProfileQr");if(phone){const digits=phone.replace(/\D/g,"");const waNumber=digits.startsWith("258")?digits:(digits.length===9?"258"+digits:digits);const waUrl="https://wa.me/"+waNumber;const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=5&data="+encodeURIComponent(waUrl);qr.innerHTML='<img loading="lazy" alt="QR Code para abrir WhatsApp" src="'+esc(qrUrl)+'"><span>Abrir WhatsApp</span>';}else{qr.innerHTML='<div class="qr-placeholder">Adicione um contacto<br>para gerar o QR</div><span>WhatsApp</span>';}
 }
 async function loadProfile(){
