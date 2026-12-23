@@ -1131,6 +1131,7 @@ $('articlesNext').onclick=()=>{if(articlePage<Math.ceil(getPublicBlogArticles().
 function escapeRichHtml(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function markdownInlineToHtml(value=''){
  return escapeRichHtml(value)
+  .replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g,'<img src="$2" alt="$1" loading="lazy">')
   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
   .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
   .replace(/\*(.+?)\*/g,'<em>$1</em>')
@@ -1152,6 +1153,7 @@ function richNodeToMarkdown(node){
  if(node.nodeType===Node.TEXT_NODE)return node.nodeValue||'';
  if(node.nodeType!==Node.ELEMENT_NODE)return '';
  const element=node;const tag=element.tagName.toLowerCase();
+ if(tag==='img'){const src=element.getAttribute('src')||'';const alt=element.getAttribute('alt')||'Imagem do artigo';return /^https:\/\//i.test(src)?'!['+alt.replace(/[\[\]]/g,'')+']('+src+')':'';}
  const children=Array.from(element.childNodes).map(richNodeToMarkdown).join('');
  if(tag==='strong'||tag==='b')return '**'+children+'**';
  if(tag==='em'||tag==='i')return '*'+children+'*';
