@@ -522,12 +522,6 @@ button:active{transform:translateY(1px)}
 @media(max-width:600px){#teamView .team-hero{padding:23px 20px}#teamView .team-hero h2{font-size:22px}#teamView .team-hero-mark{width:60px;height:60px}#teamView .team-management-grid>.panel{padding:18px}#teamView .team-member{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}#teamView .team-member>div:first-child{grid-column:1/-1}#teamView .team-member button{grid-column:2}#teamView .team-list-heading{flex-direction:column}}
 
 /* Administração: dimensões fixas; em zoom elevado, deslocamento horizontal sem reflow. */
-#adminView{width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:visible;overscroll-behavior-x:contain;box-sizing:border-box;}
-#adminView .admin-grid{display:grid;grid-template-columns:repeat(2,460px);gap:16px;width:max-content;min-width:936px;max-width:none;}
-#adminView .admin-grid>.panel{width:460px;min-width:460px;max-width:460px;box-sizing:border-box;}
-#adminView>.panel{width:936px;min-width:936px;max-width:none;box-sizing:border-box;}
-#adminView .team-member{grid-template-columns:minmax(0,1fr) 150px 130px;min-width:0;}
-#adminView .team-member [data-member-role]:disabled{opacity:1;background:#f1f3f5;color:#596273;cursor:not-allowed;}
 
 /* Correcção consolidada e responsiva — exclusiva da página Painel. */
 #dashboard.active{
@@ -709,7 +703,7 @@ button:active{transform:translateY(1px)}
 <div class="sidebar-bottom"><button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>Terminar sessão</button></div></aside>
 <div class="workspace">
 <div class="topbar"><div class="global-search"><button type="button" id="searchToggle" aria-label="Abrir pesquisa" title="Pesquisar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><input id="globalSearch" type="search" placeholder="Pesquisar em todo o painel…" autocomplete="off" aria-label="Pesquisar em todo o painel"><div id="searchResults" class="search-results hidden"></div></div>
-<div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><img id="profileAvatar" class="profile-avatar hidden" alt=""><svg id="profileFallback" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Conta IDS SERVICE</div><strong id="profileEmail"></strong><button type="button" id="profileManage" class="profile-logout">Gerir membros</button><button type="button" id="profileEdit" class="profile-logout">Editar perfil</button><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
+<div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><img id="profileAvatar" class="profile-avatar hidden" alt=""><svg id="profileFallback" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Conta IDS SERVICE</div><strong id="profileEmail"></strong><button type="button" id="profileManage" class="profile-logout hidden">Gerir</button><button type="button" id="profileEdit" class="profile-logout">Editar perfil</button><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
 <div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1></div><div id="pageActions"></div></div>
 <section id="dashboard" class="section-view active" aria-label="Painel">
 <div class="dashboard-module-row" aria-label="Módulos principais">
@@ -1062,7 +1056,7 @@ async function showSession(session){
   const defaultView=currentRole==='manager'?'salesView':'dashboard';
   const validViews=['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','teamView','profileView'];
   const target=validViews.includes(savedView)&&roleAllows(savedView)?savedView:defaultView;
-  showView(target,target==='salesView'?'Vendas':target==='teamView'?'Administração':(savedTitle||'Painel'));
+  showView(target,target==='salesView'?'Vendas':target==='teamView'?'Gestão de membros':(savedTitle||'Painel'));
   if(currentRole!=='manager')await load();
  }else{
   currentSessionEmail='';currentRole='';currentUserId='';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');$('profileAvatar').classList.add('hidden');$('profileFallback').classList.remove('hidden');msg('Entre com o e-mail autorizado para o CMS.');
@@ -1089,7 +1083,7 @@ if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksVi
 }
 document.querySelectorAll('.section-view').forEach(v=>v.classList.toggle('active',v.id===id));
 document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
-$('pageTitle').textContent=title;const pageEyebrow=document.querySelector('.page-head .eyebrow');if(pageEyebrow)pageEyebrow.classList.toggle('hidden',id==='categoriesView'||id==='worksView'||id==='teamView');$('pageTitle').classList.toggle('hidden',id==='categoriesView'||id==='worksView');$('profileMenu').classList.add('hidden');
+$('pageTitle').textContent=title;const pageEyebrow=document.querySelector('.page-head .eyebrow');if(pageEyebrow)pageEyebrow.classList.toggle('hidden',id==='categoriesView'||id==='worksView'||id==='teamView');$('pageTitle').classList.toggle('hidden',id==='categoriesView'||id==='worksView'||id==='teamView');$('profileMenu').classList.add('hidden');
 const actions=$('pageActions');
 if(id==='articlesView') actions.innerHTML='<button class="new-button" id="newArticle" type="button">+ Nova publicação</button>';
 else if(id==='editorView') actions.innerHTML='<button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button>';
