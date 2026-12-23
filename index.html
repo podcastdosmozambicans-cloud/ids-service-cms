@@ -834,7 +834,7 @@ if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksVi
 }
 document.querySelectorAll('.section-view').forEach(v=>v.classList.toggle('active',v.id===id));
 document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
-$('pageTitle').textContent=title;const pageEyebrow=document.querySelector('.page-head .eyebrow');if(pageEyebrow)pageEyebrow.classList.toggle('hidden',id==='categoriesView');$('profileMenu').classList.add('hidden');
+$('pageTitle').textContent=title;const pageEyebrow=document.querySelector('.page-head .eyebrow');if(pageEyebrow)pageEyebrow.classList.toggle('hidden',id==='categoriesView');$('pageTitle').classList.toggle('hidden',id==='categoriesView');$('profileMenu').classList.add('hidden');
 const actions=$('pageActions');
 if(id==='articlesView') actions.innerHTML='<button class="new-button" id="newArticle" type="button">+ Nova publicação</button>';
 else if(id==='editorView') actions.innerHTML='<button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button>';
