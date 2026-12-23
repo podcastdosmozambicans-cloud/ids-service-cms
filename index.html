@@ -579,7 +579,7 @@ button:active{transform:translateY(1px)}
 <section class="panel"><span class="eyebrow">Controlo de acesso</span><h2>Gestores do sistema</h2><div id="teamMembers">A carregar membros…</div></section>
 </section>
 <section id="worksView" class="section-view">
-<div id="worksListPanel" class="portfolio-admin"><section class="portfolio-hero"><div class="portfolio-hero-copy"><span class="portfolio-kicker">IDS SERVICE · GESTÃO DE PROJECTOS</span><h2>O nosso portfólio</h2><p>Organize os trabalhos da IDS SERVICE e escolha onde cada projecto será apresentado no website. Os projectos publicados surgem automaticamente na categoria correspondente.</p><div class="portfolio-live-stats"><span id="worksCount">A carregar projectos…</span><span id="worksPublishedCount">A calcular publicados…</span></div></div><div class="portfolio-hero-mark" aria-hidden="true"><span>IDS</span><small>SERVICE</small></div></section><div class="portfolio-list-heading"><div><span class="eyebrow">BIBLIOTECA DE PROJECTOS</span><h3>Trabalhos registados</h3><p>Crie, organize e acompanhe os seus projectos.</p></div><span class="portfolio-sync-note"><i></i> Ligação ao website activa</span></div><div class="article-list" id="worksList"></div></div>
+<div id="worksListPanel" class="portfolio-admin"><section class="portfolio-hero"><div class="portfolio-hero-copy"><span class="portfolio-kicker">IDS SERVICE · GESTÃO DE PROJECTOS</span><div class="portfolio-live-stats"><span id="worksCount">A carregar projectos…</span><span id="worksPublishedCount">A calcular publicados…</span></div></div><div class="portfolio-hero-mark" aria-hidden="true"><span>IDS</span><small>SERVICE</small></div></section><div class="portfolio-list-heading"><div><span class="eyebrow">BIBLIOTECA DE PROJECTOS</span><h3>Trabalhos registados</h3><p>Crie, organize e acompanhe os seus projectos.</p></div><span class="portfolio-sync-note"><i></i> Ligação ao website activa</span></div><div class="article-list" id="worksList"></div></div>
 <section id="workEditorPanel" class="panel hidden"><form id="workEditorForm"><input type="hidden" id="workId">
 <label for="workTitle">Título do projecto</label><input id="workTitle" required maxlength="150">
 <div class="grid"><div><label for="workSlug">Endereço (slug)</label><input id="workSlug" placeholder="Gerado automaticamente"></div><div><label for="workCategory">Categoria do Portfólio</label><select id="workCategory" required><option value="">A carregar categorias…</option></select><p id="workCategoryHint" class="muted">Escolha a categoria em que este projecto será apresentado no website.</p></div></div>
@@ -885,13 +885,13 @@ const actions=$('pageActions');
 if(id==='articlesView') actions.innerHTML='<button class="new-button" id="newArticle" type="button">+ Nova publicação</button>';
 else if(id==='editorView') actions.innerHTML='<button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button>';
 else if(id==='categoriesView') actions.innerHTML='';
-else if(id==='worksView') actions.innerHTML='<button class="new-button" id="newWork" type="button">+ Novo trabalho</button><button class="secondary" id="manageWorkCategories" type="button">Categorias</button><button class="secondary" id="managePortfolioSettings" type="button">Editar apresentação</button>';
+else if(id==='worksView') actions.innerHTML='<button class="new-button" id="newWork" type="button">+ Novo trabalho</button><button class="secondary" id="manageWorkCategories" type="button">Categorias</button>';
 else actions.innerHTML='';
 if(id==='dashboard'){loadVisitorStats();loadDashboardUpdates();}
  if(id==='articlesView')loadPublicBlogArticles();
 if(id==='categoriesView') loadCategories();
 if(id==='mediaView') loadMedia();
-if(id==='worksView'){loadWorks();loadPortfolioSettings();}
+if(id==='worksView'){loadWorks();}
 if(id==='profileView')loadProfile();
 if(id==='adminView')loadTeamMembers();
 if(id==='salesView')loadSales();
@@ -903,7 +903,7 @@ const back=$('backToArticles');if(back)back.onclick=()=>showView('articlesView',
 const nc=$('newCategory');if(nc)nc.onclick=()=>{$('categoryFormPanel').classList.remove('hidden');$('categoryName').value='';$('categoryName').focus();};
 const nw=$('newWork');if(nw)nw.onclick=async()=>{await loadWorkCategories();if(cachedWorkCategories.length)openWorkEditor();else msg('Não é possível criar o projecto porque ainda não existem categorias do Portfólio. Crie uma categoria primeiro.');};
 const wc=$('manageWorkCategories');if(wc)wc.onclick=()=>{$('workCategoriesPanel').classList.toggle('hidden');$('portfolioSettingsPanel').classList.add('hidden');};
-const ps=$('managePortfolioSettings');if(ps)ps.onclick=()=>{$('portfolioSettingsPanel').classList.toggle('hidden');$('workCategoriesPanel').classList.add('hidden');};
+
 }
 document.querySelectorAll('.nav [data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view,b.textContent.trim()));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const id=b.dataset.go;const nav=document.querySelector('.nav [data-view="'+id+'"]');showView(id,nav?nav.textContent.trim():'Painel');});
