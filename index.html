@@ -930,23 +930,22 @@ async function listMediaFolder(folder='',depth=0){
  }
  return files;
 }
-function mediaNameSizeKey(name,size){return String(name||'').split('/').pop().trim().toLocaleLowerCase('pt')+'|'+String(size??'');}
-function mediaFileKey(name,size,etag){return mediaNameSizeKey(name,size)+'|'+String(etag||'');}
-async function sameMediaBytes(file,item){
+async function mediaContentHash(blob){
+ const digest=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+ return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+async function storedMediaHash(item){
  const {data,error}=await supabase.storage.from('cms-media').download(item.path);
  if(error)throw error;
- if(!data||data.size!==file.size)return false;
- const [incoming,stored]=await Promise.all([file.arrayBuffer(),data.arrayBuffer()]);
- const a=new Uint8Array(incoming),b=new Uint8Array(stored);
- if(a.length!==b.length)return false;
- for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;
- return true;
+ if(!data)return '';
+ return mediaContentHash(data);
 }
 async function findExistingMedia(file){
  const stored=await listMediaFolder();
- const candidates=stored.filter(item=>mediaNameSizeKey(item.name,item.size)===mediaNameSizeKey(file.name,file.size))
+ const candidates=stored.filter(item=>Number(item.size)===Number(file.size))
   .sort((a,b)=>new Date(a.created_at||0)-new Date(b.created_at||0));
- for(const item of candidates)if(await sameMediaBytes(file,item))return item;
+ const incomingHash=await mediaContentHash(file);
+ for(const item of candidates)if(await storedMediaHash(item)===incomingHash)return item;
  return null;
 }
 async function saveMediaFile(file){
@@ -973,7 +972,7 @@ async function replaceMediaReferences(oldUrl,newUrl){
 async function consolidateMediaDuplicates(stored){
  const groups=new Map();
  for(const item of stored){
-  const key=mediaFileKey(item.name,item.size,item.etag);
+  const key=String(item.size??'unknown')+'|'+await storedMediaHash(item);
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push(item);
  }
@@ -1000,7 +999,7 @@ async function loadMedia(){
   const consolidation=await consolidateMediaDuplicates(stored);
   const refreshed=await listMediaFolder();
   const seen=new Set();let repeated=0;cachedMedia=[];
-  for(const item of refreshed){const key=mediaFileKey(item.name,item.size,item.etag);if(seen.has(key)){repeated++;continue;}seen.add(key);cachedMedia.push(item);}
+  for(const item of refreshed){const key=String(item.size??'unknown')+'|'+await storedMediaHash(item);if(seen.has(key)){repeated++;continue;}seen.add(key);cachedMedia.push(item);}
   const notes=[];
   if(consolidation.removed)notes.push(consolidation.removed+' duplicado(s) consolidado(s)');
   if(repeated)notes.push(repeated+' repetição(ões) ocultada(s)');
