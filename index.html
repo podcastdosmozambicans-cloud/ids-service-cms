@@ -719,10 +719,7 @@ async function saveArticleGallery(articleId){
  const urls=[];
  for(let i=0;i<files.length;i++){
   const file=files[i];if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024)return {error:{message:'Cada imagem deve ser JPG, PNG, WEBP ou GIF até 5 MB.'}};
-  const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const path='article-gallery/'+articleId+'/'+crypto.randomUUID()+'-'+safe;
-  const upload=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});
-  if(upload.error)return {error:upload.error};
-  urls.push(supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl);
+  try{urls.push(await saveMediaFile(file));}catch(uploadError){return {error:uploadError};}
  }
  const {error:deleteError}=await supabase.from('cms_article_images').delete().eq('article_id',articleId);
  if(deleteError)return {error:deleteError};
@@ -754,10 +751,7 @@ $('profileForm').onsubmit=async e=>{
  let avatarUrl=$('profileAvatarUrl').value.trim()||null;const file=$('profileImage').files?.[0];
  if(avatarUrl&&!/^https:\/\//i.test(avatarUrl)){msg('O link da fotografia deve começar por https://');$('saveProfile').disabled=false;return;}
  if(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){msg('A fotografia deve ser JPG, PNG ou WEBP até 5 MB.');$('saveProfile').disabled=false;return;}
- const path='profiles/'+currentUserId+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
- const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});
- if(up.error){msg('Não foi possível carregar a fotografia: '+up.error.message);$('saveProfile').disabled=false;return;}
- avatarUrl=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
+ try{avatarUrl=await saveMediaFile(file);}catch(uploadError){msg('Não foi possível carregar a fotografia: '+uploadError.message);$('saveProfile').disabled=false;return;}}
  const payload={user_id:currentUserId,full_name:$('profileName').value.trim(),phone:$('profilePhone').value.trim(),location:$('profileLocation').value.trim(),updated_at:new Date().toISOString()};
  payload.avatar_url=avatarUrl;
  const {error}=await supabase.from('cms_profiles').upsert(payload,{onConflict:'user_id'});
@@ -877,7 +871,7 @@ document.addEventListener('click',e=>{
   const target=e.target instanceof Element ? e.target.closest('#newArticle') : null;
   if(target) openNewArticleForm(e);
 },true);
-articleForm.onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;msg('A guardar conteúdo…');let cover=$('cover').value.trim()||null;const file=$('image').files[0];if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){msg('Formato não permitido. Use JPG, PNG, WEBP ou GIF.');$('saveBtn').disabled=false;return;}if(file.size>5*1024*1024){msg('A imagem excede o limite de 5 MB.');$('saveBtn').disabled=false;return;}const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const path=slugify($('articleTitle').value)+'/'+crypto.randomUUID()+'-'+safe;const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});if(up.error){msg('Erro no carregamento da imagem: '+up.error.message);$('saveBtn').disabled=false;return;}cover=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
+articleForm.onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;msg('A guardar conteúdo…');let cover=$('cover').value.trim()||null;const file=$('image').files[0];if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){msg('Formato não permitido. Use JPG, PNG, WEBP ou GIF.');$('saveBtn').disabled=false;return;}if(file.size>5*1024*1024){msg('A imagem excede o limite de 5 MB.');$('saveBtn').disabled=false;return;}try{cover=await saveMediaFile(file);}catch(uploadError){msg('Erro no carregamento da imagem: '+uploadError.message);$('saveBtn').disabled=false;return;}}
 const status=$('status').value;let scheduledAt=null;if(status==='scheduled'){if(!$('articleScheduleDate').value||!$('articleScheduleTime').value){msg('Escolha a data e a hora da publicação.');$('saveBtn').disabled=false;return;}scheduledAt=new Date($('articleScheduleDate').value+'T'+$('articleScheduleTime').value+':00+02:00').toISOString();if(new Date(scheduledAt)<=new Date()){msg('A data agendada deve estar no futuro.');$('saveBtn').disabled=false;return;}}const payload={title:$('articleTitle').value.trim(),slug:$('slug').value.trim()||slugify($('articleTitle').value),category:$('category').value.trim()||'Geral',summary:$('summary').value.trim(),content_markdown:$('content').value,cover_image_url:cover,source_name:$('source').value.trim()||'IDS SERVICE',source_url:$('sourceUrl').value.trim()||null,status,is_internal:$('internal').value==='true',scheduled_at:scheduledAt,published_at:status==='published'?new Date().toISOString():null};
 const id=$('id').value;let articleId=id;
 const result=id?await supabase.from('cms_articles').update(payload).eq('id',id):await supabase.from('cms_articles').insert(payload).select('id').single();
@@ -913,7 +907,7 @@ async function loadCategories(){
 $('categoryForm').onsubmit=async e=>{
  e.preventDefault();const name=$('categoryName').value.trim();if(!name)return;
  $('saveCategory').disabled=true;msg('A guardar categoria…');
- let imageUrl=$('categoryImageUrl').value.trim()||null;const file=$('categoryImageFile').files?.[0];if(imageUrl&&!/^https:\/\//i.test(imageUrl)){msg('O link da imagem deve começar por https://');$('saveCategory').disabled=false;return;}if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('A imagem deve ser JPG, PNG, WEBP ou GIF até 5 MB.');$('saveCategory').disabled=false;return;}if(cachedMedia.some(m=>m.name.toLocaleLowerCase('pt')===file.name.toLocaleLowerCase('pt')&&m.size===file.size)){msg('Esta imagem parece já existir na Memória. Reutilize-a em vez de carregar outra cópia.');$('saveCategory').disabled=false;return;}const path='categories/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});if(up.error){msg('Não foi possível carregar a imagem: '+up.error.message);$('saveCategory').disabled=false;return;}imageUrl=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}const {error}=await supabase.from('cms_categories').insert({name,image_url:imageUrl});
+ let imageUrl=$('categoryImageUrl').value.trim()||null;const file=$('categoryImageFile').files?.[0];if(imageUrl&&!/^https:\/\//i.test(imageUrl)){msg('O link da imagem deve começar por https://');$('saveCategory').disabled=false;return;}if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('A imagem deve ser JPG, PNG, WEBP ou GIF até 5 MB.');$('saveCategory').disabled=false;return;}try{imageUrl=await saveMediaFile(file);}catch(uploadError){msg('Não foi possível carregar a imagem: '+uploadError.message);$('saveCategory').disabled=false;return;}}const {error}=await supabase.from('cms_categories').insert({name,image_url:imageUrl});
  if(error)msg(error.code==='23505'?'Esta categoria já existe.':'Não foi possível guardar a categoria: '+error.message);
  else{$('categoryFormPanel').classList.add('hidden');$('categoryForm').reset();await loadCategories();msg('Categoria criada com sucesso.');}
  $('saveCategory').disabled=false;
@@ -921,7 +915,7 @@ $('categoryForm').onsubmit=async e=>{
 $('cancelCategory').onclick=()=>{$('categoryFormPanel').classList.add('hidden');$('categoryForm').reset();};
 async function listMediaFolder(folder='',depth=0){
  if(depth>8)return [];
- const {data,error}=await supabase.storage.from('cms-media').list(folder,{limit:1000,sortBy:{column:'created_at',order:'desc'}});
+ const {data,error}=await supabase.storage.from('cms-media').list(folder,{limit:1000,sortBy:{column:'created_at',order:'asc'}});
  if(error)throw error;
  const files=[];
  for(const item of (data||[])){
@@ -936,13 +930,69 @@ async function listMediaFolder(folder='',depth=0){
  }
  return files;
 }
+function mediaFileKey(name,size){return String(name||'').split('/').pop().trim().toLocaleLowerCase('pt')+'|'+String(size??'');}
+async function findExistingMedia(file){
+ const stored=await listMediaFolder();
+ return stored.filter(item=>mediaFileKey(item.name,item.size)===mediaFileKey(file.name,file.size))
+  .sort((a,b)=>new Date(a.created_at||0)-new Date(b.created_at||0))[0]||null;
+}
+async function saveMediaFile(file){
+ const existing=await findExistingMedia(file);
+ if(existing)return existing.url;
+ const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
+ const path='library/'+crypto.randomUUID()+'-'+safe;
+ const {error}=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});
+ if(error)throw error;
+ return supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;
+}
+async function replaceMediaReferences(oldUrl,newUrl){
+ const updates=await Promise.all([
+  supabase.from('cms_articles').update({cover_image_url:newUrl}).eq('cover_image_url',oldUrl),
+  supabase.from('cms_profiles').update({avatar_url:newUrl}).eq('avatar_url',oldUrl),
+  supabase.from('cms_works').update({cover_image_url:newUrl}).eq('cover_image_url',oldUrl),
+  supabase.from('cms_article_images').update({image_url:newUrl}).eq('image_url',oldUrl),
+  supabase.from('cms_work_images').update({image_url:newUrl}).eq('image_url',oldUrl),
+  supabase.from('cms_categories').update({image_url:newUrl}).eq('image_url',oldUrl)
+ ]);
+ const failed=updates.find(result=>result.error);
+ if(failed)throw failed.error;
+}
+async function consolidateMediaDuplicates(stored){
+ const groups=new Map();
+ for(const item of stored){
+  const key=mediaFileKey(item.name,item.size);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(item);
+ }
+ let removed=0,hidden=0,failed=0;
+ for(const group of groups.values()){
+  if(group.length<2)continue;
+  group.sort((a,b)=>new Date(a.created_at||0)-new Date(b.created_at||0));
+  const canonical=group[0];
+  for(const duplicate of group.slice(1)){
+   hidden++;
+   try{
+    await replaceMediaReferences(duplicate.url,canonical.url);
+    const {error}=await supabase.storage.from('cms-media').remove([duplicate.path]);
+    if(error)failed++;else removed++;
+   }catch(error){failed++;}
+  }
+ }
+ return {removed,hidden,failed};
+}
 async function loadMedia(){
  $('mediaCount').textContent='A carregar imagens…';
  try{
   const stored=await listMediaFolder();
+  const consolidation=await consolidateMediaDuplicates(stored);
+  const refreshed=await listMediaFolder();
   const seen=new Set();let repeated=0;cachedMedia=[];
-  for(const item of stored){const key=(item.name||'').toLocaleLowerCase('pt')+'|'+(item.size??'');if(seen.has(key)){repeated++;continue;}seen.add(key);cachedMedia.push(item);}
-  $('mediaCount').textContent=cachedMedia.length+' imagem(ns)'+(repeated?' · '+repeated+' repetição(ões) ocultada(s)':'');
+  for(const item of refreshed){const key=mediaFileKey(item.name,item.size);if(seen.has(key)){repeated++;continue;}seen.add(key);cachedMedia.push(item);}
+  const notes=[];
+  if(consolidation.removed)notes.push(consolidation.removed+' duplicado(s) consolidado(s)');
+  if(repeated)notes.push(repeated+' repetição(ões) ocultada(s)');
+  if(consolidation.failed)notes.push(consolidation.failed+' não foi possível remover');
+  $('mediaCount').textContent=cachedMedia.length+' imagem(ns)'+(notes.length?' · '+notes.join(' · '):'');
   $('mediaGrid').innerHTML=cachedMedia.length?cachedMedia.map((m,i)=>'<article class="media-card"><img loading="lazy" src="'+esc(m.url)+'" alt="'+esc(m.name)+'"><div class="media-meta"><div class="media-name">'+esc(m.name)+'</div><div class="media-date">'+(m.created_at?new Date(m.created_at).toLocaleDateString('pt-PT'):'Imagem carregada no CMS')+'</div></div></article>').join(''):'<div class="media-empty">Ainda não existem imagens carregadas a partir do dispositivo.</div>';
  }catch(error){$('mediaCount').textContent='Não foi possível carregar as imagens';$('mediaGrid').innerHTML='<div class="media-empty">Erro ao consultar a biblioteca de imagens: '+esc(error.message)+'</div>';}
 }
@@ -1011,7 +1061,7 @@ async function loadWorks(){
  cachedWorks=data||[];$('worksCount').textContent='Todos os projectos · '+cachedWorks.length;$('worksPublishedCount').textContent='Publicados · '+cachedWorks.filter(w=>w.status==='published').length;
  $('worksList').innerHTML=cachedWorks.length?'<div class="works-card-grid">'+cachedWorks.map(w=>'<article class="works-card"><div class="works-card-image">'+(w.cover_image_url?'<img src="'+esc(w.cover_image_url)+'" alt="'+esc(w.title)+'" loading="lazy">':'<div class="works-card-placeholder">IDS SERVICE</div>')+'<div class="works-card-actions"><button type="button" data-edit-work="'+w.id+'" title="Editar projecto" aria-label="Editar projecto">✎</button><label class="works-card-action-file" title="Alterar imagem" aria-label="Alterar imagem">▧<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-change-work="'+w.id+'"></label><button type="button" class="delete" data-delete-work="'+w.id+'" title="Eliminar projecto" aria-label="Eliminar projecto">×</button></div></div><div class="works-card-info"><strong>'+esc(w.title)+'</strong><span>'+esc(w.category?.name||'Sem categoria')+'</span><p>'+esc(w.description||'Sem descrição adicionada.')+'</p>'+(w.project_url?'<a href="'+esc(w.project_url)+'" target="_blank" rel="noopener noreferrer">Abrir projecto ↗</a>':'<small>Sem link externo</small>')+'<small class="work-status">'+esc(w.status)+'</small></div></article>').join('')+'</div>':'<div class="article-empty">Ainda não existem projectos. Use “Novo portfólio” para adicionar o primeiro item ao Portfólio.</div>';
  $('worksList').querySelectorAll('[data-edit-work]').forEach(b=>b.onclick=()=>{const w=cachedWorks.find(x=>x.id===b.dataset.editWork);if(w)openWorkEditor(w);});
- $('worksList').querySelectorAll('[data-change-work]').forEach(input=>input.onchange=async()=>{const file=input.files?.[0];const w=cachedWorks.find(x=>x.id===input.dataset.changeWork);if(!file||!w)return;if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('Use JPG, PNG, WEBP ou GIF até 5 MB.');return;}msg('A actualizar imagem…');const path='portfolio/'+slugify(w.title)+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});if(up.error){msg('Erro no carregamento: '+up.error.message);return;}const url=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;const {error}=await supabase.from('cms_works').update({cover_image_url:url,updated_at:new Date().toISOString()}).eq('id',w.id);if(error){msg('Imagem carregada, mas não foi possível actualizar o projecto: '+error.message);return;}msg('Imagem do projecto actualizada.');await loadWorks();});
+ $('worksList').querySelectorAll('[data-change-work]').forEach(input=>input.onchange=async()=>{const file=input.files?.[0];const w=cachedWorks.find(x=>x.id===input.dataset.changeWork);if(!file||!w)return;if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('Use JPG, PNG, WEBP ou GIF até 5 MB.');return;}msg('A actualizar imagem…');let url;try{url=await saveMediaFile(file);}catch(uploadError){msg('Erro no carregamento: '+uploadError.message);return;}const {error}=await supabase.from('cms_works').update({cover_image_url:url,updated_at:new Date().toISOString()}).eq('id',w.id);if(error){msg('Imagem carregada, mas não foi possível actualizar o projecto: '+error.message);return;}msg('Imagem do projecto actualizada.');await loadWorks();});
  $('worksList').querySelectorAll('[data-delete-work]').forEach(b=>b.onclick=async()=>{const w=cachedWorks.find(x=>x.id===b.dataset.deleteWork);if(!w||!confirm('Eliminar definitivamente o projecto “'+w.title+'”?'))return;const {error}=await supabase.from('cms_works').delete().eq('id',w.id);if(error)msg('Erro ao eliminar: '+error.message);else{msg('Projecto eliminado.');await loadWorks();await loadWorkCategories();}});
  await loadWorkCategories();
 }
@@ -1034,16 +1084,13 @@ $('workEditorForm').onsubmit=async e=>{
  e.preventDefault();$('saveWorkBtn').disabled=true;msg('A guardar projecto…');
  let image=$('workCover').value.trim()||null;const file=$('workImage').files[0];
  if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('Use JPG, PNG, WEBP ou GIF até 5 MB.');$('saveWorkBtn').disabled=false;return;}
- if(cachedMedia.some(m=>m.name.toLocaleLowerCase('pt')===file.name.toLocaleLowerCase('pt')&&m.size===file.size)){msg('Esta imagem parece já existir na Memória. Reutilize a imagem da galeria em vez de carregar outra cópia.');$('saveWorkBtn').disabled=false;return;}
- const path='trabalhos/'+slugify($('workTitle').value)+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
- const up=await supabase.storage.from('cms-media').upload(path,file,{contentType:file.type});if(up.error){msg('Erro no carregamento da imagem: '+up.error.message);$('saveWorkBtn').disabled=false;return;}
- image=supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;}
- const galleryUrls=$('workGalleryUrls').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const galleryFiles=Array.from($('workGalleryFiles').files||[]);if(cachedWorkGallery.length+galleryUrls.length+galleryFiles.length>10){msg('A galeria permite até 10 imagens adicionais.');$('saveWorkBtn').disabled=false;return;}if(galleryUrls.some(url=>!url.startsWith('https://'))){msg('Todos os links da galeria devem começar por https://');$('saveWorkBtn').disabled=false;return;}for(const galleryFile of galleryFiles){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(galleryFile.type)||galleryFile.size>5*1024*1024){msg('Cada imagem da galeria deve ser JPG, PNG, WEBP ou GIF até 5 MB.');$('saveWorkBtn').disabled=false;return;}if(cachedMedia.some(m=>m.name.toLocaleLowerCase('pt')===galleryFile.name.toLocaleLowerCase('pt')&&m.size===galleryFile.size)){msg('Uma destas imagens parece já existir na Memória. Reutilize o respectivo link na galeria em vez de carregar outra cópia.');$('saveWorkBtn').disabled=false;return;}}const status=$('workStatus').value;let scheduledAt=null;
+ try{image=await saveMediaFile(file);}catch(uploadError){msg('Erro no carregamento da imagem: '+uploadError.message);$('saveWorkBtn').disabled=false;return;}}
+ const galleryUrls=$('workGalleryUrls').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const galleryFiles=Array.from($('workGalleryFiles').files||[]);if(cachedWorkGallery.length+galleryUrls.length+galleryFiles.length>10){msg('A galeria permite até 10 imagens adicionais.');$('saveWorkBtn').disabled=false;return;}if(galleryUrls.some(url=>!url.startsWith('https://'))){msg('Todos os links da galeria devem começar por https://');$('saveWorkBtn').disabled=false;return;}for(const galleryFile of galleryFiles){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(galleryFile.type)||galleryFile.size>5*1024*1024){msg('Cada imagem da galeria deve ser JPG, PNG, WEBP ou GIF até 5 MB.');$('saveWorkBtn').disabled=false;return;}}const status=$('workStatus').value;let scheduledAt=null;
  if(status==='scheduled'){if(!$('workSchedule').value){msg('Escolha a data e hora da publicação.');$('saveWorkBtn').disabled=false;return;}scheduledAt=new Date($('workSchedule').value+'+02:00').toISOString();if(new Date(scheduledAt)<=new Date()){msg('A data agendada deve estar no futuro.');$('saveWorkBtn').disabled=false;return;}}
  const payload={title:$('workTitle').value.trim(),slug:$('workSlug').value.trim()||slugify($('workTitle').value),category_id:$('workCategory').value,description:$('workDescription').value.trim(),cover_image_url:image,project_url:$('workUrl').value.trim()||null,status,scheduled_at:scheduledAt,published_at:status==='published'?new Date().toISOString():null,updated_at:new Date().toISOString()};
  const id=$('workId').value;const result=id?await supabase.from('cms_works').update(payload).eq('id',id):await supabase.from('cms_works').insert(payload).select('id').single();
  if(result.error)msg(result.error.code==='23505'?'Este slug já existe. Escolha outro.':'Não foi possível guardar: '+result.error.message);
- else{const savedWorkId=id||result.data?.id;const newGallery=[];for(const url of galleryUrls)newGallery.push({work_id:savedWorkId,image_url:url,alt_text:$('workTitle').value.trim(),sort_order:cachedWorkGallery.length+newGallery.length});for(const galleryFile of galleryFiles){const path='portfolio-gallery/'+slugify($('workTitle').value)+'/'+crypto.randomUUID()+'-'+galleryFile.name.replace(/[^a-zA-Z0-9._-]/g,'-');const uploaded=await supabase.storage.from('cms-media').upload(path,galleryFile,{contentType:galleryFile.type});if(uploaded.error){msg('Projecto guardado, mas não foi possível carregar uma imagem da galeria: '+uploaded.error.message);$('saveWorkBtn').disabled=false;return;}newGallery.push({work_id:savedWorkId,image_url:supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl,alt_text:$('workTitle').value.trim(),sort_order:cachedWorkGallery.length+newGallery.length});}if(newGallery.length){const {error:galleryError}=await supabase.from('cms_work_images').insert(newGallery);if(galleryError){msg('Projecto guardado, mas a galeria não foi actualizada: '+galleryError.message);$('saveWorkBtn').disabled=false;return;}}msg(status==='scheduled'?'Projecto agendado com sucesso.':'Projecto guardado com sucesso.');$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');$('pageTitle').textContent='Portfólio';await loadWorks();await loadWorkCategories();showView('worksView','Trabalhos');}
+ else{const savedWorkId=id||result.data?.id;const newGallery=[];for(const url of galleryUrls)newGallery.push({work_id:savedWorkId,image_url:url,alt_text:$('workTitle').value.trim(),sort_order:cachedWorkGallery.length+newGallery.length});for(const galleryFile of galleryFiles){let galleryUrl;try{galleryUrl=await saveMediaFile(galleryFile);}catch(uploadError){msg('Projecto guardado, mas não foi possível carregar uma imagem da galeria: '+uploadError.message);$('saveWorkBtn').disabled=false;return;}newGallery.push({work_id:savedWorkId,image_url:galleryUrl,alt_text:$('workTitle').value.trim(),sort_order:cachedWorkGallery.length+newGallery.length});}if(newGallery.length){const {error:galleryError}=await supabase.from('cms_work_images').insert(newGallery);if(galleryError){msg('Projecto guardado, mas a galeria não foi actualizada: '+galleryError.message);$('saveWorkBtn').disabled=false;return;}}msg(status==='scheduled'?'Projecto agendado com sucesso.':'Projecto guardado com sucesso.');$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');$('pageTitle').textContent='Portfólio';await loadWorks();await loadWorkCategories();showView('worksView','Trabalhos');}
  $('saveWorkBtn').disabled=false;
 };
 $('workCategoryForm').onsubmit=async e=>{e.preventDefault();const name=$('workCategoryName').value.trim();if(!name)return;$('saveWorkCategory').disabled=true;const {error}=await supabase.from('cms_work_categories').insert({name});if(error)msg(error.code==='23505'?'Esta categoria já existe.':'Erro: '+error.message);else{$('workCategoryName').value='';msg('Categoria adicionada.');await loadWorkCategories();} $('saveWorkCategory').disabled=false;};
