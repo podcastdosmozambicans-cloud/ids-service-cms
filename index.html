@@ -838,7 +838,7 @@ $('pageTitle').textContent=title;$('profileMenu').classList.add('hidden');
 const actions=$('pageActions');
 if(id==='articlesView') actions.innerHTML='<button class="new-button" id="newArticle" type="button">+ Nova publicação</button>';
 else if(id==='editorView') actions.innerHTML='<button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button>';
-else if(id==='categoriesView') actions.innerHTML='<button class="new-button" id="newCategory" type="button">+ Nova categoria</button>';
+else if(id==='categoriesView') actions.innerHTML='';
 else if(id==='worksView') actions.innerHTML='<button class="new-button" id="newWork" type="button">+ Novo trabalho</button><button class="secondary" id="manageWorkCategories" type="button">Categorias</button><button class="secondary" id="managePortfolioSettings" type="button">Editar apresentação</button>';
 else actions.innerHTML='';
 if(id==='dashboard'){loadVisitorStats();loadDashboardUpdates();}
