@@ -681,6 +681,86 @@ button:active{transform:translateY(1px)}
   #dashboard.active .dashboard-update-status{white-space:normal;text-align:center}
 }
 
+
+/* Redesign integral e isolado da página Portfólio. */
+#worksView{width:100%;max-width:1280px;margin:0 auto;padding-bottom:36px}
+#worksView .portfolio-command{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:235px;overflow:hidden;padding:38px 42px;margin:0 0 28px;border-radius:20px;background:linear-gradient(115deg,#101114 0%,#1a1c21 72%,#252930 100%);color:#fff;box-shadow:0 18px 42px rgba(13,18,28,.12)}
+#worksView .portfolio-command:before{content:"";position:absolute;width:390px;height:390px;right:130px;top:-245px;border:1px solid rgba(244,196,0,.18);border-radius:50%;box-shadow:0 0 0 34px rgba(244,196,0,.035),0 0 0 70px rgba(244,196,0,.025)}
+#worksView .portfolio-command-copy{position:relative;z-index:1;max-width:650px}
+#worksView .portfolio-kicker{display:flex;align-items:center;gap:9px;color:#f4c400;font-size:10px;font-weight:850;letter-spacing:.17em}
+#worksView .portfolio-kicker i{width:4px;height:4px;border-radius:50%;background:#f4c400}
+#worksView .portfolio-command h2{margin:12px 0 9px;color:#fff;font-size:clamp(30px,4vw,42px);font-weight:850;letter-spacing:-.055em}
+#worksView .portfolio-command p{max-width:600px;margin:0;color:#c3c8d1;font-size:13px;line-height:1.75}
+#worksView .portfolio-live-stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:21px}
+#worksView .portfolio-live-stats span{display:inline-flex;align-items:center;min-height:31px;padding:7px 11px;border:1px solid #ffffff25;border-radius:8px;background:#ffffff0b;color:#f4f5f7;font-size:10px;font-weight:750}
+#worksView .portfolio-live-stats span+span{border-color:#f4c40055;color:#f6dc62}
+#worksView .portfolio-command-actions{position:relative;z-index:2;display:grid;gap:10px;flex:none;width:190px}
+#worksView .portfolio-command-actions button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:45px;margin:0;padding:0 15px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;transition:transform .18s,background .18s}
+#worksView .portfolio-primary-action{border:1px solid #f4c400;background:#f4c400;color:#171717;box-shadow:0 8px 18px rgba(244,196,0,.16)}
+#worksView .portfolio-primary-action:hover{transform:translateY(-2px);background:#ffda32}
+#worksView .portfolio-primary-action b{font-size:19px;line-height:1}
+#worksView .portfolio-secondary-action{border:1px solid #ffffff36;background:#ffffff0b;color:#fff}
+#worksView .portfolio-secondary-action:hover{background:#ffffff18}
+#worksView .portfolio-secondary-action span{color:#f4c400}
+#worksView .portfolio-command-watermark{position:absolute;right:33%;bottom:-53px;color:#ffffff06;font-size:220px;font-weight:950;letter-spacing:-.1em;pointer-events:none}
+#worksView .portfolio-workspace{padding:27px 28px 30px;border:1px solid #e9ebef;border-radius:17px;background:#fff;box-shadow:0 8px 26px rgba(20,26,38,.035)}
+#worksView .portfolio-workspace-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:24px}
+#worksView .portfolio-section-label{color:#9b7b00;font-size:9px;font-weight:850;letter-spacing:.17em}
+#worksView .portfolio-workspace-heading h3{margin:5px 0 4px;color:#20242b;font-size:21px;font-weight:820;letter-spacing:-.035em}
+#worksView .portfolio-workspace-heading p{margin:0;color:#87909d;font-size:12px}
+#worksView .portfolio-connection{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #e8ebef;border-radius:8px;color:#687382;font-size:10px;font-weight:750;white-space:nowrap}
+#worksView .portfolio-connection i{width:7px;height:7px;border-radius:50%;background:#21a36b;box-shadow:0 0 0 3px #21a36b19}
+#worksView .portfolio-filter-area{padding:17px 0 18px;border-top:1px solid #eff1f4;border-bottom:1px solid #eff1f4}
+#worksView .portfolio-filter-label{display:block;margin-bottom:11px;color:#929aa5;font-size:9px;font-weight:850;letter-spacing:.14em}
+#worksView .portfolio-category-filters{display:flex;flex-wrap:wrap;gap:8px}
+#worksView .portfolio-filter{display:inline-flex;align-items:center;gap:8px;min-height:34px;margin:0;padding:0 12px;border:1px solid #e7e9ed;border-radius:8px;background:#fff;color:#525b68;font-size:11px;font-weight:750;cursor:pointer;transition:all .16s}
+#worksView .portfolio-filter:hover{border-color:#e3ca55;color:#6e5700}
+#worksView .portfolio-filter.active{border-color:#17191d;background:#17191d;color:#fff}
+#worksView .portfolio-filter b{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:5px;background:#f0f1f3;color:#59616d;font-size:9px}
+#worksView .portfolio-filter.active b{background:#f4c400;color:#171717}
+#worksView .portfolio-results{padding-top:20px}
+#worksView .portfolio-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+#worksView .portfolio-project-card{min-width:0;overflow:hidden;border:1px solid #e9ebef;border-radius:13px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+#worksView .portfolio-project-card:hover{transform:translateY(-3px);border-color:#e4d17a;box-shadow:0 12px 25px rgba(18,25,38,.08)}
+#worksView .portfolio-project-cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:#17191e}
+#worksView .portfolio-project-cover>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+#worksView .portfolio-project-card:hover .portfolio-project-cover>img{transform:scale(1.04)}
+#worksView .portfolio-project-placeholder{display:grid;align-content:center;justify-items:center;gap:5px;width:100%;height:100%;background:radial-gradient(circle at 75% 15%,#343943,#17191e 65%);color:#f4c400}
+#worksView .portfolio-project-placeholder span{font-size:30px;font-weight:950;letter-spacing:.12em}
+#worksView .portfolio-project-placeholder small{font-size:8px;letter-spacing:.25em}
+#worksView .portfolio-project-actions{position:absolute;top:10px;right:10px;display:flex;gap:6px;opacity:0;transition:opacity .18s}
+#worksView .portfolio-project-card:hover .portfolio-project-actions,#worksView .portfolio-project-card:focus-within .portfolio-project-actions{opacity:1}
+#worksView .portfolio-project-actions button,#worksView .portfolio-project-actions label{position:relative;display:grid;place-items:center;width:32px;height:32px;margin:0;border:0;border-radius:8px;background:#fffffff2;color:#17191d;font-size:17px;font-weight:800;cursor:pointer}
+#worksView .portfolio-project-actions .danger{color:#b42318}
+#worksView .portfolio-project-actions input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#worksView .portfolio-project-details{display:grid;gap:8px;padding:14px 15px 16px}
+#worksView .portfolio-project-meta{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#worksView .portfolio-project-meta>span{max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 8px;border-radius:6px;background:#fff8dc;color:#806500;font-size:9px;font-weight:800}
+#worksView .portfolio-project-meta .work-status{display:inline-block;margin:0;padding:4px 7px;border-radius:5px;background:#f1f3f5;color:#65707e;font-size:9px;font-weight:800;text-transform:capitalize}
+#worksView .portfolio-project-details>strong{color:#202631;font-size:13px;line-height:1.4}
+#worksView .portfolio-project-details p{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin:0;color:#7d8794;font-size:10px;line-height:1.6}
+#worksView .portfolio-project-details>a{width:max-content;color:#8b6d00;font-size:10px;font-weight:800;text-decoration:none}
+#worksView .portfolio-empty{display:grid;justify-items:center;gap:9px;padding:52px 20px;border:1px dashed #dce1e7;border-radius:13px;background:#fbfcfd;text-align:center}
+#worksView .portfolio-empty-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:#fff4c2;color:#876900;font-size:24px}
+#worksView .portfolio-empty strong{color:#29303a;font-size:14px}
+#worksView .portfolio-empty p{max-width:360px;margin:0;color:#89929e;font-size:11px;line-height:1.6}
+#worksView .portfolio-empty-action{margin:5px 0 0;padding:9px 14px;border:0;border-radius:7px;background:#f4c400;color:#171717;font-size:11px;font-weight:850;cursor:pointer}
+#worksView .portfolio-form-panel,#worksView .portfolio-categories-panel{max-width:920px;margin:0 auto;padding:28px;border:1px solid #e8ebef;border-radius:16px;background:#fff}
+#worksView .portfolio-form-heading{margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid #edf0f3}
+#worksView .portfolio-form-heading h2{margin:7px 0 5px;color:#20242b;font-size:24px;letter-spacing:-.04em}
+#worksView .portfolio-form-heading p{margin:0;color:#87909c;font-size:12px}
+#worksView .portfolio-form-section{margin:0 0 23px;padding:0 0 22px;border-bottom:1px solid #edf0f3}
+#worksView .portfolio-form-section h3{margin:0 0 17px;color:#2b313b;font-size:14px}
+#worksView .portfolio-form-actions{padding-top:5px}
+#worksView .portfolio-category-admin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:22px}
+#worksView .portfolio-category-admin-list .category-row{display:flex;align-items:center;gap:10px;min-width:0;padding:13px;border:1px solid #e9ebef;border-radius:9px;background:#fbfcfd}
+#worksView .portfolio-category-admin-list .category-count{margin-left:auto;white-space:nowrap}
+#worksView #workCategoryForm{padding-top:18px;border-top:1px solid #edf0f3}
+#worksView #workEditorPanel,#worksView #workCategoriesPanel,#worksView #portfolioSettingsPanel{margin-top:0}
+@media(max-width:950px){#worksView .portfolio-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#worksView .portfolio-command{padding:30px}}
+@media(max-width:680px){#worksView .portfolio-command{align-items:flex-start;flex-direction:column;gap:20px;padding:25px 22px;border-radius:15px}#worksView .portfolio-command-actions{display:flex;width:100%;flex-wrap:wrap}#worksView .portfolio-command-actions button{flex:1}#worksView .portfolio-workspace{padding:20px 15px}#worksView .portfolio-workspace-heading{align-items:flex-start;flex-direction:column}#worksView .portfolio-form-panel,#worksView .portfolio-categories-panel{padding:20px 16px}#worksView .portfolio-category-admin-list{grid-template-columns:1fr}}
+@media(max-width:430px){#worksView .portfolio-project-grid{grid-template-columns:1fr}#worksView .portfolio-command-actions{display:grid;grid-template-columns:1fr}#worksView .portfolio-filter{font-size:10px;padding:0 9px}#worksView .portfolio-connection{white-space:normal}}
+
 </style>
 </head>
 <body>
@@ -772,17 +852,48 @@ button:active{transform:translateY(1px)}
  </div>
 </section>
 <section id="worksView" class="section-view">
-<div id="worksListPanel" class="portfolio-admin"><section class="portfolio-hero"><div class="portfolio-hero-copy"><span class="portfolio-kicker">IDS SERVICE · GESTÃO DE PROJECTOS</span><div class="portfolio-live-stats"><span id="worksCount">A carregar projectos…</span><span id="worksPublishedCount">A calcular publicados…</span></div></div><div class="portfolio-hero-mark" aria-hidden="true"><span>IDS</span><small>SERVICE</small></div></section><div class="portfolio-list-heading"><div><span class="eyebrow">BIBLIOTECA DE PROJECTOS</span><h3>Trabalhos registados</h3><p>Crie, organize e acompanhe os seus projectos.</p></div><span class="portfolio-sync-note"><i></i> Ligação ao website activa</span></div><div class="article-list" id="worksList"></div></div>
-<section id="workEditorPanel" class="panel hidden"><form id="workEditorForm"><input type="hidden" id="workId">
-<label for="workTitle">Título do projecto</label><input id="workTitle" required maxlength="150">
-<div class="grid"><div><label for="workSlug">Endereço (slug)</label><input id="workSlug" placeholder="Gerado automaticamente"></div><div><label for="workCategory">Categoria do Portfólio</label><select id="workCategory" required><option value="">A carregar categorias…</option></select><p id="workCategoryHint" class="muted">Escolha a categoria em que este projecto será apresentado no website.</p></div></div>
-<label for="workDescription">Descrição do projecto</label><textarea id="workDescription" rows="4"></textarea><p class="muted">Sugestão automática baseada apenas no título e na categoria. Pode editar livremente.</p>
-<div class="grid"><div><label for="workCover">Imagem principal — URL</label><input id="workCover" type="url" placeholder="https://…"></div><div><label for="workImage">Ou carregar imagem principal</label><input id="workImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div></div><section class="gallery-upload-panel"><strong>Galeria do projecto (até 10 imagens adicionais)</strong><label for="workGalleryUrls">Links das imagens (um link por linha)</label><textarea id="workGalleryUrls" rows="3" placeholder="https://…"></textarea><label for="workGalleryFiles">Ou carregar imagens adicionais</label><input id="workGalleryFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><small>As imagens adicionais ficam associadas ao projecto e aparecem na apresentação pública. JPG, PNG, WEBP ou GIF até 5 MB por imagem. Se a imagem já estiver na Memória, reutilize o respectivo link em vez de a carregar novamente.</small><div id="workGalleryPreview" class="gallery-preview"><span class="muted">Nenhuma imagem adicional seleccionada.</span></div></section>
-<label for="workUrl">Link do projecto (opcional)</label><input id="workUrl" type="url" placeholder="https://…">
-<div class="grid"><div><label for="workStatus">Estado</label><select id="workStatus"><option value="draft">Rascunho</option><option value="scheduled">Agendar publicação</option><option value="published">Publicar imediatamente</option><option value="archived">Arquivado</option></select></div><div id="workScheduleWrap" class="hidden"><label for="workSchedule">Data e hora (Moçambique)</label><input id="workSchedule" type="datetime-local"></div></div>
-<div class="actions"><button id="saveWorkBtn">Guardar projecto</button><button type="button" class="secondary" id="cancelWorkBtn">Cancelar</button></div></form></section>
-<section id="workCategoriesPanel" class="panel hidden"><h2>Categorias do Portfólio</h2><div class="article-list" id="workCategoryList"></div><form id="workCategoryForm"><label for="workCategoryName">Nova categoria do Portfólio</label><div class="grid"><input id="workCategoryName" maxlength="60" required placeholder="Nome da categoria"><button id="saveWorkCategory">Adicionar categoria</button></div></form></section>
-<section id="portfolioSettingsPanel" class="panel hidden"><h2>Configuração da página do Portfólio</h2><form id="portfolioSettingsForm"><label for="portfolioHeading">Título principal do Portfólio</label><input id="portfolioHeading" maxlength="100" required><label for="portfolioDescription">Texto de apresentação</label><textarea id="portfolioDescription" rows="3" required maxlength="300"></textarea><div class="actions"><button id="savePortfolioSettings">Guardar apresentação</button></div></form></section>
+ <div id="worksListPanel" class="portfolio-admin">
+  <header class="portfolio-command">
+   <div class="portfolio-command-copy">
+    <span class="portfolio-kicker">IDS SERVICE <i></i> GESTÃO DE PROJECTOS</span>
+    <h2>Portfólio</h2>
+    <p>Organize os projectos da IDS SERVICE e escolha em que categoria cada trabalho será apresentado no website.</p>
+    <div class="portfolio-live-stats"><span id="worksCount">A carregar trabalhos…</span><span id="worksPublishedCount">A calcular publicados…</span></div>
+   </div>
+   <div class="portfolio-command-actions">
+    <button class="portfolio-primary-action" id="newWork" type="button"><b>＋</b> Novo trabalho</button>
+    <button class="portfolio-secondary-action" id="manageWorkCategories" type="button">Gerir categorias <span>↗</span></button>
+   </div>
+   <div class="portfolio-command-watermark" aria-hidden="true">IDS</div>
+  </header>
+  <section class="portfolio-workspace">
+   <div class="portfolio-workspace-heading">
+    <div><span class="portfolio-section-label">BIBLIOTECA</span><h3>Os nossos trabalhos</h3><p>Todos os projectos num só lugar, organizados por categoria.</p></div>
+    <span class="portfolio-connection"><i></i> Sincronizado com o website</span>
+   </div>
+   <div class="portfolio-filter-area"><span class="portfolio-filter-label">FILTRAR POR CATEGORIA</span><div id="workCategoryFilters" class="portfolio-category-filters" data-active-category="all"><button type="button" class="portfolio-filter active" data-work-filter="all">Todos</button></div></div>
+   <div id="worksList" class="portfolio-results"></div>
+  </section>
+ </div>
+ <section id="workEditorPanel" class="panel hidden portfolio-form-panel">
+  <div class="portfolio-form-heading"><span class="portfolio-section-label">NOVO CONTEÚDO</span><h2 id="portfolioEditorTitle">Adicionar trabalho</h2><p>Preencha os dados do projecto e seleccione a categoria onde será apresentado.</p></div>
+  <form id="workEditorForm"><input type="hidden" id="workId">
+   <div class="portfolio-form-section"><h3>Informações do projecto</h3>
+    <label for="workTitle">Título do projecto</label><input id="workTitle" required maxlength="150" placeholder="Ex.: Website institucional Grupo Sétimo">
+    <div class="grid"><div><label for="workSlug">Endereço (slug)</label><input id="workSlug" placeholder="Gerado automaticamente"></div><div><label for="workCategory">Categoria do Portfólio</label><select id="workCategory" required><option value="">A carregar categorias…</option></select><p id="workCategoryHint" class="muted">Escolha a categoria em que este projecto será apresentado no website.</p></div></div>
+    <label for="workDescription">Descrição do projecto</label><textarea id="workDescription" rows="4" placeholder="Descreva brevemente o trabalho realizado…"></textarea><p class="muted">A descrição pode ser ajustada livremente antes da publicação.</p>
+   </div>
+   <div class="portfolio-form-section"><h3>Imagens e apresentação</h3>
+    <div class="grid"><div><label for="workCover">Imagem principal — URL</label><input id="workCover" type="url" placeholder="https://…"></div><div><label for="workImage">Ou carregar imagem principal</label><input id="workImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div></div>
+    <section class="gallery-upload-panel"><strong>Galeria do projecto (até 10 imagens adicionais)</strong><label for="workGalleryUrls">Links das imagens (um link por linha)</label><textarea id="workGalleryUrls" rows="3" placeholder="https://…"></textarea><label for="workGalleryFiles">Ou carregar imagens adicionais</label><input id="workGalleryFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><small>JPG, PNG, WEBP ou GIF até 5 MB por imagem. Pode reutilizar imagens da Memória.</small><div id="workGalleryPreview" class="gallery-preview"><span class="muted">Nenhuma imagem adicional seleccionada.</span></div></section>
+    <label for="workUrl">Link do projecto (opcional)</label><input id="workUrl" type="url" placeholder="https://…">
+   </div>
+   <div class="portfolio-form-section"><h3>Publicação</h3><div class="grid"><div><label for="workStatus">Estado</label><select id="workStatus"><option value="draft">Rascunho</option><option value="scheduled">Agendar publicação</option><option value="published">Publicar imediatamente</option><option value="archived">Arquivado</option></select></div><div id="workScheduleWrap" class="hidden"><label for="workSchedule">Data e hora (Moçambique)</label><input id="workSchedule" type="datetime-local"></div></div></div>
+   <div class="actions portfolio-form-actions"><button id="saveWorkBtn" class="new-button">Guardar trabalho</button><button type="button" class="secondary" id="cancelWorkBtn">Cancelar</button></div>
+  </form>
+ </section>
+ <section id="workCategoriesPanel" class="panel hidden portfolio-categories-panel"><div class="portfolio-form-heading"><span class="portfolio-section-label">ORGANIZAÇÃO</span><h2>Categorias do Portfólio</h2><p>Estas categorias são usadas para organizar os trabalhos no painel e no website.</p></div><div class="portfolio-category-admin-list" id="workCategoryList"></div><form id="workCategoryForm"><label for="workCategoryName">Nova categoria do Portfólio</label><div class="grid"><input id="workCategoryName" maxlength="60" required placeholder="Nome da categoria"><button id="saveWorkCategory" class="new-button">Adicionar categoria</button></div></form></section>
+ <section id="portfolioSettingsPanel" class="panel hidden"><h2>Configuração da página do Portfólio</h2><form id="portfolioSettingsForm"><label for="portfolioHeading">Título principal do Portfólio</label><input id="portfolioHeading" maxlength="100" required><label for="portfolioDescription">Texto de apresentação</label><textarea id="portfolioDescription" rows="3" required maxlength="300"></textarea><div class="actions"><button id="savePortfolioSettings">Guardar apresentação</button></div></form></section>
 </section>
 </div></section>
 </section>
@@ -1088,7 +1199,7 @@ const actions=$('pageActions');
 if(id==='articlesView') actions.innerHTML='<button class="new-button" id="newArticle" type="button">+ Nova publicação</button>';
 else if(id==='editorView') actions.innerHTML='<button class="back-button" type="button" id="backToArticles">Voltar aos artigos</button>';
 else if(id==='categoriesView') actions.innerHTML='';
-else if(id==='worksView') actions.innerHTML='<button class="new-button" id="newWork" type="button">+ Novo trabalho</button><button class="secondary" id="manageWorkCategories" type="button">Categorias</button>';
+else if(id==='worksView') actions.innerHTML='';
 else actions.innerHTML='';
 if(id==='dashboard'){loadVisitorStats();loadDashboardUpdates();}
  if(id==='articlesView')loadPublicBlogArticles();
@@ -1105,7 +1216,7 @@ const n=$('newArticle');if(n)n.onclick=openNewArticleForm;
 const back=$('backToArticles');if(back)back.onclick=()=>showView('articlesView','Artigos');
 const nc=$('newCategory');if(nc)nc.onclick=()=>{$('categoryFormPanel').classList.remove('hidden');$('categoryName').value='';$('categoryName').focus();};
 const nw=$('newWork');if(nw)nw.onclick=async()=>{nw.disabled=true;try{const available=await loadWorkCategories();if(available){await openWorkEditor();}else{$('worksListPanel').classList.add('hidden');$('workCategoriesPanel').classList.remove('hidden');msg('Crie primeiro uma categoria do Portfólio. Depois poderá adicionar o trabalho.');}}catch(error){msg('Não foi possível abrir o formulário de trabalho: '+(error?.message||'erro inesperado'));}finally{nw.disabled=false;}};
-const wc=$('manageWorkCategories');if(wc)wc.onclick=()=>{$('workCategoriesPanel').classList.toggle('hidden');$('portfolioSettingsPanel').classList.add('hidden');};
+const wc=$('manageWorkCategories');if(wc)wc.onclick=()=>{const panel=$('workCategoriesPanel');panel.classList.toggle('hidden');$('workEditorPanel').classList.add('hidden');$('portfolioSettingsPanel').classList.add('hidden');};
 
 }
 document.querySelectorAll('.nav [data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view,b.textContent.trim()));
@@ -1319,15 +1430,26 @@ async function loadWorkCategories(){
  $('workCategoryList').innerHTML=cachedWorkCategories.map(x=>'<div class="category-row"><span class="category-dot"></span><span class="category-name">'+esc(x.name)+'</span><span class="category-count">'+cachedWorks.filter(w=>w.category_id===x.id).length+' projecto(s)</span></div>').join('')||'<div class="article-empty">Ainda não existem categorias de Portfólio.</div>';
  return cachedWorkCategories.length>0;
 }
+function renderWorksPortfolio(){
+ const filterRoot=$('workCategoryFilters');if(!filterRoot)return;
+ const active=filterRoot.dataset.activeCategory||'all';
+ const counts=new Map(cachedWorkCategories.map(c=>[c.id,cachedWorks.filter(w=>w.category_id===c.id).length]));
+ filterRoot.innerHTML='<button type="button" class="portfolio-filter '+(active==='all'?'active':'')+'" data-work-filter="all">Todos <b>'+cachedWorks.length+'</b></button>'+cachedWorkCategories.map(c=>'<button type="button" class="portfolio-filter '+(active===c.id?'active':'')+'" data-work-filter="'+esc(c.id)+'">'+esc(c.name)+' <b>'+(counts.get(c.id)||0)+'</b></button>').join('');
+ filterRoot.querySelectorAll('[data-work-filter]').forEach(button=>button.onclick=()=>{filterRoot.dataset.activeCategory=button.dataset.workFilter;renderWorksPortfolio();});
+ const visible=active==='all'?cachedWorks:cachedWorks.filter(w=>w.category_id===active);
+ $('worksList').innerHTML=visible.length?'<div class="portfolio-project-grid">'+visible.map(w=>'<article class="portfolio-project-card"><div class="portfolio-project-cover">'+(w.cover_image_url?'<img src="'+esc(w.cover_image_url)+'" alt="'+esc(w.title)+'" loading="lazy">':'<div class="portfolio-project-placeholder"><span>IDS</span><small>SERVICE</small></div>')+'<div class="portfolio-project-actions"><button type="button" data-edit-work="'+w.id+'" title="Editar trabalho" aria-label="Editar trabalho">✎</button><label title="Alterar imagem">▧<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-change-work="'+w.id+'"></label><button type="button" class="danger" data-delete-work="'+w.id+'" title="Eliminar trabalho" aria-label="Eliminar trabalho">×</button></div></div><div class="portfolio-project-details"><div class="portfolio-project-meta"><span>'+esc(w.category?.name||'Sem categoria')+'</span><small class="work-status">'+esc(w.status)+'</small></div><strong>'+esc(w.title)+'</strong><p>'+esc(w.description||'Sem descrição adicionada.')+'</p>'+(w.project_url?'<a href="'+esc(w.project_url)+'" target="_blank" rel="noopener noreferrer">Ver projecto ↗</a>':'')+'</div></article>').join('')+'</div>':'<div class="portfolio-empty"><span class="portfolio-empty-icon">＋</span><strong>'+(active==='all'?'Ainda não existem trabalhos registados.':'Ainda não existem trabalhos nesta categoria.')+'</strong><p>Adicione um novo trabalho para começar a construir o portfólio da IDS SERVICE.</p><button type="button" class="portfolio-empty-action" id="emptyNewWork">＋ Novo trabalho</button></div>';
+ $('worksList').querySelectorAll('[data-edit-work]').forEach(b=>b.onclick=()=>{const w=cachedWorks.find(x=>x.id===b.dataset.editWork);if(w)openWorkEditor(w);});
+ $('worksList').querySelectorAll('[data-change-work]').forEach(input=>input.onchange=async()=>{const file=input.files?.[0];const w=cachedWorks.find(x=>x.id===input.dataset.changeWork);if(!file||!w)return;if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('Use JPG, PNG, WEBP ou GIF até 5 MB.');return;}msg('A actualizar imagem…');let url;try{url=await saveMediaFile(file);}catch(uploadError){msg('Erro no carregamento: '+uploadError.message);return;}const {error}=await supabase.from('cms_works').update({cover_image_url:url,updated_at:new Date().toISOString()}).eq('id',w.id);if(error){msg('Imagem carregada, mas não foi possível actualizar o trabalho: '+error.message);return;}msg('Imagem do trabalho actualizada.');await loadWorks();});
+ $('worksList').querySelectorAll('[data-delete-work]').forEach(b=>b.onclick=async()=>{const w=cachedWorks.find(x=>x.id===b.dataset.deleteWork);if(!w||!confirm('Eliminar definitivamente o trabalho “'+w.title+'”?'))return;const {error}=await supabase.from('cms_works').delete().eq('id',w.id);if(error)msg('Erro ao eliminar: '+error.message);else{msg('Trabalho eliminado.');await loadWorks();await loadWorkCategories();}});
+ const emptyNew=$('emptyNewWork');if(emptyNew)emptyNew.onclick=()=>$('newWork')?.click();
+}
 async function loadWorks(){
  const {data,error}=await supabase.from('cms_works').select('*,category:cms_work_categories(id,name)').order('created_at',{ascending:false});
- if(error){msg('Não foi possível carregar projectos: '+error.message);return;}
- cachedWorks=data||[];$('worksCount').textContent='Todos os projectos · '+cachedWorks.length;$('worksPublishedCount').textContent='Publicados · '+cachedWorks.filter(w=>w.status==='published').length;
- $('worksList').innerHTML=cachedWorks.length?'<div class="works-card-grid">'+cachedWorks.map(w=>'<article class="works-card"><div class="works-card-image">'+(w.cover_image_url?'<img src="'+esc(w.cover_image_url)+'" alt="'+esc(w.title)+'" loading="lazy">':'<div class="works-card-placeholder">IDS SERVICE</div>')+'<div class="works-card-actions"><button type="button" data-edit-work="'+w.id+'" title="Editar projecto" aria-label="Editar projecto">✎</button><label class="works-card-action-file" title="Alterar imagem" aria-label="Alterar imagem">▧<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-change-work="'+w.id+'"></label><button type="button" class="delete" data-delete-work="'+w.id+'" title="Eliminar projecto" aria-label="Eliminar projecto">×</button></div></div><div class="works-card-info"><strong>'+esc(w.title)+'</strong><span>'+esc(w.category?.name||'Sem categoria')+'</span><p>'+esc(w.description||'Sem descrição adicionada.')+'</p>'+(w.project_url?'<a href="'+esc(w.project_url)+'" target="_blank" rel="noopener noreferrer">Abrir projecto ↗</a>':'<small>Sem link externo</small>')+'<small class="work-status">'+esc(w.status)+'</small></div></article>').join('')+'</div>':'<div class="article-empty">Ainda não existem trabalhos registados. Seleccione “Novo trabalho” para adicionar o primeiro projecto ao Portfólio.</div>';
- $('worksList').querySelectorAll('[data-edit-work]').forEach(b=>b.onclick=()=>{const w=cachedWorks.find(x=>x.id===b.dataset.editWork);if(w)openWorkEditor(w);});
- $('worksList').querySelectorAll('[data-change-work]').forEach(input=>input.onchange=async()=>{const file=input.files?.[0];const w=cachedWorks.find(x=>x.id===input.dataset.changeWork);if(!file||!w)return;if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('Use JPG, PNG, WEBP ou GIF até 5 MB.');return;}msg('A actualizar imagem…');let url;try{url=await saveMediaFile(file);}catch(uploadError){msg('Erro no carregamento: '+uploadError.message);return;}const {error}=await supabase.from('cms_works').update({cover_image_url:url,updated_at:new Date().toISOString()}).eq('id',w.id);if(error){msg('Imagem carregada, mas não foi possível actualizar o projecto: '+error.message);return;}msg('Imagem do projecto actualizada.');await loadWorks();});
- $('worksList').querySelectorAll('[data-delete-work]').forEach(b=>b.onclick=async()=>{const w=cachedWorks.find(x=>x.id===b.dataset.deleteWork);if(!w||!confirm('Eliminar definitivamente o projecto “'+w.title+'”?'))return;const {error}=await supabase.from('cms_works').delete().eq('id',w.id);if(error)msg('Erro ao eliminar: '+error.message);else{msg('Projecto eliminado.');await loadWorks();await loadWorkCategories();}});
+ if(error){msg('Não foi possível carregar trabalhos: '+error.message);return;}
+ cachedWorks=data||[];$('worksCount').textContent='Todos os trabalhos · '+cachedWorks.length;$('worksPublishedCount').textContent='Publicados · '+cachedWorks.filter(w=>w.status==='published').length;
  await loadWorkCategories();
+ const filterRoot=$('workCategoryFilters');if(filterRoot&&!filterRoot.dataset.activeCategory)filterRoot.dataset.activeCategory='all';
+ renderWorksPortfolio();
 }
 async function openWorkEditor(w=null){
  if(!cachedWorkCategories.length){const loaded=await loadWorkCategories();if(!loaded){msg('Não foi possível abrir o formulário: as categorias do Portfólio não estão disponíveis.');return;}}
@@ -1338,7 +1460,7 @@ async function openWorkEditor(w=null){
  $('workCover').value=w?.cover_image_url||'';$('workImage').value='';$('workGalleryFiles').value='';$('workGalleryUrls').value='';$('workGalleryPreview').innerHTML='<span class="muted">A carregar imagens adicionais…</span>';$('workUrl').value=w?.project_url||'';cachedWorkGallery=[];if(w?.id){const {data:gallery,error}=await supabase.from('cms_work_images').select('id,image_url,alt_text,sort_order').eq('work_id',w.id).order('sort_order').order('created_at');if(error){msg('Não foi possível carregar a galeria do projecto: '+error.message);}else{cachedWorkGallery=data||[];renderWorkGalleryPreview();}}else renderWorkGalleryPreview();
  $('workStatus').value=w?.status||'draft';$('workSchedule').value=w?.scheduled_at?new Date(new Date(w.scheduled_at).getTime()+120*60000).toISOString().slice(0,16):'';
  $('workScheduleWrap').classList.toggle('hidden',$('workStatus').value!=='scheduled');
- $('pageTitle').textContent=w?'Editar projecto':'Novo projecto';$('pageActions').innerHTML='<button class="back-button" type="button" id="backToWorks">Voltar aos projectos</button>';$('backToWorks').onclick=()=>{$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');showView('worksView','Portfólio');};$('workTitle').focus();
+ $('pageTitle').textContent=w?'Editar trabalho':'Novo trabalho';$('portfolioEditorTitle').textContent=w?'Editar trabalho':'Adicionar trabalho';$('pageActions').innerHTML='<button class="back-button" type="button" id="backToWorks">Voltar ao Portfólio</button>';$('backToWorks').onclick=()=>{$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');showView('worksView','Portfólio');};$('workTitle').focus();
 }
 $('cancelWorkBtn').onclick=()=>{$('workEditorPanel').classList.add('hidden');$('worksListPanel').classList.remove('hidden');showView('worksView','Trabalhos');};
 function renderWorkGalleryPreview(){const existing=cachedWorkGallery.map(item=>'<img src="'+esc(item.image_url)+'" alt="'+esc(item.alt_text||'Imagem do projecto')+'" title="Imagem já guardada">').join('');const selected=Array.from($('workGalleryFiles')?.files||[]).map(file=>'<span class="muted">'+esc(file.name)+'</span>').join('');$('workGalleryPreview').innerHTML=existing+selected||'<span class="muted">Nenhuma imagem adicional seleccionada.</span>';}
