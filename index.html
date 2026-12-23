@@ -1046,7 +1046,6 @@ function reset(){
   $('status').value='draft';
   $('articleScheduleDate').value='';$('articleScheduleTime').value='';$('articleScheduleWrap').classList.add('hidden');
   $('internal').value='true';
-  $('pageTitle').textContent='Nova publicação';
 }
 function renderVisitorGrowth(rows,since){
  const target=$('visitorGrowthChart');if(!target)return;
@@ -1188,12 +1187,13 @@ $('regenerateSummary').onclick=()=>{$('summary').value=makeSummary($('content').
 async function loadArticleGallery(articleId){
  const box=$('articleGalleryPreview');box.innerHTML='<span class="muted">A carregar galeria…</span>';
  const {data,error}=await supabase.from('cms_article_images').select('id,image_url,alt_text,position').eq('article_id',articleId).order('position');
- if(error){box.innerHTML='<span class="muted">Não foi possível carregar a galeria: '+esc(error.message)+'</span>';return;}
- box.innerHTML=data?.length?data.map(item=>'<img src="'+esc(item.image_url)+'" alt="'+esc(item.alt_text||'Imagem adicional')+'" title="'+esc(item.alt_text||'Imagem adicional')+'">').join(''):'<span class="muted">Ainda sem imagens adicionais.</span>';
+ if(error){box.innerHTML='<span class="muted">Não foi possível carregar a galeria: '+esc(error.message)+'</span>';msg('Não foi possível recuperar as fotos já associadas: '+error.message);return;}
+ processedArticleGallery=(data||[]).map(item=>({url:item.image_url,name:item.alt_text||'Imagem adicional',existing:true}));
+ box.innerHTML=processedArticleGallery.length?'<div class="gallery-selection-notice">✓ '+processedArticleGallery.length+' foto(s) já associada(s) a esta publicação.</div>'+processedArticleGallery.map(item=>'<div class="gallery-preview-item"><img src="'+esc(item.url)+'" alt="'+esc(item.name)+'"><span class="muted">'+esc(item.name)+'</span><small>✓ Já carregada</small></div>').join(''):'<span class="muted">Ainda sem imagens adicionais.</span>';
 }
 $('chooseGalleryImages').addEventListener('click',()=>{$('galleryImages').click();});
 $('galleryImages').addEventListener('change',()=>{
- processedArticleGallery=[];
+ processedArticleGallery=processedArticleGallery.filter(item=>item.existing);
  const files=Array.from($('galleryImages').files||[]);const box=$('articleGalleryPreview');const button=$('processGalleryImages');
  button.disabled=false;button.textContent='↑ Processar e carregar fotos';
  if(files.length>10){$('galleryImages').value='';box.innerHTML='<span class="muted">Seleccione no máximo 10 imagens.</span>';return;}
@@ -1207,7 +1207,7 @@ $('processGalleryImages').addEventListener('click',async()=>{
  if(files.length>10||files.some(file=>!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024)){
   box.innerHTML='<span class="muted">Seleccione até 10 imagens JPG, PNG, WEBP ou GIF, com máximo de 5 MB cada.</span>';return;
  }
- button.disabled=true;button.textContent='A carregar…';processedArticleGallery=[];
+ button.disabled=true;button.textContent='A carregar…';processedArticleGallery=processedArticleGallery.filter(item=>item.existing);
  box.innerHTML='<div class="gallery-progress-wrap"><div class="gallery-progress-heading"><strong>Carregamento das fotos</strong><b id="galleryProgressText">0%</b></div><div class="gallery-progress-track"><div id="galleryProgressBar" class="gallery-progress-bar" style="width:0%"></div></div><small id="galleryProgressCount">0 de '+files.length+' fotos carregadas</small></div><div id="galleryUploadedThumbs" class="gallery-thumbnails"></div>';
  const updateProgress=(done)=>{const pct=Math.round(done/files.length*100);$('galleryProgressText').textContent=pct+'%';$('galleryProgressBar').style.width=pct+'%';$('galleryProgressCount').textContent=done+' de '+files.length+' fotos carregadas';};
  updateProgress(0);
@@ -1217,7 +1217,9 @@ $('processGalleryImages').addEventListener('click',async()=>{
    $('galleryUploadedThumbs').insertAdjacentHTML('beforeend','<div class="gallery-preview-item"><img src="'+esc(url)+'" alt="'+esc(files[i].name)+'"><span class="muted">'+esc(files[i].name)+'</span><small>✓ Carregada</small></div>');
    updateProgress(i+1);
   }
-  button.textContent='✓ Fotos carregadas ('+processedArticleGallery.length+')';
+  button.textContent='✓ Carregamento concluído';
+  $('galleryProgressCount').textContent='Concluído! '+files.length+' de '+files.length+' foto(s) carregada(s). Clique em “Guardar conteúdo” para as associar à publicação.';
+  const doneNote=document.createElement('div');doneNote.className='gallery-selection-notice';doneNote.textContent='✓ Processo concluído: '+files.length+' foto(s) carregada(s) com sucesso e prontas para guardar na publicação.';box.insertBefore(doneNote,$('galleryUploadedThumbs'));
  }catch(error){
   button.textContent='↑ Processar e carregar fotos';
   $('galleryProgressCount').textContent='O carregamento foi interrompido. '+processedArticleGallery.length+' de '+files.length+' fotos concluídas.';
@@ -1418,16 +1420,16 @@ document.addEventListener('click',e=>{
   if(target) openNewArticleForm(e);
 },true);
 articleForm.onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;msg('A guardar conteúdo…');let cover=$('cover').value.trim()||null;const file=$('image').files[0];if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){msg('Formato não permitido. Use JPG, PNG, WEBP ou GIF.');$('saveBtn').disabled=false;return;}if(file.size>5*1024*1024){msg('A imagem excede o limite de 5 MB.');$('saveBtn').disabled=false;return;}try{cover=await saveMediaFile(file);}catch(uploadError){msg('Erro no carregamento da imagem: '+uploadError.message);$('saveBtn').disabled=false;return;}}
-const status=$('status').value;let scheduledAt=null;if(status==='scheduled'){if(!$('articleScheduleDate').value||!$('articleScheduleTime').value){msg('Escolha a data e a hora da publicação.');$('saveBtn').disabled=false;return;}scheduledAt=new Date($('articleScheduleDate').value+'T'+$('articleScheduleTime').value+':00+02:00').toISOString();if(new Date(scheduledAt)<=new Date()){msg('A data agendada deve estar no futuro.');$('saveBtn').disabled=false;return;}}const baseMarkdown=$('content').value.trim();const galleryMarkdown=processedArticleGallery.length?'\n\n'+processedArticleGallery.map((item,index)=>'!['+String($('articleTitle').value.trim()||'Imagem do artigo').replace(/[\[\]]/g,'')+' — imagem '+(index+1)+']('+item.url+')').join('\n\n'):'';const payload={title:$('articleTitle').value.trim(),slug:$('slug').value.trim()||slugify($('articleTitle').value),category:$('category').value.trim()||'Geral',summary:$('summary').value.trim(),content_markdown:baseMarkdown+galleryMarkdown,cover_image_url:cover,source_name:$('source').value.trim()||'IDS SERVICE',source_url:$('sourceUrl').value.trim()||null,status,is_internal:$('internal').value==='true',scheduled_at:scheduledAt,published_at:status==='published'?new Date().toISOString():null};
+const status=$('status').value;let scheduledAt=null;if(status==='scheduled'){if(!$('articleScheduleDate').value||!$('articleScheduleTime').value){msg('Escolha a data e a hora da publicação.');$('saveBtn').disabled=false;return;}scheduledAt=new Date($('articleScheduleDate').value+'T'+$('articleScheduleTime').value+':00+02:00').toISOString();if(new Date(scheduledAt)<=new Date()){msg('A data agendada deve estar no futuro.');$('saveBtn').disabled=false;return;}}const baseMarkdown=$('content').value.trim();const missingGalleryImages=processedArticleGallery.filter(item=>item.url&&!baseMarkdown.includes(item.url));const galleryMarkdown=missingGalleryImages.length?'\n\n'+missingGalleryImages.map((item,index)=>'!['+String($('articleTitle').value.trim()||'Imagem do artigo').replace(/[\[\]]/g,'')+' — imagem '+(index+1)+']('+item.url+')').join('\n\n'):'';const payload={title:$('articleTitle').value.trim(),slug:$('slug').value.trim()||slugify($('articleTitle').value),category:$('category').value.trim()||'Geral',summary:$('summary').value.trim(),content_markdown:baseMarkdown+galleryMarkdown,cover_image_url:cover,source_name:$('source').value.trim()||'IDS SERVICE',source_url:$('sourceUrl').value.trim()||null,status,is_internal:$('internal').value==='true',scheduled_at:scheduledAt,published_at:status==='published'?new Date().toISOString():null};
 const id=$('id').value;let articleId=id;
 const result=id?await supabase.from('cms_articles').update(payload).eq('id',id):await supabase.from('cms_articles').insert(payload).select('id').single();
 if(result.error){msg(result.error.code==='23505'?'Este endereço (slug) já existe. Escolha outro.':'Não foi possível guardar: '+result.error.message);}
 else{
  articleId=id||result.data.id;
  const galleryResult=await saveArticleGallery(articleId);
- if(galleryResult.error){msg('Artigo guardado, mas houve um problema ao actualizar a galeria: '+galleryResult.error.message);}
- else msg('Conteúdo e galeria guardados com sucesso.');
- if(!id)articlePage=1;showView('articlesView','Artigos');reset();try{await load();}catch(refreshError){msg('Publicação guardada. A lista será actualizada ao reabrir Artigos.');}
+ if(galleryResult.error){msg('O artigo foi guardado, mas as fotos não foram associadas: '+galleryResult.error.message+'. O formulário foi mantido; corrija o problema e tente novamente.');$('saveBtn').disabled=false;return;}
+ msg('✓ Publicação e galeria guardadas. '+processedArticleGallery.length+' foto(s) associada(s).');
+ if(!id)articlePage=1;reset();showView('articlesView','Artigos');try{await load();await loadPublicBlogArticles();}catch(refreshError){msg('Publicação guardada. Reabra Artigos para actualizar a lista.');}
 }
 $('saveBtn').disabled=false;};
 
