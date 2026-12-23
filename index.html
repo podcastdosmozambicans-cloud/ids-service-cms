@@ -382,6 +382,43 @@ button:active{transform:translateY(1px)}
   #dashboard.active>#dashboardProfileCard{grid-template-columns:minmax(0,1fr)!important}
 }
 
+
+/* Correcção precisa: eliminar qualquer altura/margem extra antes do Perfil de acesso. */
+#dashboard.active{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  gap:12px!important;
+}
+#dashboard.active>.dashboard-module-row,
+#dashboard.active>.dashboard-insights-row,
+#dashboard.active>#dashboardProfileCard{
+  flex:0 0 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+#dashboard.active>.dashboard-insights-row{
+  align-self:stretch!important;
+  margin:0!important;
+  padding:0!important;
+  row-gap:0!important;
+}
+#dashboard.active>.dashboard-insights-row>.dashboard-metrics-card,
+#dashboard.active>.dashboard-insights-row>.dashboard-updates-card{
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+}
+#dashboard.active>#dashboardProfileCard{
+  align-self:stretch!important;
+  margin:0!important;
+  position:relative!important;
+  top:auto!important;
+  bottom:auto!important;
+}
+
 </style>
 </head>
 <body>
