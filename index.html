@@ -507,6 +507,13 @@ button:active{transform:translateY(1px)}
 #adminView .admin-profile-details strong{color:#252a32;font-size:12px;overflow-wrap:anywhere}
 @media(max-width:760px){#adminView .admin-grid{grid-template-columns:1fr}#adminView .admin-profile-main{gap:14px}#adminView .admin-profile-photo,#adminView .admin-profile-photo-fallback{width:96px;height:96px}}
 
+
+/* Administração: preservar posição e largura dos cartões superiores durante alterações de zoom. Em ecrãs estreitos, usar deslocamento horizontal em vez de reordenar os cartões. */
+#adminView{overflow-x:auto;}
+#adminView .admin-grid{grid-template-columns:repeat(2,460px)!important;width:max-content;max-width:none;gap:16px;}
+#adminView .admin-grid>.panel{width:460px;min-width:460px;}
+#adminView .team-member{grid-template-columns:minmax(0,1fr) 150px 130px!important;}
+#adminView .team-member [data-member-role]:disabled{opacity:1;background:#f1f3f5;color:#596273;cursor:not-allowed;}
 </style>
 </head>
 <body>
@@ -836,10 +843,11 @@ async function loadTeamMembers(){
  const target=$('teamMembers');target.textContent='A carregar membros…';
  const {data,error}=await supabase.from('cms_team_members').select('id,user_id,email,full_name,role,status,created_at').order('created_at');
  if(error){target.textContent='Não foi possível carregar membros: '+error.message;return;}
- target.innerHTML=(data||[]).map(member=>'<div class="team-member"><div><strong>'+esc(member.full_name||member.email)+'</strong><small>'+esc(member.email)+'</small><br><span class="team-status">'+(member.user_id?'Conta associada':'Convite pendente')+'</span></div><select data-member-role="'+member.id+'"><option value="admin" '+(member.role==='admin'?'selected':'')+'>Administrador</option><option value="editor" '+(member.role==='editor'?'selected':'')+'>Editor</option><option value="manager" '+(member.role==='manager'?'selected':'')+'>Gestor</option></select><div><select data-member-status="'+member.id+'"><option value="active" '+(member.status==='active'?'selected':'')+'>Activo</option><option value="invited" '+(member.status==='invited'?'selected':'')+'>Convidado</option><option value="suspended" '+(member.status==='suspended'?'selected':'')+'>Suspenso</option></select><button type="button" class="secondary" data-save-member="'+member.id+'">Guardar</button></div></div>').join('')||'<p class="muted">Ainda não existem membros registados.</p>';
+ target.innerHTML=(data||[]).map(member=>{const isPrimaryAdmin=(member.email||'').toLowerCase()==='podcastdosmozambicans@gmail.com';return '<div class="team-member"><div><strong>'+esc(member.full_name||member.email)+'</strong><small>'+esc(member.email)+'</small><br><span class="team-status">'+(member.user_id?'Conta associada':'Convite pendente')+(isPrimaryAdmin?' · Administrador principal':'')+'</span></div><select data-member-role="'+member.id+'" '+(isPrimaryAdmin?'disabled title="A categoria do Administrador principal está protegida"':'')+'><option value="admin" '+(member.role==='admin'?'selected':'')+'>Administrador</option><option value="editor" '+(member.role==='editor'?'selected':'')+'>Editor</option><option value="manager" '+(member.role==='manager'?'selected':'')+'>Gestor</option></select><div><select data-member-status="'+member.id+'"><option value="active" '+(member.status==='active'?'selected':'')+'>Activo</option><option value="invited" '+(member.status==='invited'?'selected':'')+'>Convidado</option><option value="suspended" '+(member.status==='suspended'?'selected':'')+'>Suspenso</option></select><button type="button" class="secondary" data-save-member="'+member.id+'">Guardar</button></div></div>';}).join('')||'<p class="muted">Ainda não existem membros registados.</p>';
  target.querySelectorAll('[data-save-member]').forEach(button=>button.onclick=async()=>{
-  const id=button.dataset.saveMember;const role=target.querySelector('[data-member-role="'+id+'"]').value;const status=target.querySelector('[data-member-status="'+id+'"]').value;
-  button.disabled=true;const {error}=await supabase.from('cms_team_members').update({role,status,updated_at:new Date().toISOString()}).eq('id',id);
+  const id=button.dataset.saveMember;const roleSelect=target.querySelector('[data-member-role="'+id+'"]');const status=target.querySelector('[data-member-status="'+id+'"]').value;
+  const isPrimaryAdmin=roleSelect.disabled;const payload=isPrimaryAdmin?{status,updated_at:new Date().toISOString()}:{role:roleSelect.value,status,updated_at:new Date().toISOString()};
+  button.disabled=true;const {error}=await supabase.from('cms_team_members').update(payload).eq('id',id);
   msg(error?'Não foi possível actualizar o membro: '+error.message:'Permissões do membro actualizadas.');button.disabled=false;await loadTeamMembers();
  });
 }
