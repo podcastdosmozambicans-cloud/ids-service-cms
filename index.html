@@ -295,58 +295,7 @@ button:active{transform:translateY(1px)}
 @media(max-width:760px){.dashboard-metrics-card{width:100%;margin-top:12px;padding:16px}.dashboard-metrics-grid{gap:7px}.dashboard-metric{padding:10px}.dashboard-metric strong{font-size:19px}.dashboard-metric span{font-size:10px}.visitor-growth-chart{min-height:150px}}
 @media(max-width:390px){.dashboard-metrics-grid{grid-template-columns:1fr}.dashboard-metric{display:flex;align-items:center;justify-content:space-between;gap:12px}.dashboard-metric span{margin:0;text-align:right}}
 
-/* Correcção estrutural final do Painel: três filas directas e independentes. */
-#dashboard.active{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  grid-auto-flow:row;
-  align-items:start;
-  gap:0;
-}
-#dashboard.active>.dashboard-module-row{
-  grid-column:1/-1;
-  grid-row:1;
-  order:initial;
-  width:100%;
-  min-width:0;
-}
-#dashboard.active>.dashboard-insights-row{
-  grid-column:1/-1;
-  grid-row:2;
-  order:initial;
-  display:grid;
-  grid-template-columns:minmax(0,3fr) minmax(0,2fr);
-  align-items:stretch;
-  width:100%;
-  min-width:0;
-  margin-top:16px;
-}
-#dashboard.active>#dashboardProfileCard{
-  grid-column:1/-1;
-  grid-row:3;
-  order:initial;
-  position:relative!important;
-  inset:auto!important;
-  float:none!important;
-  clear:both;
-  display:grid;
-  width:100%;
-  min-width:0;
-  margin:16px 0 0!important;
-  transform:none!important;
-  align-self:stretch;
-}
-@media(max-width:760px){
-  #dashboard.active>.dashboard-insights-row{
-    grid-template-columns:minmax(0,1fr);
-  }
-  #dashboard.active>#dashboardProfileCard{
-    grid-template-columns:minmax(0,1fr);
-  }
-}
-
-
-/* Ajuste final: no Painel, a única área livre fica depois do Perfil de acesso. */
+/* Estrutura única e definitiva da página Painel. */
 #dashboard.active{
   display:flex!important;
   flex-direction:column!important;
@@ -355,70 +304,61 @@ button:active{transform:translateY(1px)}
   gap:16px!important;
   min-height:calc(100vh - 180px)!important;
   height:auto!important;
-  grid-template-columns:none!important;
-  grid-template-rows:none!important;
-  grid-auto-rows:auto!important;
 }
-#dashboard.active>.dashboard-module-row,
-#dashboard.active>.dashboard-insights-row,
-#dashboard.active>#dashboardProfileCard{
-  position:relative!important;
-  inset:auto!important;
-  float:none!important;
-  order:initial!important;
-  grid-column:auto!important;
-  grid-row:auto!important;
-  align-self:stretch!important;
+#dashboard.active>.dashboard-module-row{
+  order:1!important;
   flex:0 0 auto!important;
   width:100%!important;
+  min-width:0!important;
   margin:0!important;
-  transform:none!important;
-}
-#dashboard.active>.dashboard-module-row{order:1!important}
-#dashboard.active>.dashboard-insights-row{order:2!important;margin-top:0!important}
-#dashboard.active>#dashboardProfileCard{order:3!important;margin-top:0!important}
-@media(max-width:760px){
-  #dashboard.active>.dashboard-insights-row{grid-template-columns:minmax(0,1fr)!important}
-  #dashboard.active>#dashboardProfileCard{grid-template-columns:minmax(0,1fr)!important}
-}
-
-
-/* Correcção precisa: eliminar qualquer altura/margem extra antes do Perfil de acesso. */
-#dashboard.active{
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:flex-start!important;
-  align-items:stretch!important;
-  gap:12px!important;
-}
-#dashboard.active>.dashboard-module-row,
-#dashboard.active>.dashboard-insights-row,
-#dashboard.active>#dashboardProfileCard{
-  flex:0 0 auto!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
 }
 #dashboard.active>.dashboard-insights-row{
-  align-self:stretch!important;
+  order:2!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important;
+  align-items:stretch!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
   margin:0!important;
   padding:0!important;
-  row-gap:0!important;
 }
 #dashboard.active>.dashboard-insights-row>.dashboard-metrics-card,
 #dashboard.active>.dashboard-insights-row>.dashboard-updates-card{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  min-width:0!important;
   height:auto!important;
   min-height:0!important;
   margin:0!important;
 }
 #dashboard.active>#dashboardProfileCard{
-  align-self:stretch!important;
-  margin:0!important;
+  order:3!important;
   position:relative!important;
-  top:auto!important;
-  bottom:auto!important;
+  inset:auto!important;
+  float:none!important;
+  clear:none!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-self:stretch!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  transform:none!important;
 }
-
+@media(max-width:760px){
+  #dashboard.active>.dashboard-insights-row{
+    grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important;
+    gap:10px!important;
+  }
+  #dashboard.active>#dashboardProfileCard{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -473,9 +413,8 @@ button:active{transform:translateY(1px)}
 </div>
 <div class="dashboard-updates-list" id="dashboardUpdatesList"><div class="dashboard-updates-empty">A carregar actualizações…</div></div>
 <p class="dashboard-updates-status" id="dashboardUpdatesStatus" role="status">A consultar artigos, portfólio e vendas.</p>
-
-</div>
 </section>
+</div>
 <section class="dashboard-profile-card" id="dashboardProfileCard" aria-label="Perfil do utilizador autenticado"><div class="dashboard-profile-main"><div class="dashboard-profile-eyebrow">Perfil de acesso · IDS SERVICE</div><h2 class="dashboard-profile-name" id="dashboardProfileName">A carregar perfil…</h2><div class="dashboard-profile-data"><div class="dashboard-profile-field"><span>Categoria no sistema</span><strong id="dashboardProfileRole">—</strong></div><div class="dashboard-profile-field"><span>Contacto</span><strong id="dashboardProfilePhone">—</strong></div><div class="dashboard-profile-field"><span>Localização</span><strong id="dashboardProfileLocation">—</strong></div><div class="dashboard-profile-field"><span>Conta</span><strong id="dashboardProfileEmail">—</strong></div></div></div><div class="dashboard-profile-qr" id="dashboardProfileQr"><div class="qr-placeholder">QR WhatsApp<br>sem contacto</div><span>WhatsApp</span></div></section>
 </section>
 <section id="articlesView" class="section-view"><div class="article-list" id="articles"></div><div class="article-pagination"><span class="article-page-label" id="articlePageLabel">A carregar…</span><div class="actions"><button type="button" class="secondary" id="articlesPrev">Anterior</button><button type="button" class="secondary" id="articlesNext">Seguinte</button></div></div></section>
