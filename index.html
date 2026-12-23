@@ -359,6 +359,53 @@ button:active{transform:translateY(1px)}
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+/* Categories page — modern editorial workspace */
+#categoriesView{padding-bottom:28px}
+#categoriesView .categories-hero{min-height:214px;margin:0 0 22px;padding:34px 38px;border:1px solid #252932;border-radius:22px;background:radial-gradient(circle at 82% 18%,rgba(244,196,0,.18),transparent 25%),linear-gradient(118deg,#101216 0%,#1b1e25 58%,#292d35 100%);box-shadow:0 18px 38px rgba(18,22,30,.13)}
+#categoriesView .categories-hero:before{content:"";position:absolute;right:12%;bottom:-116px;width:240px;height:240px;border:1px solid rgba(244,196,0,.18);border-radius:50%;box-shadow:0 0 0 28px rgba(244,196,0,.035),0 0 0 58px rgba(244,196,0,.025)}
+#categoriesView .categories-hero:after{right:24%;top:34px;width:8px;height:8px;border:0;border-radius:50%;background:#f4c400;box-shadow:0 0 0 9px rgba(244,196,0,.12),0 0 0 18px rgba(244,196,0,.06)}
+#categoriesView .categories-hero-copy{max-width:620px}
+#categoriesView .categories-hero .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#f4c400;font-size:10px;font-weight:800;letter-spacing:.2em}
+#categoriesView .categories-hero .eyebrow:before{content:"";width:22px;height:2px;background:#f4c400}
+#categoriesView .categories-hero h2{margin:13px 0 9px;font-size:clamp(25px,3vw,34px);line-height:1.08;letter-spacing:-.045em}
+#categoriesView .categories-hero p{max-width:490px;color:#c3c7cf;font-size:13px;line-height:1.75}
+#categoriesView .categories-hero-mark{width:108px;height:108px;border:1px solid rgba(244,196,0,.55);border-radius:28px;background:linear-gradient(145deg,rgba(244,196,0,.16),rgba(244,196,0,.035));box-shadow:inset 0 0 28px rgba(244,196,0,.06);transform:rotate(3deg)}
+#categoriesView .categories-hero-mark span{font-size:29px;letter-spacing:.1em}
+#categoriesView .categories-hero-mark small{font-size:8px}
+#categoriesView .categories-toolbar{margin:0 0 16px;padding:0 1px;align-items:center}
+#categoriesView .categories-toolbar>div{gap:5px}
+#categoriesView .categories-toolbar strong{font-size:17px;font-weight:850;letter-spacing:-.025em}
+#categoriesView .categories-toolbar span{font-size:11px}
+#categoriesView .categories-toolbar button{min-height:42px;padding:0 18px;border:1px solid #e1b800;border-radius:10px;background:#f4c400;color:#17191e;font-size:12px;font-weight:850;box-shadow:0 7px 17px rgba(214,180,0,.2);transition:transform .18s ease,box-shadow .18s ease}
+#categoriesView .categories-toolbar button:hover{transform:translateY(-2px);box-shadow:0 11px 22px rgba(214,180,0,.26)}
+#categoriesView .category-admin-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:2px 0 24px}
+#categoriesView .category-admin-card{border:1px solid #e8ebef;border-radius:17px;box-shadow:0 5px 18px rgba(22,28,38,.045);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#categoriesView .category-admin-card:hover{transform:translateY(-5px);border-color:#e8d47b;box-shadow:0 16px 32px rgba(22,28,38,.1)}
+#categoriesView .category-card-cover{aspect-ratio:16/9;background:linear-gradient(135deg,#181b22,#303540)}
+#categoriesView .category-card-cover>img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#categoriesView .category-admin-card:hover .category-card-cover>img{transform:scale(1.06)}
+#categoriesView .category-card-cover:after{inset:48% 0 0;background:linear-gradient(180deg,transparent,rgba(8,10,14,.62))}
+#categoriesView .category-admin-placeholder{background:radial-gradient(circle at 78% 18%,#414653,#171a20 65%)}
+#categoriesView .category-admin-placeholder span{font-size:34px;letter-spacing:.16em}
+#categoriesView .category-admin-placeholder small{font-size:9px}
+#categoriesView .category-card-index{top:13px;left:14px;padding:6px 8px;border:1px solid #ffffff38;border-radius:7px;background:#10121680;backdrop-filter:blur(8px);font-size:9px}
+#categoriesView .category-card-count{right:12px;bottom:12px;padding:7px 10px;border:1px solid #ffffff55;border-radius:8px;background:rgba(15,18,23,.72);font-size:10px}
+#categoriesView .category-card-info{gap:7px;padding:16px 17px 18px}
+#categoriesView .category-card-info strong{font-size:14px;font-weight:800;letter-spacing:-.02em}
+#categoriesView .category-card-info>span{font-size:10px;line-height:1.5}
+#categoriesView .categories-empty{min-height:250px;border:1px dashed #d8dde5;border-radius:18px;background:linear-gradient(180deg,#fff,#fafbfc)}
+#categoriesView .categories-empty-icon{width:52px;height:52px;border:1px solid #f0df91;border-radius:16px;background:#fff8d9;font-size:25px}
+#categoriesView .categories-empty strong{font-size:15px}
+#categoriesView #categoryFormPanel{margin:0 0 20px;padding:22px;border:1px solid #e5e8ed;border-radius:17px;background:#fff;box-shadow:0 12px 30px rgba(18,24,34,.07)}
+#categoriesView #categoryFormPanel label{font-size:11px;font-weight:750;color:#303846}
+#categoriesView #categoryFormPanel input{min-height:42px;border-radius:9px}
+#categoriesView #categoryFormPanel .actions{margin-top:17px}
+#categoriesView #categoryFormPanel button{border-radius:9px}
+@media(max-width:900px){#categoriesView .category-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:600px){#categoriesView .categories-hero{min-height:190px;padding:25px 22px;border-radius:17px}#categoriesView .categories-hero h2{font-size:25px}#categoriesView .categories-hero p{font-size:11px}#categoriesView .categories-hero-mark{width:68px;height:68px;border-radius:19px}#categoriesView .categories-hero-mark span{font-size:20px}#categoriesView .categories-hero-mark small{font-size:6px}#categoriesView .categories-toolbar{align-items:flex-start}#categoriesView .categories-toolbar strong{font-size:15px}#categoriesView .categories-toolbar button{min-height:39px;padding:0 12px;font-size:11px}#categoriesView .category-admin-grid{gap:10px}#categoriesView .category-card-info{padding:11px 12px 13px}#categoriesView .category-card-info strong{font-size:12px}#categoriesView .category-card-count{font-size:8px;padding:5px 7px}#categoriesView .category-card-index{top:8px;left:8px;padding:5px 6px;font-size:8px}}
+@media(max-width:380px){#categoriesView .categories-hero-mark{display:none}#categoriesView .category-admin-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
