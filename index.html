@@ -821,7 +821,7 @@ button:active{transform:translateY(1px)}
 #salesView .product-feature-toggle small{display:block;margin:5px 0 0 22px;color:#87909d;font-size:9px}
 #salesView .product-form-actions{margin-top:20px}
 @media(max-width:900px){#salesView .products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#salesView .featured-products-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#salesView .sales-hero{min-height:0;padding:25px 22px;border-radius:15px}#salesView .sales-hero-mark{width:67px;height:67px;border-radius:18px}#salesView .sales-hero-mark strong{font-size:19px}#salesView .sales-hero-mark small{font-size:6px}#salesView .sales-toolbar{align-items:flex-start;flex-direction:column}#salesView .sales-toolbar button{width:100%}#salesView .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#salesView .product-admin-info{padding:10px}#salesView .product-admin-info>strong{font-size:11px}#salesView .product-card-actions button{flex:1;padding:8px 5px}#salesView .featured-products-section{padding:17px 13px}#salesView .featured-heading{align-items:flex-start;flex-direction:column}#salesView .featured-products-row{grid-template-columns:1fr}#salesView .product-editor-panel{padding:20px 15px}#salesView .product-editor-heading{flex-direction:column}#salesView .product-back-button{align-self:flex-start}}
+@media(max-width:600px){#salesView .sales-hero{min-height:0;padding:25px 22px;border-radius:15px}#salesView .sales-hero-mark{width:67px;height:67px;border-radius:18px}#salesView .sales-hero-mark strong{font-size:19px}#salesView .sales-hero-mark small{font-size:6px}#salesView .sales-toolbar{align-items:flex-start;flex-direction:column}#salesView .sales-toolbar button{width:100%}#salesView .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#salesView .product-admin-info{padding:10px}#salesView .product-admin-info>strong{font-size:11px}#salesView .product-card-actions button{flex:1;padding:8px 5px}#salesView .featured-products-section{padding:17px 13px}#salesView .featured-heading{align-items:flex-start;flex-direction:column}#salesView .featured-products-row{display:flex;overflow-x:auto;gap:10px;padding-bottom:5px;scroll-snap-type:x mandatory}#salesView .featured-product-card{flex:0 0 230px;scroll-snap-align:start}#salesView .product-editor-panel{padding:20px 15px}#salesView .product-editor-heading{flex-direction:column}#salesView .product-back-button{align-self:flex-start}}
 
 </style>
 </head>
@@ -986,7 +986,7 @@ const SUPABASE_URL='https://kfldiswlmpfdemjvjivi.supabase.co';
 const SUPABASE_KEY='sb_publishable_bJ24VT71Vhs9Irw9lX3S9g_un-JrxOF';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id), msg=t=>$('message').textContent=t;
-let cachedArticles=[],cachedBlogArticles=[],cachedCategories=[],cachedMedia=[],cachedWorks=[],cachedWorkCategories=[],cachedWorkGallery=[];
+let cachedArticles=[],cachedBlogArticles=[],cachedCategories=[],cachedMedia=[],cachedWorks=[],cachedProducts=[],cachedWorkCategories=[],cachedWorkGallery=[];
 let currentSessionEmail='';let currentRole='';let currentUserId='';
 
 const articleForm=document.querySelector('#editorView form#contentEditorForm');
