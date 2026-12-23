@@ -345,6 +345,43 @@ button:active{transform:translateY(1px)}
   }
 }
 
+
+/* Ajuste final: no Painel, a única área livre fica depois do Perfil de acesso. */
+#dashboard.active{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:16px!important;
+  min-height:calc(100vh - 180px)!important;
+  height:auto!important;
+  grid-template-columns:none!important;
+  grid-template-rows:none!important;
+  grid-auto-rows:auto!important;
+}
+#dashboard.active>.dashboard-module-row,
+#dashboard.active>.dashboard-insights-row,
+#dashboard.active>#dashboardProfileCard{
+  position:relative!important;
+  inset:auto!important;
+  float:none!important;
+  order:initial!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  align-self:stretch!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  margin:0!important;
+  transform:none!important;
+}
+#dashboard.active>.dashboard-module-row{order:1!important}
+#dashboard.active>.dashboard-insights-row{order:2!important;margin-top:0!important}
+#dashboard.active>#dashboardProfileCard{order:3!important;margin-top:0!important}
+@media(max-width:760px){
+  #dashboard.active>.dashboard-insights-row{grid-template-columns:minmax(0,1fr)!important}
+  #dashboard.active>#dashboardProfileCard{grid-template-columns:minmax(0,1fr)!important}
+}
+
 </style>
 </head>
 <body>
