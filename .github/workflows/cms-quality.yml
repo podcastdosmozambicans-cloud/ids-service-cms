@@ -35,6 +35,8 @@ jobs:
             ['Portuguese document language', /<html[^>]*lang=["']pt["']/i.test(html)],
             ['Supabase client integration', /createClient\s*\(/.test(html)],
             ['CMS authentication flow', /supabase\.auth\.(getSession|onAuthStateChange)/.test(html)],
+            ['Ten-minute inactivity timeout', /CMS_IDLE_LIMIT=10\\*60\\*1000/.test(html)],
+            ['Background-tab session expiry check', /visibilitychange/.test(html) && /pageshow/.test(html)],
             ['Article editor', /id=["']contentEditorForm["']/.test(html)],
             ['Portfolio editor', /id=["']workEditorForm["']/.test(html)],
             ['Media memory picker', /id=["']memoryPicker["']/.test(html)],
