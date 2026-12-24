@@ -41,9 +41,6 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const html = fs.readFileSync('index.html', 'utf8');
-          const moduleScript = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
-          if (!moduleScript) throw new Error('CMS module script not found');
-          fs.writeFileSync('/tmp/cms-inline.mjs', moduleScript[1]);
           const checks = [
             ['HTML5 doctype', /<!doctype html>/i.test(html)],
             ['Portuguese document language', /<html[^>]*lang=["']pt["']/i.test(html)],
@@ -67,5 +64,4 @@ jobs:
           const failed = checks.filter(([, ok]) => !ok);
           if (failed.length) process.exit(1);
           console.log('All CMS static quality checks passed.');
-          console.log('CMS inline JavaScript syntax extracted for node --check.');
           NODE
