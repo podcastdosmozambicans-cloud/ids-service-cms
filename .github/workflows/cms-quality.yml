@@ -1,0 +1,50 @@
+name: CMS static quality checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/cms-quality.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/cms-quality.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cms-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate CMS HTML and critical safety invariants
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const html = fs.readFileSync('index.html', 'utf8');
+          const checks = [
+            ['HTML5 doctype', /<!doctype html>/i.test(html)],
+            ['Portuguese document language', /<html[^>]*lang=["']pt["']/i.test(html)],
+            ['Supabase client integration', /createClient\s*\(/.test(html)],
+            ['CMS authentication flow', /supabase\.auth\.(getSession|onAuthStateChange)/.test(html)],
+            ['Article editor', /id=["']articleForm["']/.test(html)],
+            ['Portfolio editor', /id=["']workEditorForm["']/.test(html)],
+            ['Media memory picker', /id=["']memoryPicker["']/.test(html)],
+            ['Closed HTML document', /<\/html>\s*$/i.test(html)],
+            ['No service-role or secret API key in public HTML', !/(service_role|sb_secret_[A-Za-z0-9_-]{12,})/i.test(html)]
+          ];
+          for (const [name, ok] of checks) {
+            console.log((ok ? 'PASS' : 'FAIL') + ' - ' + name);
+          }
+          const failed = checks.filter(([, ok]) => !ok);
+          if (failed.length) process.exit(1);
+          console.log('All CMS static quality checks passed.');
+          NODE
