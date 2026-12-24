@@ -986,7 +986,7 @@ button:active{transform:translateY(1px)}
  <section id="workCategoriesPanel" class="panel hidden portfolio-categories-panel"><div class="portfolio-form-heading"><div class="row"><div><span class="portfolio-section-label">ORGANIZAÇÃO</span><h2>Categorias do Portfólio</h2><p>Estas categorias são usadas para organizar os trabalhos no painel e no website.</p></div><button class="back-button" type="button" id="backFromWorkCategories">← Voltar ao Portfólio</button></div></div><div class="portfolio-category-admin-list" id="workCategoryList"></div><form id="workCategoryForm"><label for="workCategoryName">Nova categoria do Portfólio</label><div class="grid"><input id="workCategoryName" maxlength="60" required placeholder="Nome da categoria"><button id="saveWorkCategory" class="new-button">Adicionar categoria</button></div></form></section>
  <section id="portfolioSettingsPanel" class="panel hidden"><div class="row"><h2>Configuração da página do Portfólio</h2><button class="back-button" type="button" id="backFromPortfolioSettings">← Voltar ao Portfólio</button></div><form id="portfolioSettingsForm"><label for="portfolioHeading">Título principal do Portfólio</label><input id="portfolioHeading" maxlength="100" required><label for="portfolioDescription">Texto de apresentação</label><textarea id="portfolioDescription" rows="3" required maxlength="300"></textarea><div class="actions"><button id="savePortfolioSettings">Guardar apresentação</button></div></form></section>
 </section>
-<section id="historyView"><div><span class="eyebrow">IDS SERVICE · REGISTOS</span><h2>Histórico &amp; Actividade</h2><p class="muted">Acompanhe visitas ao website e alterações recentes no painel administrativo.</p></div><div class="history-filter"><label for="historyRange">Período</label><select id="historyRange"><option value="today">Hoje</option><option value="7" selected>Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="all">Todo o histórico</option></select><button type="button" class="secondary" id="historyRefresh">Actualizar</button></div></div><div class="history-stats"><article class="stat"><div class="stat-label">Visitas registadas</div><div class="stat-value" id="historyVisits">—</div><div class="stat-note">Dispositivos únicos por dia, conforme o registo actual</div></article><article class="stat"><div class="stat-label">Publicações</div><div class="stat-value" id="historyArticles">—</div><div class="stat-note">Artigos criados ou actualizados no período</div></article><article class="stat"><div class="stat-label">Trabalhos de portfólio</div><div class="stat-value" id="historyWorks">—</div><div class="stat-note">Projectos criados ou actualizados no período</div></article></div><section class="panel history-table-panel"><div class="row"><div><h2>Registos recentes</h2><p class="muted">Linha cronológica dos dados disponíveis no sistema.</p></div><span class="history-count" id="historyCount">A carregar…</span></div><div id="historyTimeline"><div class="article-empty">A carregar histórico…</div></div></section><p class="history-privacy muted">O histórico de visitas não guarda nomes, emails ou endereços IP dos visitantes. As actividades administrativas serão registadas a partir da activação deste módulo.</p></section>
+<section id="historyView" class="section-view"></section>
 </div></section>
 </section></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
@@ -1075,32 +1075,6 @@ function renderVisitorGrowth(rows,since){
  const area='24,118 '+polyline+' 536,118';
  target.innerHTML='<svg viewBox="0 0 560 158" role="img" aria-label="Visualizações por dia nos últimos sete dias"><defs><linearGradient id="visitorGrowthFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f4c400" stop-opacity=".28"/><stop offset="100%" stop-color="#f4c400" stop-opacity="0"/></linearGradient></defs><path d="M24 30H536 M24 74H536 M24 118H536" fill="none" stroke="#edf0f3" stroke-width="1"/><polygon points="'+area+'" fill="url(#visitorGrowthFill)"/><polyline points="'+polyline+'" fill="none" stroke="#d6aa00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+points.map((point,i)=>'<circle cx="'+point.x+'" cy="'+point.y+'" r="4" fill="#fff" stroke="#c49a00" stroke-width="2"><title>'+counts[i].label+': '+counts[i].value+' acessos</title></circle>').join('')+counts.map((day,i)=>'<text x="'+points[i].x+'" y="145" text-anchor="middle" fill="#89919d" font-size="10">'+esc(day.label)+'</text>').join('')+'</svg>';
 }
-
-async function loadHistory(){
- const range=$('historyRange')?.value||'7';const now=new Date();let since=null;if(range==='today'){since=new Date(now);since.setHours(0,0,0,0);}else if(range!=='all'){since=new Date(now.getTime()-Number(range)*86400000);}
- const filterRows=rows=>since?rows.filter(x=>new Date(x.created_at||x.updated_at||x.published_at)>=since):rows;
- $('historyTimeline').innerHTML='<div class="article-empty">A consultar registos…</div>';
- try{
-  const [vis,arts,works,logs]=await Promise.all([
-   supabase.from('cms_visitor_events').select('id,visitor_hash,page_path,visit_day,created_at').order('created_at',{ascending:false}).limit(1000),
-   supabase.from('cms_articles').select('id,title,status,created_at,updated_at,published_at').order('updated_at',{ascending:false}).limit(1000),
-   supabase.from('cms_works').select('id,title,status,created_at,updated_at,published_at').order('updated_at',{ascending:false}).limit(1000),
-   supabase.from('cms_activity_logs').select('id,event_type,summary,actor_email,target_type,created_at').order('created_at',{ascending:false}).limit(300)
-  ]);
-  for(const result of [vis,arts,works,logs])if(result.error)throw result.error;
-  const visits=filterRows(vis.data||[]),articles=filterRows(arts.data||[]),projects=filterRows(works.data||[]),activity=filterRows(logs.data||[]);
-  $('historyVisits').textContent=visits.length.toLocaleString('pt-MZ');$('historyArticles').textContent=articles.length.toLocaleString('pt-MZ');$('historyWorks').textContent=projects.length.toLocaleString('pt-MZ');
-  const entries=[];
-  visits.forEach(v=>entries.push({date:v.created_at||v.visit_day,type:'visit',title:'Visita ao website',detail:'Registo diário de visitante · '+(v.page_path||'/')}));
-  articles.forEach(a=>entries.push({date:a.updated_at||a.created_at,type:'article',title:'Artigo: '+a.title,detail:'Conteúdo '+a.status+' · registo editorial'}));
-  projects.forEach(w=>entries.push({date:w.updated_at||w.created_at,type:'work',title:'Portfólio: '+w.title,detail:'Trabalho '+w.status+' · projecto'}));
-  activity.forEach(a=>entries.push({date:a.created_at,type:'log',title:a.summary,detail:(a.actor_email?'Por '+a.actor_email+' · ':'')+(a.event_type||'Actividade')}));
-  entries.sort((a,b)=>new Date(b.date)-new Date(a.date));const shown=entries.slice(0,250);
-  $('historyCount').textContent=shown.length+' registo(s)';
-  $('historyTimeline').innerHTML=shown.length?shown.map(e=>'<div class="history-entry"><time class="history-time">'+esc(new Date(e.date).toLocaleString('pt-MZ',{dateStyle:'medium',timeStyle:'short'}))+'</time><span class="history-marker">'+(e.type==='visit'?'↗':e.type==='article'?'A':e.type==='work'?'P':'•')+'</span><div><strong>'+esc(e.title)+'</strong><small>'+esc(e.detail)+'</small></div></div>').join(''):'<div class="history-empty">Ainda não existem registos para este período. O histórico começará a crescer com as visitas e a actividade do CMS.</div>';
- }catch(error){const detail=error?.message||error?.details||error?.hint||String(error);$('historyTimeline').innerHTML='<div class="history-error"><strong>Falha ao carregar histórico.</strong><br>'+esc(detail)+'</div>';console.error('Histórico & Actividade:',error);msg('Erro ao carregar Histórico & Actividade: '+detail);}
-}
-$('historyRange')?.addEventListener('change',loadHistory);$('historyRefresh')?.addEventListener('click',loadHistory);
 
 async function loadVisitorStats(){
  const status=$('visitorStatsStatus');
