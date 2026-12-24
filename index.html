@@ -1197,14 +1197,16 @@ async function validateCoverUrl(){
  let parsed;try{parsed=new URL(url);}catch{coverImageStatus='error';renderCoverValidation('error','Introduza um link válido para uma imagem.');return false;}
  if(!['http:','https:'].includes(parsed.protocol)){coverImageStatus='error';renderCoverValidation('error','O link deve usar http:// ou https://.');return false;}
  coverImageStatus='loading';renderCoverValidation('loading');
- await new Promise(resolve=>requestAnimationFrame(resolve));
- const progressText=$('coverProgressText'),progressBar=$('coverProgressBar');if(progressText)progressText.textContent='15%';if(progressBar)progressBar.style.width='15%';
+ const progressText=$('coverProgressText'),progressBar=$('coverProgressBar');
+ const setStage=(pct,label)=>{if(token!==coverImageValidationToken)return;if(progressText)progressText.textContent=pct+'%';if(progressBar)progressBar.style.width=pct+'%';const status=$('coverValidation').querySelector('.cover-validation-status');if(status)status.textContent=label;};
+ setStage(20,'URL validado. A iniciar pedido de imagem…');
  return await new Promise(resolve=>{
-  const image=new Image();image.onload=()=>{if(token!==coverImageValidationToken){resolve(false);return;}coverImageStatus='success';renderCoverValidation('success','',url,image.naturalWidth,image.naturalHeight);resolve(true);};
-  image.onerror=()=>{if(token!==coverImageValidationToken){resolve(false);return;}coverImageStatus='error';renderCoverValidation('error','O endereço não devolveu uma imagem acessível. Confirme o link directo da foto.');resolve(false);};image.src=url;
+  const image=new Image();image.onload=async()=>{if(token!==coverImageValidationToken){resolve(false);return;}setStage(70,'Imagem recebida. A confirmar descodificação…');try{if(image.decode)await image.decode();}catch{}if(token!==coverImageValidationToken){resolve(false);return;}setStage(100,'Imagem reconhecida e descodificada.');coverImageStatus='success';renderCoverValidation('success','',url,image.naturalWidth,image.naturalHeight);resolve(true);};
+  image.onerror=()=>{if(token!==coverImageValidationToken){resolve(false);return;}coverImageStatus='error';renderCoverValidation('error','O endereço não devolveu uma imagem acessível. Confirme o link directo da foto.');resolve(false);};
+  image.src=url;
  });
 }
-$('cover').addEventListener('change',validateCoverUrl);
+$('cover').addEventListener('input',()=>{coverImageValidationToken++;coverImageStatus='empty';renderCoverValidation('empty');});$('cover').addEventListener('change',validateCoverUrl);
 $('cover').addEventListener('blur',()=>{if($('cover').value.trim()&&coverImageStatus!=='success')validateCoverUrl();});
 $('image').addEventListener('change',()=>{if($('image').files?.length){$('cover').value='';coverImageStatus='empty';renderCoverValidation('empty');}});
 $('recognizeGalleryUrls').addEventListener('click',async()=>{
@@ -1290,7 +1292,7 @@ async function openArticleForEdit(articleId){
  cachedArticles=[...cachedArticles.filter(article=>article.id!==data.id),data];
  edit(data);showView('editorView','Editar publicação');
 }
-function edit(a){processedArticleGallery=[];$('processGalleryImages').disabled=false;$('processGalleryImages').textContent='↑ Processar e carregar fotos';$('id').value=a.id;$('galleryImages').value='';loadArticleGallery(a.id);$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('summary').dataset.generated='false';updateSummaryCount();$('content').value=a.content_markdown;$('richEditor').innerHTML=markdownToRichHtml(a.content_markdown||'');$('cover').value=a.cover_image_url||'';$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleScheduleDate').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,10):'';$('articleScheduleTime').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(11,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
+function edit(a){processedArticleGallery=[];coverImageStatus='empty';renderCoverValidation('empty');$('processGalleryImages').disabled=false;$('processGalleryImages').textContent='↑ Processar e carregar fotos';$('id').value=a.id;$('galleryImages').value='';loadArticleGallery(a.id);$('articleTitle').value=a.title;$('slug').value=a.slug;$('category').value=a.category;$('summary').value=a.summary;$('summary').dataset.generated='false';updateSummaryCount();$('content').value=a.content_markdown;$('richEditor').innerHTML=markdownToRichHtml(a.content_markdown||'');$('cover').value=a.cover_image_url||'';if(a.cover_image_url)validateCoverUrl();$('source').value=a.source_name;$('sourceUrl').value=a.source_url||'';$('status').value=a.status;$('articleScheduleDate').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(0,10):'';$('articleScheduleTime').value=a.scheduled_at?new Date(new Date(a.scheduled_at).getTime()+120*60000).toISOString().slice(11,16):'';$('articleScheduleWrap').classList.toggle('hidden',a.status!=='scheduled');$('internal').value=String(a.is_internal);$('pageTitle').textContent='Editar publicação';window.scrollTo({top:0,behavior:'smooth'});}
 async function loadDashboardProfile(){
  const roleLabels={admin:"Administrador",editor:"Editor",manager:"Gestor"};
  const {data,error}=await supabase.from("cms_profiles").select("full_name,phone,location,avatar_url").eq("user_id",currentUserId).maybeSingle();
