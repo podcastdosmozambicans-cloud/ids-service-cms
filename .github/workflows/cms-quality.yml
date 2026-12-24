@@ -39,6 +39,10 @@ jobs:
             ['Portfolio editor', /id=["']workEditorForm["']/.test(html)],
             ['Media memory picker', /id=["']memoryPicker["']/.test(html)],
             ['Closed HTML document', /<\/html>\s*$/i.test(html)],
+            ['No hard-coded owner email in public CMS', !html.includes('podcastdosmozambicans@gmail.com')],
+            ['No third-party QR generation API', !html.includes('api.qrserver.com')],
+            ['No manual WhatsApp verification checkbox', !html.includes('inviteWhatsappConfirmed')],
+            ['Local QR generation is used', html.includes('renderLocalQr') && html.includes('qrcodejs/1.0.0')],
             ['No service-role or secret API key in public HTML', !/(service_role|sb_secret_[A-Za-z0-9_-]{12,})/i.test(html)]
           ];
           for (const [name, ok] of checks) {
