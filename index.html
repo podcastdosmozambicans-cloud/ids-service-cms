@@ -1099,7 +1099,7 @@ async function loadHistory(){
   entries.sort((a,b)=>new Date(b.date)-new Date(a.date));const shown=entries.slice(0,250);
   $('historyCount').textContent=shown.length+' registo(s)';
   $('historyTimeline').innerHTML=shown.length?shown.map(e=>'<div class="history-entry"><time class="history-time">'+esc(new Date(e.date).toLocaleString('pt-MZ',{dateStyle:'medium',timeStyle:'short'}))+'</time><span class="history-marker">'+(e.type==='visit'?'↗':e.type==='article'?'A':e.type==='work'?'P':'•')+'</span><div><strong>'+esc(e.title)+'</strong><small>'+esc(e.detail)+'</small></div></div>').join(''):'<div class="history-empty">Ainda não existem registos para este período. O histórico começará a crescer com as visitas e a actividade do CMS.</div>';
- }catch(error){$('historyTimeline').innerHTML='<div class="history-error">Não foi possível carregar o histórico: '+esc(error.message||String(error))+'</div>';msg('Erro ao carregar Histórico & Actividade.');}
+ }catch(error){const detail=error?.message||error?.details||error?.hint||String(error);$('historyTimeline').innerHTML='<div class="history-error"><strong>Falha ao carregar histórico.</strong><br>'+esc(detail)+'</div>';console.error('Histórico & Actividade:',error);msg('Erro ao carregar Histórico & Actividade: '+detail);}
 }
 $('historyRange')?.addEventListener('change',loadHistory);$('historyRefresh')?.addEventListener('click',loadHistory);
 
