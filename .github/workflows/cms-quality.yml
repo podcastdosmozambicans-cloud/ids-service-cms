@@ -30,9 +30,10 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const html = fs.readFileSync('index.html', 'utf8');
-          const match = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
-          if (!match) throw new Error('CMS module script not found');
-          fs.writeFileSync('/tmp/cms-inline.mjs', match[1]);
+          const start = html.indexOf('<script type="module">');
+          const end = html.indexOf('</script>', start);
+          if (start < 0 || end < 0) throw new Error('CMS module script not found');
+          fs.writeFileSync('/tmp/cms-inline.mjs', html.slice(start + '<script type="module">'.length, end));
           NODE
           node --check /tmp/cms-inline.mjs
       - name: Validate CMS HTML and critical safety invariants
