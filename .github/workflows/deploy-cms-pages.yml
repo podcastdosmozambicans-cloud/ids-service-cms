@@ -1,6 +1,11 @@
-name: Publish IDS SERVICE CMS to GitHub Pages
+name: Validate and publish IDS SERVICE CMS
 on:
   push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/deploy-cms-pages.yml"
+  pull_request:
     branches: [main]
     paths:
       - "index.html"
@@ -11,10 +16,58 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: "pages-cms"
+  group: "cms-validation-deploy"
   cancel-in-progress: true
 jobs:
+  validate:
+    name: Static quality and security checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check CMS JavaScript syntax
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const html = fs.readFileSync('index.html', 'utf8');
+          const start = html.indexOf('<script type="module">');
+          const end = html.indexOf('</script>', start);
+          if (start < 0 || end < 0) throw new Error('CMS module script not found');
+          fs.writeFileSync('/tmp/cms-inline.mjs', html.slice(start + '<script type="module">'.length, end));
+          NODE
+          node --check /tmp/cms-inline.mjs
+      - name: Validate CMS HTML and critical safety invariants
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const html = fs.readFileSync('index.html', 'utf8');
+          const checks = [
+            ['HTML5 doctype', /<!doctype html>/i.test(html)],
+            ['Portuguese document language', /<html[^>]*lang=["']pt["']/i.test(html)],
+            ['Supabase client integration', /createClient\s*\(/.test(html)],
+            ['CMS authentication flow', /supabase\.auth\.(getSession|onAuthStateChange)/.test(html)],
+            ['Ten-minute inactivity timeout', /CMS_IDLE_LIMIT=10\*60\*1000/.test(html)],
+            ['Background-tab session expiry check', /visibilitychange/.test(html) && /pageshow/.test(html)],
+            ['Article editor', /id=["']contentEditorForm["']/.test(html)],
+            ['Portfolio editor', /id=["']workEditorForm["']/.test(html)],
+            ['Media memory picker', /id=["']memoryPicker["']/.test(html)],
+            ['Closed HTML document', /<\/html>\s*$/i.test(html)],
+            ['No hard-coded owner email in public CMS', !html.includes('podcastdosmozambicans@gmail.com')],
+            ['No third-party QR generation API', !html.includes('api.qrserver.com')],
+            ['No manual WhatsApp verification checkbox', !html.includes('inviteWhatsappConfirmed')],
+            ['Local QR generation is used', html.includes('renderLocalQr') && html.includes('qrcodejs/1.0.0')],
+            ['No service-role or secret API key in public HTML', !/(service_role|sb_secret_[A-Za-z0-9_-]{12,})/i.test(html)]
+          ];
+          for (const [name, ok] of checks) console.log((ok ? 'PASS' : 'FAIL') + ' - ' + name);
+          const failed = checks.filter(([, ok]) => !ok);
+          if (failed.length) process.exit(1);
+          console.log('All CMS static quality checks passed.');
+          NODE
   deploy:
+    name: Publish to GitHub Pages
+    needs: validate
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
