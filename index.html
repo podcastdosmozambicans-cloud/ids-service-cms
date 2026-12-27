@@ -922,6 +922,12 @@ button:active{transform:translateY(1px)}
   <div id="productsGrid" class="products-grid"><div class="products-empty">A carregar catálogo…</div></div>
   <section class="featured-products-section"><div class="featured-heading"><div><span class="sales-section-kicker">SELECÇÃO ESPECIAL</span><h3>Mais vendidos ou em destaque</h3><p>Escolha até quatro produtos para esta faixa de destaque.</p></div><span class="featured-limit">ATÉ 4 PRODUTOS</span></div><div id="featuredProducts" class="featured-products-row"><div class="products-empty">A carregar destaques…</div></div></section>
  </div>
+ <section id="storeOrdersPanel" class="panel hidden" style="margin:18px 0">
+  <div class="row"><div><span class="sales-section-kicker">IDS SERVICE · OPERAÇÕES</span><h2>Encomendas e pagamentos</h2><p class="muted">Acompanhe pedidos e estado de pagamento registados na base de dados.</p></div><button type="button" class="secondary" id="refreshStoreOrders">Actualizar</button></div>
+  <div class="stats" style="margin:16px 0"><div class="stat"><span class="stat-label">Encomendas</span><div class="stat-value" id="storeOrderCount">—</div></div><div class="stat"><span class="stat-label">Pagamentos confirmados</span><div class="stat-value" id="storePaidTotal">0 MZN</div></div><div class="stat"><span class="stat-label">Pendentes</span><div class="stat-value" id="storePendingCount">—</div></div></div>
+  <div id="storeOrdersList" class="article-list"><div class="article-empty">A carregar encomendas…</div></div>
+  <p class="muted">Por segurança, esta área não confirma pagamentos PaySuite manualmente. O estado “Pago” deverá vir de confirmação verificada do provedor.</p>
+ </section>
  <section id="productEditorPanel" class="product-editor-panel hidden">
   <div class="product-editor-heading"><div><span class="sales-section-kicker">CATÁLOGO IDS SERVICE</span><h2 id="productFormTitle">Novo produto</h2><p>Preencha os dados e defina se o produto deve aparecer em destaque.</p></div><button type="button" class="product-back-button" id="backFromProduct">← Voltar</button></div>
   <form id="productForm"><input type="hidden" id="productId">
@@ -1400,6 +1406,15 @@ $('inviteForm').onsubmit=async e=>{
  }catch(error){progress(0,'Envio não concluído');msg('ENVIO NÃO CONCLUÍDO\nMotivo: '+(error.message||'Erro desconhecido.')+'\nVerifique os dados e as permissões e tente novamente.');}
  finally{if(timer)clearInterval(timer);button.disabled=false;if(bar.style.width!=='100%')bar.style.width='0%';setTimeout(()=>{wrap.classList.add('hidden');bar.style.width='0%';value.textContent='0%';},5500);}
 };
+async function loadStoreOrders(){
+ const root=$('storeOrdersList');if(!root)return;root.innerHTML='<div class="article-empty">A consultar encomendas…</div>';
+ const {data:orders,error}=await supabase.from('cms_orders').select('id,order_number,customer_name,customer_email,customer_phone,total_amount,currency,order_status,payment_status,created_at').order('created_at',{ascending:false}).limit(200);
+ if(error){root.innerHTML='<div class="article-empty">Não foi possível carregar encomendas: '+esc(error.message)+'</div>';return;}
+ const rows=orders||[];const paid=rows.filter(o=>o.payment_status==='paid');const pending=rows.filter(o=>o.payment_status==='pending');
+ $('storeOrderCount').textContent=rows.length.toLocaleString('pt-MZ');$('storePendingCount').textContent=pending.length.toLocaleString('pt-MZ');$('storePaidTotal').textContent=paid.reduce((n,o)=>n+Number(o.total_amount||0),0).toLocaleString('pt-MZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' MZN';
+ root.innerHTML=rows.length?rows.map(o=>'<article class="article"><div class="row"><div><strong>'+esc(o.order_number||o.id)+'</strong><div class="muted">'+esc(o.customer_name||'Cliente')+' · '+esc(o.customer_email||o.customer_phone||'Sem contacto')+'</div><div class="muted">'+new Date(o.created_at).toLocaleString('pt-MZ')+'</div></div><div style="text-align:right"><strong>'+Number(o.total_amount||0).toLocaleString('pt-MZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+esc(o.currency||'MZN')+'</strong><div class="muted">Pedido: '+esc(o.order_status||'novo')+' · Pagamento: '+esc(o.payment_status||'pending')+'</div></div></div></article>').join(''):'<div class="article-empty">Ainda não existem encomendas. Esta lista será preenchida quando a loja pública estiver ligada ao sistema de pedidos.</div>';
+}
+$('refreshStoreOrders')?.addEventListener('click',loadStoreOrders);
 async function loadProducts(){
  const {data,error}=await supabase.from('cms_products').select('*').order('created_at',{ascending:false});
  const grid=$('productsGrid'),featured=$('featuredProducts');
@@ -1486,6 +1501,7 @@ else if(id==='categoriesView') actions.innerHTML='';
 else if(id==='worksView') actions.innerHTML='';
 else actions.innerHTML='';
 if(id==='dashboard'){loadVisitorStats();loadDashboardUpdates();}
+ if(id==='salesView')loadStoreOrders();
  if(id==='articlesView')loadPublicBlogArticles();
 if(id==='categoriesView') loadCategories();
 if(id==='mediaView') loadMedia();
