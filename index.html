@@ -1525,23 +1525,27 @@ async function loadProducts(){
  grid.querySelectorAll('[data-delete-product]').forEach(b=>b.onclick=async()=>{const p=cachedProducts.find(x=>x.id===b.dataset.deleteProduct);if(!p||!confirm('Eliminar definitivamente “'+p.title+'”?'))return;const {error}=await supabase.from('cms_products').delete().eq('id',p.id);msg(error?'Não foi possível eliminar: '+error.message:'Produto eliminado.');await loadProducts();});
 }
 function openProductEditor(p=null){
- $('productsListPanel').classList.add('hidden');$('productEditorPanel').classList.remove('hidden');
- $('productFormTitle').textContent=p?'Editar produto':'Novo produto';$('saveProduct').textContent=p?'Guardar alterações':'Guardar produto';$('pageTitle').textContent=p?'Editar produto':'Novo produto';$('pageActions').innerHTML='';$('productTitle').focus();window.scrollTo({top:0,behavior:'smooth'});
+  $('productsListPanel').classList.add('hidden');$('productEditorPanel').classList.remove('hidden');
+  $('productId').value=p?.id||'';$('productTitle').value=p?.title||'';$('productSlug').value=p?.slug||'';$('productPrice').value=p?.price??0;$('productSku').value=p?.sku||'';$('productStock').value=p?.stock_quantity??0;$('productCategory').value=p?.category_id||'';$('productDescription').value=p?.description||'';$('productImageUrl').value=p?.image_url||'';$('productImageFile').value='';$('productUrl').value=p?.product_url||'';$('productStatus').value=p?.status||'active';$('productFeatured').checked=Boolean(p?.is_featured);
+  $('productFormTitle').textContent=p?'Editar produto':'Novo produto';$('saveProduct').textContent=p?'Guardar alterações':'Guardar produto';$('pageTitle').textContent=p?'Editar produto':'Novo produto';$('pageActions').innerHTML='';$('productTitle').focus();window.scrollTo({top:0,behavior:'smooth'});
 }
+function closeProductEditor(){ $('productEditorPanel').classList.add('hidden');$('productsListPanel').classList.remove('hidden');$('productForm').reset();$('productId').value='';$('productPrice').value='0';$('productFormTitle').textContent='Novo produto';$('pageTitle').textContent='Vendas';window.scrollTo({top:0,behavior:'smooth'}); }
 $('newProduct').onclick=()=>openProductEditor();
 $('backFromProduct').onclick=closeProductEditor;$('cancelProduct').onclick=closeProductEditor;
 $('productTitle').addEventListener('input',()=>{if(!$('productSlug').dataset.manual)$('productSlug').value=slugify($('productTitle').value);});
 $('productSlug').addEventListener('input',()=>{$('productSlug').dataset.manual='1';});
 $('productForm').onsubmit=async e=>{
- e.preventDefault();$('saveProduct').disabled=true;msg('A guardar produto…');
- let image=$('productImageUrl').value.trim()||null;const file=$('productImageFile').files?.[0];
- if(image&&!/^https:\/\//i.test(image)){msg('O link da imagem deve começar por https://');$('saveProduct').disabled=false;return;}
- if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('A imagem deve ser JPG, PNG, WEBP ou GIF até 5 MB.');$('saveProduct').disabled=false;return;}try{image=await saveMediaFile(file);}catch(err){msg('Não foi possível carregar a imagem: '+err.message);$('saveProduct').disabled=false;return;}}
- const featured=$('productFeatured').checked;const id=$('productId').value;
- if(featured){const count=cachedProducts.filter(p=>p.is_featured&&p.status==='active'&&p.id!==id).length;if(count>=4){msg('Já existem quatro produtos activos em destaque. Retire o destaque de outro produto primeiro.');$('saveProduct').disabled=false;return;}}
- const result=id?await supabase.from('cms_products').update(payload).eq('id',id):await supabase.from('cms_products').insert({...payload,created_by:currentUserId});
- if(result.error)msg(result.error.code==='23505'?'Este endereço já está em uso. Escolha outro.':'Não foi possível guardar: '+result.error.message);
- $('saveProduct').disabled=false;
+  e.preventDefault();$('saveProduct').disabled=true;msg('A guardar produto…');
+  let image=$('productImageUrl').value.trim()||null;const file=$('productImageFile').files?.[0];
+  if(image&&!/^https:\/\//i.test(image)){msg('O link da imagem deve começar por https://');$('saveProduct').disabled=false;return;}
+  if(file){if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){msg('A imagem deve ser JPG, PNG, WEBP ou GIF até 5 MB.');$('saveProduct').disabled=false;return;}try{image=await saveMediaFile(file);}catch(err){msg('Não foi possível carregar a imagem: '+err.message);$('saveProduct').disabled=false;return;}}
+  const featured=$('productFeatured').checked;const id=$('productId').value;
+  if(featured){const count=cachedProducts.filter(p=>p.is_featured&&p.status==='active'&&p.id!==id).length;if(count>=4){msg('Já existem quatro produtos activos em destaque. Retire o destaque de outro produto primeiro.');$('saveProduct').disabled=false;return;}}
+  const payload={title:$('productTitle').value.trim(),slug:$('productSlug').value.trim()||slugify($('productTitle').value),price:Number($('productPrice').value),sku:$('productSku').value.trim()||null,category_id:$('productCategory').value||null,stock_quantity:Number($('productStock').value),description:$('productDescription').value.trim(),image_url:image,product_url:$('productUrl').value.trim()||null,status:$('productStatus').value,is_featured:featured,updated_at:new Date().toISOString()};
+  const result=id?await supabase.from('cms_products').update(payload).eq('id',id):await supabase.from('cms_products').insert({...payload,created_by:currentUserId});
+  if(result.error)msg(result.error.code==='23505'?'Este endereço já está em uso. Escolha outro.':'Não foi possível guardar: '+result.error.message);
+  else{msg(id?'Produto actualizado com sucesso.':'Produto criado com sucesso.');closeProductEditor();await loadProducts();}
+  $('saveProduct').disabled=false;
 };
 async function removeArticle(a){if(!a||!confirm('Eliminar definitivamente “'+a.title+'”?'))return;const {error}=await supabase.from('cms_articles').delete().eq('id',a.id);if(error)msg('Erro: '+error.message);else{msg('Conteúdo eliminado.');await load();}}
 async function showSession(session){
