@@ -1496,7 +1496,7 @@ document.querySelectorAll('[data-sales-tab]').forEach(tab=>tab.addEventListener(
  ['productsListPanel','storeOrdersPanel','storeSettingsPanel'].forEach(id=>$(id)?.classList.toggle('hidden',id!==target));
  document.querySelectorAll('[data-sales-tab]').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active));});
  if(target==='storeOrdersPanel')loadStoreOrders();
- if(target==='storeSettingsPanel')loadStoreSettings();
+ if(target==='storeSettingsPanel'&&currentRole==='admin')loadStoreSettings();
  if(target==='productsListPanel'){loadProducts();}
 }));
 
@@ -1581,6 +1581,8 @@ function roleAllows(view){
 }
 function showView(id,title){
  if(!roleAllows(id)){id=currentRole==='manager'?'salesView':'dashboard';title=id==='salesView'?'Vendas':'Painel';}
+ const storeSettingsTab=document.querySelector('[data-sales-tab="storeSettingsPanel"]');
+ if(storeSettingsTab)storeSettingsTab.classList.toggle('hidden',currentRole!=='admin');
 if(['dashboard','articlesView','categoriesView','mediaView','salesView','worksView','historyView','teamView','profileView','visitsView'].includes(id)){
  sessionStorage.setItem('idsCmsCurrentView',id);
  sessionStorage.setItem('idsCmsCurrentViewTitle',title||'Painel');
@@ -1595,7 +1597,7 @@ else if(id==='categoriesView') actions.innerHTML='';
 else if(id==='worksView') actions.innerHTML='';
 else actions.innerHTML='';
 if(id==='dashboard'){loadVisitorStats();loadDashboardUpdates();}
- if(id==='salesView'){loadStoreSettings();loadStoreOrders();}
+ if(id==='salesView'){if(currentRole==='admin')loadStoreSettings();loadStoreOrders();}
  if(id==='articlesView')loadPublicBlogArticles();
 if(id==='categoriesView') loadCategories();
 if(id==='mediaView') loadMedia();
