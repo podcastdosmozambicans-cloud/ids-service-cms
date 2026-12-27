@@ -954,7 +954,7 @@ button:active{transform:translateY(1px)}
   <section class="featured-products-section"><div class="featured-heading"><div><span class="sales-section-kicker">SELECÇÃO ESPECIAL</span><h3>Produtos mais vistos</h3><p>Actualizado automaticamente com visualizações únicas por dispositivo e dia.</p></div><span class="featured-limit">TOP 5</span></div><div id="featuredProducts" class="featured-products-row"><div class="products-empty">A carregar destaques…</div></div></section>
  </div>
  <section id="storeSettingsPanel" class="panel hidden" style="margin:18px 0">
-  <div><span class="sales-section-kicker">IDS SERVICE · CONFIGURAÇÃO</span><h2>Configurações da loja</h2><p class="muted">Prepare regras comerciais e o provedor. A loja pública permanece desligada até à integração e validação final.</p></div>
+  <div><span class="sales-section-kicker">IDS SERVICE · CONFIGURAÇÃO</span><h2>Configurações da loja</h2><p class="muted">Prepare regras comerciais e o provedor. Os pedidos do site entram no cPanel; o checkout e os pagamentos online permanecem desligados até à validação final do PaySuite.</p></div>
   <form id="storeSettingsForm">
    <label for="storeName">Nome da loja</label><input id="storeName" maxlength="120" required value="IDS SERVICE">
    <div class="grid"><div><label for="storeCurrency">Moeda</label><select id="storeCurrency"><option value="MZN">Metical (MZN)</option></select></div><div><label for="storeProvider">Provedor de pagamento</label><select id="storeProvider"><option value="manual">Manual / por confirmar</option><option value="paysuite">PaySuite Moçambique (integração em preparação)</option></select></div></div>
@@ -964,7 +964,7 @@ button:active{transform:translateY(1px)}
     <label><input type="checkbox" class="storeMethod" value="cards"> Visa / Mastercard</label>
    </div>
    <div class="grid"><div><label for="storeFeePercent">Taxa estimada (%)</label><input id="storeFeePercent" type="number" min="0" max="100" step="0.01" value="0"></div><div><label for="storeFeeFixed">Taxa fixa estimada (MZN)</label><input id="storeFeeFixed" type="number" min="0" step="0.01" value="0"></div></div>
-   <label style="display:flex;gap:10px;align-items:center"><input id="storeSalesEnabled" type="checkbox" style="width:auto"> Activar vendas na loja pública</label>
+   <label style="display:flex;gap:10px;align-items:center"><input id="storeSalesEnabled" type="checkbox" style="width:auto"> Activar checkout e pagamentos online</label>
    <p class="muted">PaySuite informa que não dispõe de sandbox neste momento: ao activar a conta, os pagamentos são reais. Não activaremos cobranças reais nesta fase. <a href="https://paysuite.tech/docs/" target="_blank" rel="noopener">Documentação oficial</a></p>
    <button type="submit" id="saveStoreSettings">Guardar configurações</button>
   </form>
@@ -1464,9 +1464,9 @@ async function loadStoreSettings(){
  const methods=Array.isArray(data.payment_methods)?data.payment_methods:[];document.querySelectorAll('.storeMethod').forEach(c=>c.checked=methods.includes(c.value));
 }
 $('storeSettingsForm').onsubmit=async e=>{e.preventDefault();const enabled=$('storeSalesEnabled').checked,provider=$('storeProvider').value;
- if(enabled){msg('A loja pública fica desligada até concluir a integração PaySuite, testar o checkout e validar confirmação de pagamento.');$('storeSalesEnabled').checked=false;return;}
+ if(enabled){msg('O checkout online permanece desligado até concluir a integração PaySuite e validar a confirmação de pagamento. Os pedidos por WhatsApp continuam a ser registados no cPanel.');$('storeSalesEnabled').checked=false;return;}
  $('saveStoreSettings').disabled=true;const payload={id:true,store_name:$('storeName').value.trim(),currency:'MZN',sales_enabled:false,payment_provider:provider,payment_methods:Array.from(document.querySelectorAll('.storeMethod:checked')).map(c=>c.value),estimated_fee_percent:Number($('storeFeePercent').value||0),estimated_fee_fixed:Number($('storeFeeFixed').value||0),updated_at:new Date().toISOString()};
- const {error}=await supabase.from('cms_store_settings').upsert(payload,{onConflict:'id'});msg(error?'Não foi possível guardar configurações: '+error.message:'Configurações da loja guardadas. Vendas públicas continuam desligadas.');$('saveStoreSettings').disabled=false;
+ const {error}=await supabase.from('cms_store_settings').upsert(payload,{onConflict:'id'});msg(error?'Não foi possível guardar configurações: '+error.message:'Configurações da loja guardadas. Checkout e pagamentos online continuam desligados.');$('saveStoreSettings').disabled=false;
 };
 async function checkStorePaymentForOrder(orderId){
  const {data,error}=await supabase.from('cms_payments').select('id,provider,status').eq('order_id',orderId).eq('provider','paysuite').order('created_at',{ascending:false}).limit(1).maybeSingle();
