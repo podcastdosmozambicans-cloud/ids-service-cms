@@ -922,6 +922,22 @@ button:active{transform:translateY(1px)}
   <div id="productsGrid" class="products-grid"><div class="products-empty">A carregar catálogo…</div></div>
   <section class="featured-products-section"><div class="featured-heading"><div><span class="sales-section-kicker">SELECÇÃO ESPECIAL</span><h3>Mais vendidos ou em destaque</h3><p>Escolha até quatro produtos para esta faixa de destaque.</p></div><span class="featured-limit">ATÉ 4 PRODUTOS</span></div><div id="featuredProducts" class="featured-products-row"><div class="products-empty">A carregar destaques…</div></div></section>
  </div>
+ <section id="storeSettingsPanel" class="panel" style="margin:18px 0">
+  <div><span class="sales-section-kicker">IDS SERVICE · CONFIGURAÇÃO</span><h2>Configurações da loja</h2><p class="muted">Prepare regras comerciais e o provedor. A loja pública permanece desligada até à integração e validação final.</p></div>
+  <form id="storeSettingsForm">
+   <label for="storeName">Nome da loja</label><input id="storeName" maxlength="120" required value="IDS SERVICE">
+   <div class="grid"><div><label for="storeCurrency">Moeda</label><select id="storeCurrency"><option value="MZN">Metical (MZN)</option></select></div><div><label for="storeProvider">Provedor de pagamento</label><select id="storeProvider"><option value="manual">Manual / por confirmar</option><option value="paysuite">PaySuite Moçambique (integração em preparação)</option></select></div></div>
+   <label>Métodos pretendidos</label><div class="grid">
+    <label><input type="checkbox" class="storeMethod" value="mpesa"> M-Pesa</label><label><input type="checkbox" class="storeMethod" value="emola"> e-Mola</label>
+    <label><input type="checkbox" class="storeMethod" value="mkesh"> mKesh</label><label><input type="checkbox" class="storeMethod" value="ponto24"> Ponto24</label>
+    <label><input type="checkbox" class="storeMethod" value="cards"> Visa / Mastercard</label>
+   </div>
+   <div class="grid"><div><label for="storeFeePercent">Taxa estimada (%)</label><input id="storeFeePercent" type="number" min="0" max="100" step="0.01" value="0"></div><div><label for="storeFeeFixed">Taxa fixa estimada (MZN)</label><input id="storeFeeFixed" type="number" min="0" step="0.01" value="0"></div></div>
+   <label style="display:flex;gap:10px;align-items:center"><input id="storeSalesEnabled" type="checkbox" style="width:auto"> Activar vendas na loja pública</label>
+   <p class="muted">PaySuite informa que não dispõe de sandbox neste momento: ao activar a conta, os pagamentos são reais. Não activaremos cobranças reais nesta fase. <a href="https://paysuite.tech/docs/" target="_blank" rel="noopener">Documentação oficial</a></p>
+   <button type="submit" id="saveStoreSettings">Guardar configurações</button>
+  </form>
+ </section>
  <section id="storeOrdersPanel" class="panel hidden" style="margin:18px 0">
   <div class="row"><div><span class="sales-section-kicker">IDS SERVICE · OPERAÇÕES</span><h2>Encomendas e pagamentos</h2><p class="muted">Acompanhe pedidos e estado de pagamento registados na base de dados.</p></div><button type="button" class="secondary" id="refreshStoreOrders">Actualizar</button></div>
   <div class="stats" style="margin:16px 0"><div class="stat"><span class="stat-label">Encomendas</span><div class="stat-value" id="storeOrderCount">—</div></div><div class="stat"><span class="stat-label">Pagamentos confirmados</span><div class="stat-value" id="storePaidTotal">0 MZN</div></div><div class="stat"><span class="stat-label">Pendentes</span><div class="stat-value" id="storePendingCount">—</div></div></div>
@@ -1407,6 +1423,19 @@ $('inviteForm').onsubmit=async e=>{
  }catch(error){progress(0,'Envio não concluído');msg('ENVIO NÃO CONCLUÍDO\nMotivo: '+(error.message||'Erro desconhecido.')+'\nVerifique os dados e as permissões e tente novamente.');}
  finally{if(timer)clearInterval(timer);button.disabled=false;if(bar.style.width!=='100%')bar.style.width='0%';setTimeout(()=>{wrap.classList.add('hidden');bar.style.width='0%';value.textContent='0%';},5500);}
 };
+async function loadStoreSettings(){
+ const {data,error}=await supabase.from('cms_store_settings').select('*').eq('id',true).maybeSingle();
+ if(error){msg('Erro ao carregar configurações da loja: '+error.message);return;}
+ if(!data)return;
+ $('storeName').value=data.store_name||'IDS SERVICE';$('storeCurrency').value=data.currency||'MZN';$('storeProvider').value=data.payment_provider||'manual';
+ $('storeFeePercent').value=data.estimated_fee_percent||0;$('storeFeeFixed').value=data.estimated_fee_fixed||0;$('storeSalesEnabled').checked=!!data.sales_enabled;
+ const methods=Array.isArray(data.payment_methods)?data.payment_methods:[];document.querySelectorAll('.storeMethod').forEach(c=>c.checked=methods.includes(c.value));
+}
+$('storeSettingsForm').onsubmit=async e=>{e.preventDefault();const enabled=$('storeSalesEnabled').checked,provider=$('storeProvider').value;
+ if(enabled){msg('A loja pública fica desligada até concluir a integração PaySuite, testar o checkout e validar confirmação de pagamento.');$('storeSalesEnabled').checked=false;return;}
+ $('saveStoreSettings').disabled=true;const payload={id:true,store_name:$('storeName').value.trim(),currency:'MZN',sales_enabled:false,payment_provider:provider,payment_methods:Array.from(document.querySelectorAll('.storeMethod:checked')).map(c=>c.value),estimated_fee_percent:Number($('storeFeePercent').value||0),estimated_fee_fixed:Number($('storeFeeFixed').value||0),updated_at:new Date().toISOString()};
+ const {error}=await supabase.from('cms_store_settings').upsert(payload,{onConflict:'id'});msg(error?'Não foi possível guardar configurações: '+error.message:'Configurações da loja guardadas. Vendas públicas continuam desligadas.');$('saveStoreSettings').disabled=false;
+};
 async function loadStoreOrders(){
  const root=$('storeOrdersList');if(!root)return;root.innerHTML='<div class="article-empty">A consultar encomendas…</div>';
  const {data:orders,error}=await supabase.from('cms_orders').select('id,order_number,customer_name,customer_email,customer_phone,total_amount,currency,order_status,payment_status,created_at').order('created_at',{ascending:false}).limit(200);
@@ -1502,7 +1531,7 @@ else if(id==='categoriesView') actions.innerHTML='';
 else if(id==='worksView') actions.innerHTML='';
 else actions.innerHTML='';
 if(id==='dashboard'){loadVisitorStats();loadDashboardUpdates();}
- if(id==='salesView')loadStoreOrders();
+ if(id==='salesView'){loadStoreSettings();loadStoreOrders();}
  if(id==='articlesView')loadPublicBlogArticles();
 if(id==='categoriesView') loadCategories();
 if(id==='mediaView') loadMedia();
