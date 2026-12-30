@@ -883,9 +883,11 @@ button:active{transform:translateY(1px)}
 <div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><img id="profileAvatar" class="profile-avatar hidden" alt=""><svg id="profileFallback" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Conta IDS SERVICE</div><strong id="profileEmail"></strong><button type="button" id="profileManage" class="profile-logout hidden">Gerir</button><button type="button" id="profileEdit" class="profile-logout">Editar perfil</button><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
 <div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1></div><div id="pageActions"></div></div>
 <section id="dashboard" class="section-view active" aria-label="Painel">
-<section id="pagarDiagPanel" class="panel hidden" aria-label="Diagnóstico Pagar TEST">
-<div class="row"><div><div class="eyebrow">DIAGNÓSTICO TEMPORÁRIO · TEST</div><h2>Ligação à API Pagar</h2><p class="muted">Verifica apenas a autenticação com GET /wallet. Não cria pagamentos nem mostra dados da carteira.</p></div><button type="button" id="pagarDiagButton">Testar ligação Pagar</button></div>
-<div id="pagarDiagResult" class="muted" role="status" aria-live="polite">A verificação só pode ser iniciada por um administrador autenticado.</div>
+<section id="pagarDiagPanel" class="panel hidden" aria-label="Diagnóstico de pagamentos">
+<div class="row"><div><div class="eyebrow">DIAGNÓSTICO ADMINISTRATIVO · LEITURA SEGURA</div><h2>Verificação de APIs de pagamento</h2><p class="muted">Testes autenticados e somente de leitura. Não criam contactos, encomendas nem cobranças reais.</p></div></div>
+<div class="actions"><button type="button" id="pagarDiagButton">Testar API Pagar</button><button type="button" id="paysuiteDiagButton" class="secondary">Diagnosticar PaySuite</button></div>
+<div id="pagarDiagResult" class="muted" role="status" aria-live="polite">Pagar TEST: diagnóstico disponível para administrador.</div>
+<div id="paysuiteDiagResult" class="muted" role="status" aria-live="polite" style="margin-top:10px">PaySuite: pronto para executar consulta autenticada de leitura.</div>
 </section>
 <div class="dashboard-module-row" aria-label="Módulos principais">
 <button class="dashboard-module-card" type="button" data-go="articlesView"><span class="dashboard-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.75h8l4 4v12.5H6z"/><path d="M14 3.75v4h4M9 12h6M9 15.5h6"/></svg></span><span class="dashboard-module-title">Artigo</span></button>
@@ -1896,17 +1898,31 @@ async function loadPortfolioSettings(){const {data,error}=await supabase.from('c
 $('portfolioSettingsForm').onsubmit=async e=>{e.preventDefault();$('savePortfolioSettings').disabled=true;const {error}=await supabase.from('cms_portfolio_settings').update({heading:$('portfolioHeading').value.trim(),description:$('portfolioDescription').value.trim(),updated_at:new Date().toISOString()}).eq('id',true);msg(error?'Não foi possível guardar: '+error.message:'Apresentação do Portfólio actualizada.');$('savePortfolioSettings').disabled=false;};
 
 $('pagarDiagButton').onclick=async()=>{
- const button=$('pagarDiagButton'),out=$('pagarDiagResult');button.disabled=true;button.textContent='A verificar…';out.textContent='A efectuar chamada autenticada GET /wallet…';
+ const button=$('pagarDiagButton'),out=$('pagarDiagResult');button.disabled=true;button.textContent='A verificar…';out.textContent='A efectuar consulta autenticada Pagar TEST…';
  try{
   const {data,error}=await supabase.functions.invoke('pagar-test-credential-check',{method:'POST'});
-  if(error){out.textContent='Diagnóstico indisponível: sessão inválida, função inacessível ou erro de ligação. Não foi possível confirmar a API Key.';}
+  if(error){out.textContent='Pagar TEST indisponível: sessão inválida, função inacessível ou erro de ligação. Resultado inconclusivo.';}
   else if(data&&typeof data==='object'){
    const status=data.http_code===null?'Sem resposta HTTP':('HTTP '+String(data.http_code));
    const auth=data.authentication==='valid'?'Autenticação válida':data.authentication==='invalid'?'Autenticação inválida':'Autenticação inconclusiva';
    out.textContent=status+' · '+auth+' · '+String(data.diagnostic||'Sem diagnóstico adicional');
   }else out.textContent='Resposta inesperada; autenticação inconclusiva.';
  }catch{out.textContent='Erro de comunicação. Autenticação inconclusiva.';}
- finally{button.disabled=false;button.textContent='Testar ligação Pagar';}
+ finally{button.disabled=false;button.textContent='Testar API Pagar';}
+};
+$('paysuiteDiagButton').onclick=async()=>{
+ const button=$('paysuiteDiagButton'),out=$('paysuiteDiagResult');button.disabled=true;button.textContent='A consultar…';out.textContent='A efectuar chamada autenticada para diagnóstico PaySuite (GET de leitura)…';
+ try{
+  const {data,error}=await supabase.functions.invoke('paysuite-api-diagnostic',{body:{}});
+  if(error){out.textContent='Diagnóstico PaySuite indisponível: sessão inválida, função inacessível ou erro de ligação. Nenhuma cobrança foi iniciada.';}
+  else if(data&&typeof data==='object'){
+   const status=String(data.status||'inconclusive');
+   const http=data.provider_http_status===undefined?'HTTP não recebido':'HTTP '+String(data.provider_http_status);
+   const result=status==='authorized'?'Token/API autorizado':status==='unauthorized'?'Token/API rejeitado (401)':status==='forbidden'?'Acesso negado (403)':status==='provider_error'?'Resposta inesperada do provedor':'Diagnóstico inconclusivo';
+   out.textContent=result+' · '+http+' · '+String(data.message||data.error||'Sem detalhe adicional')+' Nenhum pagamento foi criado.';
+  }else out.textContent='Resposta inesperada; diagnóstico inconclusivo. Nenhuma cobrança foi iniciada.';
+ }catch{out.textContent='Erro de comunicação. Diagnóstico inconclusivo; nenhuma cobrança foi iniciada.';}
+ finally{button.disabled=false;button.textContent='Diagnosticar PaySuite';}
 };
 
 supabase.auth.onAuthStateChange((_event,session)=>{void showSession(session)});
