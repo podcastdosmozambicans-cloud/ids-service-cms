@@ -883,6 +883,10 @@ button:active{transform:translateY(1px)}
 <div class="profile-wrap"><button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil" title="Perfil"><img id="profileAvatar" class="profile-avatar hidden" alt=""><svg id="profileFallback" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div id="profileMenu" class="profile-menu hidden"><div class="profile-caption">Conta IDS SERVICE</div><strong id="profileEmail"></strong><button type="button" id="profileManage" class="profile-logout hidden">Gerir</button><button type="button" id="profileEdit" class="profile-logout">Editar perfil</button><button type="button" id="profileLogout" class="profile-logout">Terminar sessão</button></div></div></div>
 <div class="page-head"><div><div class="eyebrow">Área administrativa</div><h1 id="pageTitle">Painel</h1></div><div id="pageActions"></div></div>
 <section id="dashboard" class="section-view active" aria-label="Painel">
+<section id="pagarDiagPanel" class="panel hidden" aria-label="Diagnóstico Pagar TEST">
+<div class="row"><div><div class="eyebrow">DIAGNÓSTICO TEMPORÁRIO · TEST</div><h2>Ligação à API Pagar</h2><p class="muted">Verifica apenas a autenticação com GET /wallet. Não cria pagamentos nem mostra dados da carteira.</p></div><button type="button" id="pagarDiagButton">Testar ligação Pagar</button></div>
+<div id="pagarDiagResult" class="muted" role="status" aria-live="polite">A verificação só pode ser iniciada por um administrador autenticado.</div>
+</section>
 <div class="dashboard-module-row" aria-label="Módulos principais">
 <button class="dashboard-module-card" type="button" data-go="articlesView"><span class="dashboard-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.75h8l4 4v12.5H6z"/><path d="M14 3.75v4h4M9 12h6M9 15.5h6"/></svg></span><span class="dashboard-module-title">Artigo</span></button>
 <button class="dashboard-module-card" type="button" data-go="categoriesView"><span class="dashboard-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><span class="dashboard-module-title">Categoria</span></button>
@@ -1561,6 +1565,7 @@ async function showSession(session){
   currentSessionEmail=(session.user.email||'').toLowerCase();currentUserId=session.user.id;startCmsIdleMonitor(currentUserId);
   const {data:member}=await supabase.from('cms_team_members').select('role,status,full_name').eq('user_id',currentUserId).maybeSingle();
   currentRole=member?(member.status==='active'?member.role:''):'';
+  if($('pagarDiagPanel'))$('pagarDiagPanel').classList.toggle('hidden',currentRole!=='admin');
   if(!currentRole){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('login').closest('main').classList.add('login-mode');msg('Esta conta ainda não tem permissões activas no CMS. Contacte um administrador.');return;}
   $('login').classList.add('hidden');$('login').closest('main').classList.remove('login-mode');$('app').classList.remove('hidden');$('profileEmail').textContent=currentSessionEmail;
   document.querySelectorAll('.nav [data-view]').forEach(button=>{button.classList.toggle('hidden',!roleAllows(button.dataset.view));});
@@ -1891,6 +1896,20 @@ $('workEditorForm').onsubmit=async e=>{
 $('workCategoryForm').onsubmit=async e=>{e.preventDefault();const name=$('workCategoryName').value.trim();if(!name)return;$('saveWorkCategory').disabled=true;const {error}=await supabase.from('cms_work_categories').insert({name});if(error)msg(error.code==='23505'?'Esta categoria já existe.':'Erro: '+error.message);else{$('workCategoryName').value='';msg('Categoria adicionada.');await loadWorkCategories();} $('saveWorkCategory').disabled=false;};
 async function loadPortfolioSettings(){const {data,error}=await supabase.from('cms_portfolio_settings').select('*').eq('id',true).maybeSingle();if(error){msg('Erro ao carregar apresentação do Portfólio: '+error.message);return;}if(data){$('portfolioHeading').value=data.heading;$('portfolioDescription').value=data.description;}}
 $('portfolioSettingsForm').onsubmit=async e=>{e.preventDefault();$('savePortfolioSettings').disabled=true;const {error}=await supabase.from('cms_portfolio_settings').update({heading:$('portfolioHeading').value.trim(),description:$('portfolioDescription').value.trim(),updated_at:new Date().toISOString()}).eq('id',true);msg(error?'Não foi possível guardar: '+error.message:'Apresentação do Portfólio actualizada.');$('savePortfolioSettings').disabled=false;};
+
+$('pagarDiagButton').onclick=async()=>{
+ const button=$('pagarDiagButton'),out=$('pagarDiagResult');button.disabled=true;button.textContent='A verificar…';out.textContent='A efectuar chamada autenticada GET /wallet…';
+ try{
+  const {data,error}=await supabase.functions.invoke('pagar-test-credential-check',{method:'POST'});
+  if(error){out.textContent='Diagnóstico indisponível: sessão inválida, função inacessível ou erro de ligação. Não foi possível confirmar a API Key.';}
+  else if(data&&typeof data==='object'){
+   const status=data.http_code===null?'Sem resposta HTTP':('HTTP '+String(data.http_code));
+   const auth=data.authentication==='valid'?'Autenticação válida':data.authentication==='invalid'?'Autenticação inválida':'Autenticação inconclusiva';
+   out.textContent=status+' · '+auth+' · '+String(data.diagnostic||'Sem diagnóstico adicional');
+  }else out.textContent='Resposta inesperada; autenticação inconclusiva.';
+ }catch{out.textContent='Erro de comunicação. Autenticação inconclusiva.';}
+ finally{button.disabled=false;button.textContent='Testar ligação Pagar';}
+};
 
 supabase.auth.onAuthStateChange((_event,session)=>{void showSession(session)});
 const {data:{session}}=await supabase.auth.getSession();await showSession(session);
